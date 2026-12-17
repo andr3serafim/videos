@@ -64,6 +64,26 @@ Fontes:
 
 **Resultado:** o usuário decidiu tirar o selo e renomear o Nível 1 para "Do zero" (D24, 17/12/2026).
 
+## Nome e @ no YouTube (item 1.1), verificado em 17/12/2026
+
+Como foi feito: leitura das páginas públicas `youtube.com/@<nome>`, sem login, e busca de canais por "como assim".
+
+| @ | Situação |
+|---|---|
+| `@comoassim` | Página não existe (404). Pode estar livre, mas só a tentativa de criar o @ confirma, porque @ de canais inativos ou encerrados pode continuar reservado. |
+| `@comoassimoficial` | Página não existe (404). Mesma ressalva. |
+| `@canalcomoassim` | **Ocupado:** canal "Como Assim" de curiosidades, true crime e terror (278 inscritos, 1 vídeo). |
+| `@comoassimexplica` | **Ocupado:** canal "Como Assim?" com proposta quase idêntica à nossa (avião, Pix, micro-ondas). 4 inscritos, 1 vídeo. |
+
+**O nome "Como Assim?" está saturado no YouTube.** A busca de canais mostrou pelo menos 12 canais chamados exatamente "Como Assim?" ou "Como Assim", quase todos pequenos (de 2 a cerca de 1,4 mil inscritos) e vários de curiosidades. Alguns exemplos:
+- `@canalcomoassimyt`: "histórias reais que parecem mentira", 1,35 mil inscritos;
+- `@ComoAssimcomoassim`: notícias e curiosidades, 777 inscritos;
+- `@ComoAssim-br`: curiosidades, 50 inscritos.
+
+Também existem canais que têm a expressão como parte do nome ("Como Assim, Cega?", 8,84 mil inscritos; "Como Assim Três?", 71,5 mil inscritos).
+
+Isso afeta a D1: o nome dificilmente se destaca na busca pelo nome do canal, e a exclusividade da marca precisa ser vista no INPI (1.2).
+
 ## Verificações pendentes (item 0.6, embalagem)
 
 - Quantos caracteres do título aparecem antes do corte no celular.
