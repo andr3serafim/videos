@@ -17,7 +17,7 @@
 | D9 | Thumbnail: 2 a 4 palavras grandes sobre o tema + **selo pequeno fixo "explica como se eu tivesse 10"** num canto. | ✅ |
 | D10 | Narrador: voz sintética fixa, que nunca muda depois de escolhida. Candidatas: **ElevenLabs v4** (melhor qualidade), **Gemini 3.8 Flash TTS** (melhor custo-benefício), Fish Audio (alternativa). Escolha final por **teste cego** (fase 2.1). | 🟡 teste pendente |
 | D11 | Personagem / visual 100% feito com IA (o usuário não quer ilustrador). | ✅ |
-| D12 | Disponibilidade do usuário: **8 h por dia**. Ritmo inicial: **3 a 4 vídeos longos por semana + 2 curtos por dia**. Subir para 1 longo por dia quando os pilotos provarem a qualidade. | ✅ |
+| D12 | Disponibilidade do usuário: **8 h por dia**. Ritmo inicial: **3 a 4 vídeos longos por semana + 2 curtos por dia**. Subir para 1 longo por dia quando os pilotos provarem a qualidade. *(Início do ritmo e gatilho de escala revistos pela D21.)* | ✅ |
 | D13 | Revisão: o Advisor (Opus) + **um agente revisor por etapa** da esteira + **um revisor final** de conformidade e qualidade. | ✅ |
 | D14 | OpenBot **instalado localmente** (implica que a máquina precisa estar ligada quando as rotinas rodarem). | ✅ |
 | D15 | Pasta local: `D:\andr3\videos` · Repositório: https://github.com/andr3serafim/videos.git | ✅ |
@@ -26,3 +26,4 @@
 | D18 | **DNA criativo V1 aprovado** (item 0.4), conforme [dna-criativo.md](dna-criativo.md). (17/12/2026) | ✅ |
 | D19 | **Regras de conformidade aprovadas** (item 0.5), conforme [conformidade.md](conformidade.md), incluindo o visual estilizado, sem fotorrealismo. (17/12/2026) | ✅ |
 | D20 | **Regras de embalagem aprovadas** (item 0.6), conforme [embalagem.md](embalagem.md). Título no formato C: a pergunta que alguém digitaria na busca, com a surpresa dentro; o "Como assim?!" fica no gancho e no som das revelações, não no título. (17/12/2026) | ✅ |
+| D21 | **Ritmo e critérios dos pilotos aprovados** (item 0.7), conforme [ritmo-e-pilotos.md](ritmo-e-pilotos.md). Pilotos sem calendário; o ritmo da D12 só começa quando a esteira passar na ficha "Arrebatou?" (5.3); 1 longo por dia após 10 vídeos seguidos aprovados; o piloto com a melhor ficha vira o padrão-ouro. (17/12/2026) | ✅ |

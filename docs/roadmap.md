@@ -25,8 +25,8 @@
 - 0.4 DNA criativo V1 ✅ (D18) → [dna-criativo.md](dna-criativo.md)
 - 0.5 Regras de conformidade ✅ (D19) → [conformidade.md](conformidade.md)
 - 0.6 Regras de embalagem (título e thumbnail) ✅ (D20) → [embalagem.md](embalagem.md)
-- 0.7 Ritmo de publicação e critérios de sucesso dos pilotos ← *estamos aqui*
-- 0.8 Pontos de participação humana (pauta, fontes, corte final) ⏳
+- 0.7 Ritmo de publicação e critérios de sucesso dos pilotos ✅ (D21) → [ritmo-e-pilotos.md](ritmo-e-pilotos.md)
+- 0.8 Pontos de participação humana (pauta, fontes, corte final) ← *estamos aqui*
 
 ## Fase 1 · Marca e contas
 
