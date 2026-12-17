@@ -1,6 +1,6 @@
-# DNA criativo V1 (item 0.4 do roadmap) — 🟡 aguarda aprovação formal
+# DNA criativo V1 (item 0.4 do roadmap) — ✅ aprovado (D18, 17/12/2026)
 
-> Fonte: sessão de planejamento de 17/12/2026 (`docs/handoff/HANDOFF.md`). Quando for aprovado, registrar a aprovação em [decisoes.md](decisoes.md).
+> Fonte: sessão de planejamento de 17/12/2026 (`docs/handoff/HANDOFF.md`). Aprovação registrada em [decisoes.md](decisoes.md) (D18).
 
 - 🌌 **Viagem Impossível:** toda vez, uma cena-assinatura que só a IA consegue "filmar" (encolher até dentro de um chip, pegar carona num fóton). É **sempre apresentada como metáfora** ("imagine que…") para não ensinar física errada. A thumbnail e o gancho saem dela.
 - 🎨 **Um único estilo de arte:** a aposta é o **diorama de papel**; o plano B é a **planta neon**. A decisão sai de um teste de 30 s em movimento: se a IA não mantiver a consistência entre as cenas, fica o neon.

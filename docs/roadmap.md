@@ -22,7 +22,7 @@
 - 0.1 Identidade ✅
 - 0.2 Pilares ✅
 - 0.3 Formato ✅
-- 0.4 DNA criativo V1 🟡 → [dna-criativo.md](dna-criativo.md)
+- 0.4 DNA criativo V1 ✅ (D18) → [dna-criativo.md](dna-criativo.md)
 - 0.5 Regras de conformidade 🟡 → [conformidade.md](conformidade.md)
 - 0.6 Regras de embalagem (título e thumbnail) ⏳
 - 0.7 Ritmo de publicação e critérios de sucesso dos pilotos ⏳
@@ -39,7 +39,7 @@
 ## Fase 2 · Laboratório de ferramentas
 
 - 2.1 Teste cego de voz → voz oficial
-- 2.2 Protótipo HTML com 3 direções de arte
+- 2.2 Protótipo HTML com 3 direções de arte (o usuário vai trazer referências visuais nesta etapa)
 - 2.3 Teste de 30 s em movimento
 - 2.4 Legenda
 - 2.5 Montagem e renderização
@@ -122,5 +122,5 @@ Mascote, finanças, "A pergunta é sua" e "Prova Real".
 
 - **D1:** o nome "Como Assim?" depende da verificação dos @ (1.1) e do INPI (1.2).
 - **D10:** teste cego de voz para escolher o narrador oficial (2.1).
-- **0.4 e 0.5:** aguardam aprovação formal do usuário.
+- **0.5:** aguarda aprovação formal do usuário.
 - **Kwai:** verificar como postar automaticamente (ver [pesquisa/tiktok-kwai.md](pesquisa/tiktok-kwai.md)).

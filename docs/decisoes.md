@@ -23,8 +23,8 @@
 | D15 | Pasta local: `D:\andr3\videos` · Repositório: https://github.com/andr3serafim/videos.git | ✅ |
 | D16 | **A esteira automatizada de produção roda nos agentes do OpenBot**: os vídeos dela não são criados neste repositório. O repositório guarda a base: governança, decisões, regras, pesquisa, especificações e protótipos. Primeiro a base inteira, depois a esteira. (17/12/2026) | ✅ |
 | D17 | Os testes do laboratório de ferramentas (fase 2) e os pilotos assistidos (fase 3) são produzidos **neste repositório**. Só a esteira automatizada roda no OpenBot (D16). (17/12/2026) | ✅ |
+| D18 | **DNA criativo V1 aprovado** (item 0.4), conforme [dna-criativo.md](dna-criativo.md). (17/12/2026) | ✅ |
 
 ## Itens em aprovação (fora da tabela até a aprovação formal)
 
-- **0.4 DNA criativo V1** → [dna-criativo.md](dna-criativo.md) 🟡
 - **0.5 Regras de conformidade** → [conformidade.md](conformidade.md) 🟡
