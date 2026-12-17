@@ -25,3 +25,4 @@
 | D17 | Os testes do laboratório de ferramentas (fase 2) e os pilotos assistidos (fase 3) são produzidos **neste repositório**. Só a esteira automatizada roda no OpenBot (D16). (17/12/2026) | ✅ |
 | D18 | **DNA criativo V1 aprovado** (item 0.4), conforme [dna-criativo.md](dna-criativo.md). (17/12/2026) | ✅ |
 | D19 | **Regras de conformidade aprovadas** (item 0.5), conforme [conformidade.md](conformidade.md), incluindo o visual estilizado, sem fotorrealismo. (17/12/2026) | ✅ |
+| D20 | **Regras de embalagem aprovadas** (item 0.6), conforme [embalagem.md](embalagem.md). Título no formato C: a pergunta que alguém digitaria na busca, com a surpresa dentro; o "Como assim?!" fica no gancho e no som das revelações, não no título. (17/12/2026) | ✅ |

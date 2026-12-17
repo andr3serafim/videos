@@ -19,3 +19,7 @@ Fonte: developers.tiktok.com/doc/content-sharing-guidelines
 ## Kwai
 
 **Verificar como postar automaticamente (pendente).**
+
+## Verificações pendentes (item 0.6, embalagem)
+
+- Como o TikTok e o Kwai tratam a capa dos vídeos (escolha de frame ou imagem própria, e exibição no perfil).

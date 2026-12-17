@@ -27,3 +27,8 @@ Fontes:
 ## Divulgação de IA
 
 - YouTube: support.google.com/youtube/answer/14328491
+
+## Verificações pendentes (item 0.6, embalagem)
+
+- Quantos caracteres do título aparecem antes do corte no celular.
+- Como funciona a capa dos Shorts (escolha de frame e exibição no perfil).

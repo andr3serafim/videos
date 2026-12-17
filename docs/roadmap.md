@@ -24,8 +24,8 @@
 - 0.3 Formato ✅
 - 0.4 DNA criativo V1 ✅ (D18) → [dna-criativo.md](dna-criativo.md)
 - 0.5 Regras de conformidade ✅ (D19) → [conformidade.md](conformidade.md)
-- 0.6 Regras de embalagem (título e thumbnail) ← *estamos aqui*
-- 0.7 Ritmo de publicação e critérios de sucesso dos pilotos ⏳
+- 0.6 Regras de embalagem (título e thumbnail) ✅ (D20) → [embalagem.md](embalagem.md)
+- 0.7 Ritmo de publicação e critérios de sucesso dos pilotos ← *estamos aqui*
 - 0.8 Pontos de participação humana (pauta, fontes, corte final) ⏳
 
 ## Fase 1 · Marca e contas
@@ -122,4 +122,5 @@ Mascote, finanças, "A pergunta é sua" e "Prova Real".
 
 - **D1:** o nome "Como Assim?" depende da verificação dos @ (1.1) e do INPI (1.2).
 - **D10:** teste cego de voz para escolher o narrador oficial (2.1).
+- **Embalagem (0.6):** confirmar o limite de caracteres do título antes do corte no celular e como Shorts, TikTok e Kwai tratam a capa dos vídeos (ver [embalagem.md](embalagem.md)).
 - **Kwai:** verificar como postar automaticamente (ver [pesquisa/tiktok-kwai.md](pesquisa/tiktok-kwai.md)).
