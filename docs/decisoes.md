@@ -24,7 +24,4 @@
 | D16 | **A esteira automatizada de produção roda nos agentes do OpenBot**: os vídeos dela não são criados neste repositório. O repositório guarda a base: governança, decisões, regras, pesquisa, especificações e protótipos. Primeiro a base inteira, depois a esteira. (17/12/2026) | ✅ |
 | D17 | Os testes do laboratório de ferramentas (fase 2) e os pilotos assistidos (fase 3) são produzidos **neste repositório**. Só a esteira automatizada roda no OpenBot (D16). (17/12/2026) | ✅ |
 | D18 | **DNA criativo V1 aprovado** (item 0.4), conforme [dna-criativo.md](dna-criativo.md). (17/12/2026) | ✅ |
-
-## Itens em aprovação (fora da tabela até a aprovação formal)
-
-- **0.5 Regras de conformidade** → [conformidade.md](conformidade.md) 🟡
+| D19 | **Regras de conformidade aprovadas** (item 0.5), conforme [conformidade.md](conformidade.md), incluindo o visual estilizado, sem fotorrealismo. (17/12/2026) | ✅ |

@@ -1,6 +1,6 @@
-# Regras de conformidade (item 0.5 do roadmap) — 🟡 aguarda aprovação formal
+# Regras de conformidade (item 0.5 do roadmap) — ✅ aprovado (D19, 17/12/2026)
 
-> Fonte: sessão de planejamento de 17/12/2026 (`docs/handoff/HANDOFF.md`). Quando forem aprovadas, registrar a aprovação em [decisoes.md](decisoes.md).
+> Fonte: sessão de planejamento de 17/12/2026 (`docs/handoff/HANDOFF.md`). Aprovação registrada em [decisoes.md](decisoes.md) (D19).
 > Pesquisa de apoio: [pesquisa/youtube.md](pesquisa/youtube.md) · [pesquisa/tiktok-kwai.md](pesquisa/tiktok-kwai.md) · [pesquisa/tts.md](pesquisa/tts.md)
 
 ## YouTube

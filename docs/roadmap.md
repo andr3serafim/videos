@@ -13,18 +13,18 @@
 3. Criar os arquivos aprovados a partir do handoff, sem perder informação, e fazer commit. ✅
 4. O usuário roda **`/init`** (comando nativo) para gerar o `CLAUDE.md` já com os documentos presentes. Depois, revisar o `CLAUDE.md` junto com o usuário para garantir que as regras de trabalho de [contexto.md](contexto.md) estão nele. ✅
 5. Commit + push. ✅
-6. Retomar o roadmap em **0.4 / 0.5** (pedir aprovação formal) e seguir para **0.6**. ← *estamos aqui*
+6. Retomar o roadmap em **0.4 / 0.5** (pedir aprovação formal) e seguir para **0.6**. ✅
 
 ---
 
-## Fase 0 · Fundação ← *estamos aqui*
+## Fase 0 · Fundação
 
 - 0.1 Identidade ✅
 - 0.2 Pilares ✅
 - 0.3 Formato ✅
 - 0.4 DNA criativo V1 ✅ (D18) → [dna-criativo.md](dna-criativo.md)
-- 0.5 Regras de conformidade 🟡 → [conformidade.md](conformidade.md)
-- 0.6 Regras de embalagem (título e thumbnail) ⏳
+- 0.5 Regras de conformidade ✅ (D19) → [conformidade.md](conformidade.md)
+- 0.6 Regras de embalagem (título e thumbnail) ← *estamos aqui*
 - 0.7 Ritmo de publicação e critérios de sucesso dos pilotos ⏳
 - 0.8 Pontos de participação humana (pauta, fontes, corte final) ⏳
 
@@ -39,7 +39,7 @@
 ## Fase 2 · Laboratório de ferramentas
 
 - 2.1 Teste cego de voz → voz oficial
-- 2.2 Protótipo HTML com 3 direções de arte (o usuário vai trazer referências visuais nesta etapa)
+- 2.2 Protótipo HTML com 3 direções de arte (o usuário vai trazer referências visuais nesta etapa e quer receber novas direções, rodada após rodada, até decidir o estilo que vai para a esteira de produção)
 - 2.3 Teste de 30 s em movimento
 - 2.4 Legenda
 - 2.5 Montagem e renderização
@@ -122,5 +122,4 @@ Mascote, finanças, "A pergunta é sua" e "Prova Real".
 
 - **D1:** o nome "Como Assim?" depende da verificação dos @ (1.1) e do INPI (1.2).
 - **D10:** teste cego de voz para escolher o narrador oficial (2.1).
-- **0.5:** aguarda aprovação formal do usuário.
 - **Kwai:** verificar como postar automaticamente (ver [pesquisa/tiktok-kwai.md](pesquisa/tiktok-kwai.md)).
