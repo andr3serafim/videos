@@ -75,6 +75,8 @@ Como foi feito: leitura das páginas públicas `youtube.com/@<nome>`, sem login,
 | `@canalcomoassim` | **Ocupado:** canal "Como Assim" de curiosidades, true crime e terror (278 inscritos, 1 vídeo). |
 | `@comoassimexplica` | **Ocupado:** canal "Como Assim?" com proposta quase idêntica à nossa (avião, Pix, micro-ondas). 4 inscritos, 1 vídeo. |
 
+Outros @ verificados: `@comoassimbr` está ocupado (canal "Como Assim Brasil"); `@comoassimtv`, `@comoassim.tv` e `@ocomoassim` dão 404 (mesma ressalva acima). O quadro com as três plataformas está em [tiktok-kwai.md](tiktok-kwai.md).
+
 **O nome "Como Assim?" está saturado no YouTube.** A busca de canais mostrou pelo menos 12 canais chamados exatamente "Como Assim?" ou "Como Assim", quase todos pequenos (de 2 a cerca de 1,4 mil inscritos) e vários de curiosidades. Alguns exemplos:
 - `@canalcomoassimyt`: "histórias reais que parecem mentira", 1,35 mil inscritos;
 - `@ComoAssimcomoassim`: notícias e curiosidades, 777 inscritos;

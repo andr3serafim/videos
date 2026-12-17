@@ -31,7 +31,7 @@
 ## Fase 1 · Marca e contas ← *estamos aqui*
 
 - Antes de 1.1: resolver a pendência do selo "explica como se eu tivesse 10" ✅ (D24: selo removido)
-- 1.1 Verificar se os @ estão livres (YouTube, TikTok, Kwai). YouTube feito: `@comoassim` e `@comoassimoficial` parecem livres; nome saturado (ver [pesquisa/youtube.md](pesquisa/youtube.md)). Faltam TikTok e Kwai. ← *próximo passo*
+- 1.1 Verificar se os @ estão livres (YouTube, TikTok, Kwai). Verificação feita nas três plataformas: só `@ocomoassim` parece livre em todas (ver [pesquisa/tiktok-kwai.md](pesquisa/tiktok-kwai.md)). Falta o usuário escolher o @. ← *estamos aqui*
 - 1.2 Consultar o INPI ✅ → [pesquisa/marca.md](pesquisa/marca.md)
   - Depósito do pedido de registro: feito pelo usuário, de preferência com um agente de propriedade industrial. **Urgente**, porque a janela abriu em 10/11/2026 (D25). ⏳
 - 1.3 Nome final ✅ ("Como Assim?", D25) e um plano B ⏳
@@ -125,7 +125,7 @@ Mascote, finanças, "A pergunta é sua" e "Prova Real".
 ## Pendências abertas
 
 - **Marca (D25):** o usuário deposita o pedido no INPI, de preferência com um especialista, que também avalia o direito de precedência de usuários anteriores e as classes. Logo e banner (2.8) esperam esse parecer.
-- **@ (1.1):** falta verificar o TikTok e o Kwai.
+- **@ (1.1):** escolher o @. Só `@ocomoassim` parece livre nas três plataformas.
 - **D10:** teste cego de voz para escolher o narrador oficial (2.1).
 - **Embalagem (0.6):** confirmar o limite de caracteres do título antes do corte no celular e como Shorts, TikTok e Kwai tratam a capa dos vídeos (ver [embalagem.md](embalagem.md)).
 - **Kwai:** verificar como postar automaticamente (ver [pesquisa/tiktok-kwai.md](pesquisa/tiktok-kwai.md)).
