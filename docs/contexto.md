@@ -30,6 +30,8 @@ Canal de vídeos educativos **"Como Assim?"**, para adultos curiosos, que explic
 
 ---
 
-## O papel deste repositório (D16)
+## O papel deste repositório (D16, D17)
 
 Este repositório guarda a **base do projeto**: governança, decisões, regras, pesquisa, especificações e protótipos. **A esteira automatizada de produção roda nos agentes do OpenBot**: os vídeos dela não são criados aqui. Primeiro estabelecemos a base inteira; depois construímos a esteira.
+
+Os testes do laboratório de ferramentas (fase 2) e os pilotos assistidos (fase 3) são produzidos **neste repositório**.
