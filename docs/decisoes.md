@@ -6,7 +6,7 @@
 
 | # | Decisão | Status |
 |---|---|---|
-| D1 | Nome / marca principal: **"Como Assim?"** (ainda depende de verificar os @ e o INPI na fase 1) | ✅ |
+| D1 | Nome / marca principal: **"Como Assim?"** (ainda depende de verificar os @ e o INPI na fase 1) *(Mantido depois da consulta ao INPI: ver D25.)* | ✅ |
 | D2 | Slogan / identidade: "O mundo é complicado. Entender não precisa ser." Missão: transformar assuntos complexos em histórias simples, divertidas e visualmente memoráveis. Personalidade: curiosa, inteligente, bem-humorada e acessível. | ✅ |
 | D3 | Público: **adolescentes e adultos curiosos. NÃO é um canal infantil** (configurar "não é conteúdo para crianças"). Inspiração no conceito ELI5. | ✅ |
 | D4 | Pilares de temas: (1) tecnologia do dia a dia, (2) ciência do cotidiano, (3) como o mundo funciona por trás. | ✅ |
@@ -30,3 +30,4 @@
 | D22 | **Princípio da participação humana e item 0.8 aprovados**, conforme [participacao-humana.md](participacao-humana.md). O usuário só decide o que é crucial e que um agente não consegue fazer; todo o resto fica com os agentes e revisores. Pontos do usuário: pauta e embalagem semanal (aprovação final do assunto; resolve a pendência da D20), corte final de todo longo com a ficha, referências visuais quando pedidas; curtos e pessoas de fora por amostragem. (17/12/2026) | ✅ |
 | D23 | **Checagem de fontes delegada a um agente** separado do que pesquisa, no dossiê antes do roteiro, com o revisor final conferindo roteiro × dossiê. O usuário confere uma única vez nos pilotos, para calibrar. **Revisa a D19** (antes: conferida pelo revisor e pelo usuário) e **a D18** (o selo "checado com fontes" sai; as fontes vão na descrição, sem selo). (17/12/2026) | ✅ |
 | D24 | **Sem o selo "explica como se eu tivesse 10" e sem idade nos níveis.** Uma idade abaixo de 13 anos em toda thumbnail podia levar o YouTube a classificar o canal como infantil (contra a D3; ver [pesquisa/youtube.md](pesquisa/youtube.md)). A thumb fica só com as 2 a 4 palavras e a Viagem Impossível. Os níveis passam a ser **"Do zero" → "O que a escola não contou" → "Modo nerd"**. A promessa de explicação simples ("do zero ao nerd") vai para o banner e para o "Sobre" do canal. **Revisa a D9 e a D18.** (17/12/2026) | ✅ |
+| D25 | **Manter "Como Assim?" e pedir o registro no INPI.** O registro que bloqueava a marca na classe 41 foi extinto em 10/11/2026 (ver [pesquisa/marca.md](pesquisa/marca.md)). O pedido é feito pelo usuário, de preferência com um agente de propriedade industrial avaliando antes. Logo e banner (2.8) esperam o parecer. O nome é mantido apesar de existirem dezenas de canais homônimos pequenos no YouTube. (17/12/2026) | ✅ |

@@ -31,9 +31,10 @@
 ## Fase 1 · Marca e contas ← *estamos aqui*
 
 - Antes de 1.1: resolver a pendência do selo "explica como se eu tivesse 10" ✅ (D24: selo removido)
-- 1.1 Verificar se os @ estão livres (YouTube, TikTok, Kwai) ← *próximo passo*
-- 1.2 Consultar o INPI
-- 1.3 Nome final e um plano B
+- 1.1 Verificar se os @ estão livres (YouTube, TikTok, Kwai). YouTube feito: `@comoassim` e `@comoassimoficial` parecem livres; nome saturado (ver [pesquisa/youtube.md](pesquisa/youtube.md)). Faltam TikTok e Kwai. ← *próximo passo*
+- 1.2 Consultar o INPI ✅ → [pesquisa/marca.md](pesquisa/marca.md)
+  - Depósito do pedido de registro: feito pelo usuário, de preferência com um agente de propriedade industrial. **Urgente**, porque a janela abriu em 10/11/2026 (D25). ⏳
+- 1.3 Nome final ✅ ("Como Assim?", D25) e um plano B ⏳
 - 1.4 Criar um e-mail dedicado com verificação em duas etapas
 - 1.5 Criar e configurar as contas ("não é para crianças", idioma, país; "Sobre" com "do zero ao nerd" e público adolescente e adulto, D24)
 
@@ -47,7 +48,7 @@
 - 2.5 Montagem e renderização
 - 2.6 Trilhas e o som "Como assim?!", com licença
 - 2.7 Custo e tempo por minuto de vídeo
-- 2.8 Logo e banner (o banner leva a promessa "do zero ao nerd", D24)
+- 2.8 Logo e banner (o banner leva a promessa "do zero ao nerd", D24; espera o parecer sobre a marca, D25)
 - 2.9 Protótipo HTML do fluxo de produção
 
 ## Fase 3 · Pilotos assistidos
@@ -123,7 +124,8 @@ Mascote, finanças, "A pergunta é sua" e "Prova Real".
 
 ## Pendências abertas
 
-- **D1:** o nome "Como Assim?" depende da verificação dos @ (1.1) e do INPI (1.2).
+- **Marca (D25):** o usuário deposita o pedido no INPI, de preferência com um especialista, que também avalia o direito de precedência de usuários anteriores e as classes. Logo e banner (2.8) esperam esse parecer.
+- **@ (1.1):** falta verificar o TikTok e o Kwai.
 - **D10:** teste cego de voz para escolher o narrador oficial (2.1).
 - **Embalagem (0.6):** confirmar o limite de caracteres do título antes do corte no celular e como Shorts, TikTok e Kwai tratam a capa dos vídeos (ver [embalagem.md](embalagem.md)).
 - **Kwai:** verificar como postar automaticamente (ver [pesquisa/tiktok-kwai.md](pesquisa/tiktok-kwai.md)).
