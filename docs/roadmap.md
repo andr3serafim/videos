@@ -35,8 +35,11 @@
 - 1.2 Consultar o INPI ✅ → [pesquisa/marca.md](pesquisa/marca.md)
   - Depósito do pedido de registro: feito pelo usuário, de preferência com um agente de propriedade industrial. **Urgente**, porque a janela abriu em 10/11/2026 (D25). ⏳
 - 1.3 Nome final ✅ ("Como Assim?", D25) e um plano B ⏭️ (pulado por decisão do usuário em 17/12/2026)
-- 1.4 Criar um e-mail dedicado com verificação em duas etapas (feito pelo usuário) ← *estamos aqui*
-- 1.5 Criar e configurar as contas ("não é para crianças", idioma, país; "Sobre" com "do zero ao nerd" e público adolescente e adulto, D24; @ da D26; link do YouTube na bio do TikTok e do Kwai)
+- 1.4 Criar um e-mail dedicado com verificação em duas etapas (feito pelo usuário) ✅
+- 1.5 Criar e configurar as contas ("não é para crianças", idioma, país; "Sobre" com "do zero ao nerd" e público adolescente e adulto, D24; @ da D26; link do YouTube na bio do TikTok) ← *estamos aqui*
+  - TikTok `@comoassimexplica`: conta criada ✅ (confirmada em 17/12/2026); falta configurar ⏳
+  - YouTube `@comoassimexplicaa`: criar e configurar ⏳
+  - Kwai: ⏭️ adiado (D27)
 
 ## Fase 2 · Laboratório de ferramentas
 
@@ -112,7 +115,7 @@ Implantação gradual sugerida: nem todos precisam ser agentes independentes no 
 
 - 6.1 YouTube por API
 - 6.2 TikTok (auditoria, serviço auditado ou rascunho)
-- 6.3 Kwai
+- 6.3 Kwai (adiado pela D27; antes, criar a conta e checar o @)
 - 6.4 Agente de análise
 - 6.5 Aumentar o ritmo
 
@@ -128,4 +131,4 @@ Mascote, finanças, "A pergunta é sua" e "Prova Real".
 - **@ (D26):** os @ escolhidos só ficam garantidos quando as contas forem criadas (1.4 e 1.5). Até lá, qualquer pessoa pode pegá-los.
 - **D10:** teste cego de voz para escolher o narrador oficial (2.1).
 - **Embalagem (0.6):** confirmar o limite de caracteres do título antes do corte no celular e como Shorts, TikTok e Kwai tratam a capa dos vídeos (ver [embalagem.md](embalagem.md)).
-- **Kwai:** verificar como postar automaticamente (ver [pesquisa/tiktok-kwai.md](pesquisa/tiktok-kwai.md)).
+- **Kwai (adiado pela D27):** verificar como postar automaticamente (ver [pesquisa/tiktok-kwai.md](pesquisa/tiktok-kwai.md)) e se o `@comoassimexplica` continua livre quando a conta for criada.
