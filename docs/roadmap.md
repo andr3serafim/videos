@@ -11,9 +11,9 @@
 1. Confirmar que `D:\andr3\videos` está ligado ao remoto `https://github.com/andr3serafim/videos.git`. ✅
 2. **Propor** (sem criar ainda) a estrutura de governança e esperar a aprovação do usuário. ✅ (aprovada sem README.md)
 3. Criar os arquivos aprovados a partir do handoff, sem perder informação, e fazer commit. ✅
-4. O usuário roda **`/init`** (comando nativo) para gerar o `CLAUDE.md` já com os documentos presentes. Depois, revisar o `CLAUDE.md` junto com o usuário para garantir que as regras de trabalho de [contexto.md](contexto.md) estão nele. ← *estamos aqui*
-5. Commit + push. ⏳
-6. Retomar o roadmap em **0.4 / 0.5** (pedir aprovação formal) e seguir para **0.6**. ⏳
+4. O usuário roda **`/init`** (comando nativo) para gerar o `CLAUDE.md` já com os documentos presentes. Depois, revisar o `CLAUDE.md` junto com o usuário para garantir que as regras de trabalho de [contexto.md](contexto.md) estão nele. ✅
+5. Commit + push. ✅
+6. Retomar o roadmap em **0.4 / 0.5** (pedir aprovação formal) e seguir para **0.6**. ← *estamos aqui*
 
 ---
 
