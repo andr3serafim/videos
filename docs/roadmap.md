@@ -39,7 +39,7 @@
 ## Fase 2 · Laboratório de ferramentas
 
 - 2.1 Teste cego de voz → voz oficial
-- 2.2 Protótipo HTML com 3 direções de arte (o usuário vai trazer referências visuais nesta etapa e quer receber novas direções, rodada após rodada, até decidir o estilo que vai para a esteira de produção)
+- 2.2 Protótipo HTML com 3 direções de arte, sempre estilizadas, sem fotorrealismo (D19). O usuário vai trazer referências visuais nesta etapa e quer receber novas direções, rodada após rodada, até decidir o estilo que vai para a esteira de produção. Diorama de papel e planta neon (D18) são só os primeiros candidatos.
 - 2.3 Teste de 30 s em movimento
 - 2.4 Legenda
 - 2.5 Montagem e renderização
@@ -122,5 +122,6 @@ Mascote, finanças, "A pergunta é sua" e "Prova Real".
 
 - **D1:** o nome "Como Assim?" depende da verificação dos @ (1.1) e do INPI (1.2).
 - **D10:** teste cego de voz para escolher o narrador oficial (2.1).
+- **Selo "explica como se eu tivesse 10" (D9):** verificar se essa linguagem pode levar o YouTube a classificar o canal como conteúdo para crianças, o que contraria a D3. Fazer antes da fase 1. (Alerta do levantamento de referências do usuário, 17/12/2026.)
 - **Embalagem (0.6):** confirmar o limite de caracteres do título antes do corte no celular e como Shorts, TikTok e Kwai tratam a capa dos vídeos (ver [embalagem.md](embalagem.md)).
 - **Kwai:** verificar como postar automaticamente (ver [pesquisa/tiktok-kwai.md](pesquisa/tiktok-kwai.md)).

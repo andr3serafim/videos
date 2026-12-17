@@ -8,7 +8,7 @@
 - **A embalagem vem antes do roteiro** (D18).
 - **Nunca prometer o que o vídeo não entrega** (D19).
 - **Medição:** CTR com o "Testar e comparar" do YouTube (D18).
-- **Visual:** o estilo de produção **ainda não está decidido**. Na 2.2, o usuário vai receber várias direções de arte até chegar ao formato que espera, e só então ele segue para a esteira. Cores, tipografia e acabamento da thumb dependem dessa decisão.
+- **Visual:** sempre estilizado, sem fotorrealismo (D19). O estilo específico de produção **ainda não está decidido**. Na 2.2, o usuário vai receber várias direções de arte até chegar ao formato que espera, e só então ele segue para a esteira. Cores, tipografia e acabamento da thumb dependem dessa decisão.
 
 ## Título
 
