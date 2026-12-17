@@ -28,6 +28,40 @@ Fontes:
 
 - YouTube: support.google.com/youtube/answer/14328491
 
+## Conteúdo "made for kids" (COPPA) — verificado em 17/12/2026
+
+Por que importa: a D3 diz que o canal **não é infantil**, e a D9 prevê o selo "explica como se eu tivesse 10" em toda thumbnail.
+
+**Fatores do YouTube** (nenhum define o caso sozinho):
+- assunto (por exemplo, educação para pré-escolares);
+- se crianças são o público pretendido (inclusive nos metadados) ou o público real;
+- crianças atuando no vídeo;
+- personagens, celebridades ou brinquedos que atraem crianças, inclusive animados;
+- **linguagem feita para crianças entenderem**;
+- atividades infantis (faz de conta, músicas e jogos simples, educação infantil);
+- músicas, histórias e poemas infantis;
+- evidências sobre o público;
+- se o conteúdo é anunciado para crianças.
+
+**O que mais as páginas dizem:**
+- Ser "seguro ou apropriado para todos" **não** torna o conteúdo infantil. Conteúdo para adolescentes ou mais velhos é "público geral", e animação que agrada a todos também.
+- **Público misto conta como "made for kids"**: se crianças forem *um* dos públicos-alvo, mesmo que não o principal, o vídeo entra na categoria. Não existe opção "misto" no painel.
+- Um aviso "13+" ajuda, mas é pesado contra os outros fatores e contra declarações que o contradigam.
+- O YouTube só substitui a escolha do criador em caso de erro ou abuso. Marcar errado pode ter consequências na plataforma e legais (COPPA).
+- Efeitos de ser "made for kids": limita a coleta de dados e vários recursos, e aumenta a chance de o vídeo ser recomendado junto com vídeos infantis.
+
+**FTC (orientação de 2019 para donos de canal):**
+- Cores vivas ou personagens animados não bastam para tornar um vídeo infantil.
+- Declarar no "Sobre" que o público é de crianças com menos de 13 anos é um sinal forte.
+- Vale observar se sites e blogs para pais citam o canal.
+
+Fontes:
+- support.google.com/youtube/answer/9528076
+- support.google.com/youtube/answer/9684541
+- ftc.gov/business-guidance/blog/2019/11/youtube-channel-owners-your-content-directed-children
+
+**Leitura para o canal (análise do Claude, não é parecer jurídico):** o selo "explica como se eu tivesse 10" põe uma idade abaixo de 13 anos em **toda** thumbnail, e a linguagem infantil é um fator listado. Sozinho, ele não torna o canal infantil. Mas, somado a personagens animados e explicações simples, pode sugerir que crianças são *um* dos públicos, e público misto já basta para "made for kids". O mesmo vale, em menor grau, para o marcador "10 anos" do Nível 1 (D18) dentro dos vídeos.
+
 ## Verificações pendentes (item 0.6, embalagem)
 
 - Quantos caracteres do título aparecem antes do corte no celular.
