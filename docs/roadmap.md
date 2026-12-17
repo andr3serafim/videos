@@ -1,6 +1,6 @@
 # Roadmap — arquivo vivo (atualizar a cada avanço)
 
-> Legenda: ✅ concluído · 🟡 pendente (teste ou aprovação formal) · ⏳ não iniciado · ← *estamos aqui*
+> Legenda: ✅ concluído · 🟡 pendente (teste ou aprovação formal) · ⏳ não iniciado · ⏭️ pulado · ← *estamos aqui*
 > Regra: **um passo de cada vez, sem pular etapas** (ver [contexto.md](contexto.md)).
 > Última atualização: 17/12/2026.
 
@@ -34,8 +34,8 @@
 - 1.1 Verificar se os @ estão livres (YouTube, TikTok, Kwai). ✅ (D26): `@comoassimexplicaa` no YouTube e `@comoassimexplica` no TikTok e no Kwai (ver [pesquisa/tiktok-kwai.md](pesquisa/tiktok-kwai.md))
 - 1.2 Consultar o INPI ✅ → [pesquisa/marca.md](pesquisa/marca.md)
   - Depósito do pedido de registro: feito pelo usuário, de preferência com um agente de propriedade industrial. **Urgente**, porque a janela abriu em 10/11/2026 (D25). ⏳
-- 1.3 Nome final ✅ ("Como Assim?", D25) e um plano B ⏳ ← *próximo passo*
-- 1.4 Criar um e-mail dedicado com verificação em duas etapas
+- 1.3 Nome final ✅ ("Como Assim?", D25) e um plano B ⏭️ (pulado por decisão do usuário em 17/12/2026)
+- 1.4 Criar um e-mail dedicado com verificação em duas etapas (feito pelo usuário) ← *estamos aqui*
 - 1.5 Criar e configurar as contas ("não é para crianças", idioma, país; "Sobre" com "do zero ao nerd" e público adolescente e adulto, D24; @ da D26; link do YouTube na bio do TikTok e do Kwai)
 
 ## Fase 2 · Laboratório de ferramentas
