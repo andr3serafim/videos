@@ -1,0 +1,126 @@
+# Roadmap — arquivo vivo (atualizar a cada avanço)
+
+> Legenda: ✅ concluído · 🟡 pendente (teste ou aprovação formal) · ⏳ não iniciado · ← *estamos aqui*
+> Regra: **um passo de cada vez, sem pular etapas** (ver [contexto.md](contexto.md)).
+> Última atualização: 17/12/2026.
+
+---
+
+## Setup do repositório (próximos passos do handoff)
+
+1. Confirmar que `D:\andr3\videos` está ligado ao remoto `https://github.com/andr3serafim/videos.git`. ✅
+2. **Propor** (sem criar ainda) a estrutura de governança e esperar a aprovação do usuário. ✅ (aprovada sem README.md)
+3. Criar os arquivos aprovados a partir do handoff, sem perder informação, e fazer commit. ✅
+4. O usuário roda **`/init`** (comando nativo) para gerar o `CLAUDE.md` já com os documentos presentes. Depois, revisar o `CLAUDE.md` junto com o usuário para garantir que as regras de trabalho de [contexto.md](contexto.md) estão nele. ← *estamos aqui*
+5. Commit + push. ⏳
+6. Retomar o roadmap em **0.4 / 0.5** (pedir aprovação formal) e seguir para **0.6**. ⏳
+
+---
+
+## Fase 0 · Fundação ← *estamos aqui*
+
+- 0.1 Identidade ✅
+- 0.2 Pilares ✅
+- 0.3 Formato ✅
+- 0.4 DNA criativo V1 🟡 → [dna-criativo.md](dna-criativo.md)
+- 0.5 Regras de conformidade 🟡 → [conformidade.md](conformidade.md)
+- 0.6 Regras de embalagem (título e thumbnail) ⏳
+- 0.7 Ritmo de publicação e critérios de sucesso dos pilotos ⏳
+- 0.8 Pontos de participação humana (pauta, fontes, corte final) ⏳
+
+## Fase 1 · Marca e contas
+
+- 1.1 Verificar se os @ estão livres (YouTube, TikTok, Kwai)
+- 1.2 Consultar o INPI
+- 1.3 Nome final e um plano B
+- 1.4 Criar um e-mail dedicado com verificação em duas etapas
+- 1.5 Criar e configurar as contas ("não é para crianças", idioma, país)
+
+## Fase 2 · Laboratório de ferramentas
+
+- 2.1 Teste cego de voz → voz oficial
+- 2.2 Protótipo HTML com 3 direções de arte
+- 2.3 Teste de 30 s em movimento
+- 2.4 Legenda
+- 2.5 Montagem e renderização
+- 2.6 Trilhas e o som "Como assim?!", com licença
+- 2.7 Custo e tempo por minuto de vídeo
+- 2.8 Logo e banner
+- 2.9 Protótipo HTML do fluxo de produção
+
+## Fase 3 · Pilotos assistidos
+
+- 3.1 Escolher 5 pautas
+- 3.2 Pesquisa com fontes + checagem do usuário
+- 3.3 Embalagem
+- 3.4 Roteiro
+- 3.5 Piloto 1: produzir, revisar e ajustar
+- 3.6 Pilotos 2 a 5, registrando tempo, custo e decisões (vira o manual dos agentes)
+- 3.7 Publicar e medir
+- 3.8 Retrospectiva
+
+## Fase 4 · Design da esteira no OpenBot
+
+- 4.1 Etapas viram tarefas
+- 4.2 Agentes, revisores por etapa e revisor final
+- 4.3 Arquivos que um agente entrega ao outro
+- 4.4 Aprovações humanas
+- 4.5 Protótipo HTML
+- 4.6 Spec + plano revisados pelo Advisor → .md final de design
+
+### Insumos para a fase 4: sugestões do usuário (17/12/2026, ainda não aprovadas como decisão)
+
+Estrutura completa de agentes sugerida:
+
+| # | Agente | Responsabilidade |
+|---|---|---|
+| 01 | Executive Producer | Coordena toda a operação, distribui tarefas e controla orçamento. |
+| 02 | Trend Scout | Identifica tendências, oportunidades e assuntos relevantes. |
+| 03 | Research Analyst | Pesquisa informações em fontes confiáveis. |
+| 04 | Scriptwriter | Produz roteiros originais, narrativas e analogias. |
+| 05 | Fact Checker | Verifica fatos, números, fontes e possíveis alucinações. |
+| 06 | Creative Director | Define a direção artística e a linguagem narrativa. |
+| 07 | Storyboard Artist | Transforma o roteiro em cenas planejadas. |
+| 08 | Visual Artist | Gera imagens, personagens, cenários e ilustrações. |
+| 09 | Motion Designer | Produz animações, movimentos e efeitos visuais. |
+| 10 | Audio Engineer | Produz narração, trilha sonora e efeitos sonoros. |
+| 11 | Video Editor | Monta vídeos, sincroniza áudio e adiciona legendas. |
+| 12 | Compliance Officer | Fiscaliza direitos autorais e políticas das plataformas. |
+| 13 | SEO & Packaging Specialist | Cria títulos, thumbnails e descrições. |
+| 14 | Publishing Manager | Prepara, agenda e publica conteúdos autorizados. |
+| 15 | Growth Analyst | Analisa retenção, audiência, receitas e desempenho. |
+
+Correções de organização indicadas pelo usuário:
+
+- O **Video Editor** integra a equipe de criação.
+- O **Compliance Officer** é responsável pelo controle de conformidade.
+- A **verificação factual** (Fact Checker) também funciona como uma etapa independente de qualidade.
+
+Implantação gradual sugerida: nem todos precisam ser agentes independentes no primeiro momento. Começar com **seis agentes multifuncionais** e, conforme a complexidade aumentar, dividir as responsabilidades até atingir a estrutura completa. (A composição dos seis agentes ainda não foi definida.)
+
+## Fase 5 · Construção (worktree própria)
+
+- 5.1 Um agente por vez, testado isoladamente
+- 5.2 Encadear de dois em dois
+- 5.3 Rodar de ponta a ponta e comparar com o piloto (sem regressão)
+
+## Fase 6 · Publicação e aprendizado
+
+- 6.1 YouTube por API
+- 6.2 TikTok (auditoria, serviço auditado ou rascunho)
+- 6.3 Kwai
+- 6.4 Agente de análise
+- 6.5 Aumentar o ritmo
+
+## Fase 7 · Expansão
+
+Mascote, finanças, "A pergunta é sua" e "Prova Real".
+
+---
+
+## Pendências abertas
+
+- **D1:** o nome "Como Assim?" depende da verificação dos @ (1.1) e do INPI (1.2).
+- **D10:** teste cego de voz para escolher o narrador oficial (2.1).
+- **0.4 e 0.5:** aguardam aprovação formal do usuário.
+- **Kwai:** verificar como postar automaticamente (ver [pesquisa/tiktok-kwai.md](pesquisa/tiktok-kwai.md)).

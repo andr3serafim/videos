@@ -1,0 +1,29 @@
+# Registro de decisões
+
+> Numeração sequencial e permanente: uma decisão nunca é renumerada nem apagada. Se for revista, registrar uma nova decisão que a substitui e marcar a antiga.
+> Legenda: ✅ decidido · 🟡 pendente (teste ou aprovação formal) · ⏳ não iniciado
+> D1–D15: sessão de planejamento de 17/12/2026 (`docs/handoff/HANDOFF.md`).
+
+| # | Decisão | Status |
+|---|---|---|
+| D1 | Nome / marca principal: **"Como Assim?"** (ainda depende de verificar os @ e o INPI na fase 1) | ✅ |
+| D2 | Slogan / identidade: "O mundo é complicado. Entender não precisa ser." Missão: transformar assuntos complexos em histórias simples, divertidas e visualmente memoráveis. Personalidade: curiosa, inteligente, bem-humorada e acessível. | ✅ |
+| D3 | Público: **adolescentes e adultos curiosos. NÃO é um canal infantil** (configurar "não é conteúdo para crianças"). Inspiração no conceito ELI5. | ✅ |
+| D4 | Pilares de temas: (1) tecnologia do dia a dia, (2) ciência do cotidiano, (3) como o mundo funciona por trás. | ✅ |
+| D5 | **Finanças, saúde e jurídico ficam fora do lançamento.** O YouTube não monetiza personas de IA nesses temas, e a narração será sintética. Reavaliar na fase 7. | ✅ |
+| D6 | **Mascote adiado.** Os primeiros vídeos terão só narração, animação e legenda. Ideia futura: um explorador extraterrestre que chega à Terra e tenta entender o que os humanos acham "normal" (personagem 100% IA, com Character Bible). | ✅ |
+| D7 | Formato: vídeo longo 16:9 de **8 a 12 min**. Curtos de **60 a 90 s com roteiro próprio** (não são cortes do longo) e **valem sozinhos**: uma ideia, fechada e com loop. | ✅ |
+| D8 | Gancho: a pergunta "como assim…?" como texto na tela nos primeiros 3 s, seguida de analogia → explicação em camadas → surpresa final. | ✅ |
+| D9 | Thumbnail: 2 a 4 palavras grandes sobre o tema + **selo pequeno fixo "explica como se eu tivesse 10"** num canto. | ✅ |
+| D10 | Narrador: voz sintética fixa, que nunca muda depois de escolhida. Candidatas: **ElevenLabs v4** (melhor qualidade), **Gemini 3.8 Flash TTS** (melhor custo-benefício), Fish Audio (alternativa). Escolha final por **teste cego** (fase 2.1). | 🟡 teste pendente |
+| D11 | Personagem / visual 100% feito com IA (o usuário não quer ilustrador). | ✅ |
+| D12 | Disponibilidade do usuário: **8 h por dia**. Ritmo inicial: **3 a 4 vídeos longos por semana + 2 curtos por dia**. Subir para 1 longo por dia quando os pilotos provarem a qualidade. | ✅ |
+| D13 | Revisão: o Advisor (Opus) + **um agente revisor por etapa** da esteira + **um revisor final** de conformidade e qualidade. | ✅ |
+| D14 | OpenBot **instalado localmente** (implica que a máquina precisa estar ligada quando as rotinas rodarem). | ✅ |
+| D15 | Pasta local: `D:\andr3\videos` · Repositório: https://github.com/andr3serafim/videos.git | ✅ |
+| D16 | **A esteira automatizada de produção roda nos agentes do OpenBot**: os vídeos dela não são criados neste repositório. O repositório guarda a base: governança, decisões, regras, pesquisa, especificações e protótipos. Primeiro a base inteira, depois a esteira. (17/12/2026) | ✅ |
+
+## Itens em aprovação (fora da tabela até a aprovação formal)
+
+- **0.4 DNA criativo V1** → [dna-criativo.md](dna-criativo.md) 🟡
+- **0.5 Regras de conformidade** → [conformidade.md](conformidade.md) 🟡
