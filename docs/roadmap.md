@@ -30,13 +30,12 @@
 
 ## Fase 1 · Marca e contas ← *estamos aqui*
 
-- Antes de 1.1: resolver a pendência do selo "explica como se eu tivesse 10" (ver Pendências abertas) ⏳
-
-- 1.1 Verificar se os @ estão livres (YouTube, TikTok, Kwai)
+- Antes de 1.1: resolver a pendência do selo "explica como se eu tivesse 10" ✅ (D24: selo removido)
+- 1.1 Verificar se os @ estão livres (YouTube, TikTok, Kwai) ← *próximo passo*
 - 1.2 Consultar o INPI
 - 1.3 Nome final e um plano B
 - 1.4 Criar um e-mail dedicado com verificação em duas etapas
-- 1.5 Criar e configurar as contas ("não é para crianças", idioma, país)
+- 1.5 Criar e configurar as contas ("não é para crianças", idioma, país; "Sobre" com "do zero ao nerd" e público adolescente e adulto, D24)
 
 ## Fase 2 · Laboratório de ferramentas
 
@@ -48,7 +47,7 @@
 - 2.5 Montagem e renderização
 - 2.6 Trilhas e o som "Como assim?!", com licença
 - 2.7 Custo e tempo por minuto de vídeo
-- 2.8 Logo e banner
+- 2.8 Logo e banner (o banner leva a promessa "do zero ao nerd", D24)
 - 2.9 Protótipo HTML do fluxo de produção
 
 ## Fase 3 · Pilotos assistidos
@@ -126,6 +125,5 @@ Mascote, finanças, "A pergunta é sua" e "Prova Real".
 
 - **D1:** o nome "Como Assim?" depende da verificação dos @ (1.1) e do INPI (1.2).
 - **D10:** teste cego de voz para escolher o narrador oficial (2.1).
-- **Selo "explica como se eu tivesse 10" (D9):** verificar se essa linguagem pode levar o YouTube a classificar o canal como conteúdo para crianças, o que contraria a D3. Fazer antes da fase 1. (Alerta do levantamento de referências do usuário, 17/12/2026.)
 - **Embalagem (0.6):** confirmar o limite de caracteres do título antes do corte no celular e como Shorts, TikTok e Kwai tratam a capa dos vídeos (ver [embalagem.md](embalagem.md)).
 - **Kwai:** verificar como postar automaticamente (ver [pesquisa/tiktok-kwai.md](pesquisa/tiktok-kwai.md)).

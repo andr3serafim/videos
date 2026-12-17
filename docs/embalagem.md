@@ -1,6 +1,6 @@
 # Regras de embalagem: título e thumbnail (item 0.6 do roadmap) — ✅ aprovado (D20, 17/12/2026)
 
-> Base: D8, D9, D18 (DNA criativo) e D19 (conformidade) em [decisoes.md](decisoes.md).
+> Base: D8, D9 (revista pela D24), D18 (DNA criativo) e D19 (conformidade) em [decisoes.md](decisoes.md).
 > Itens marcados *(a confirmar)* dependem de pesquisa ou de etapas futuras.
 
 ## Princípios
@@ -23,8 +23,7 @@
 
 - A imagem é **uma cena da Viagem Impossível** (D18), com um só elemento central, legível em tamanho pequeno.
 - **2 a 4 palavras grandes** (D9) que **complementam** o título, sem repeti-lo.
-- **Selo fixo "explica como se eu tivesse 10"** (D9), sempre no mesmo canto. Nenhum outro texto.
-- Não existe selo "checado com fontes" (removido pela D23). As fontes ficam na descrição do vídeo.
+- **Nenhum selo e nenhum outro texto.** O selo "explica como se eu tivesse 10" foi removido pela D24, por risco de classificação como conteúdo infantil. O selo "checado com fontes" foi removido pela D23, e as fontes ficam na descrição do vídeo.
 - De 2 a 3 versões por vídeo, para o "Testar e comparar".
 
 ## Verticais (Shorts, TikTok, Kwai)

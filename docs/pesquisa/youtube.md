@@ -62,6 +62,8 @@ Fontes:
 
 **Leitura para o canal (análise do Claude, não é parecer jurídico):** o selo "explica como se eu tivesse 10" põe uma idade abaixo de 13 anos em **toda** thumbnail, e a linguagem infantil é um fator listado. Sozinho, ele não torna o canal infantil. Mas, somado a personagens animados e explicações simples, pode sugerir que crianças são *um* dos públicos, e público misto já basta para "made for kids". O mesmo vale, em menor grau, para o marcador "10 anos" do Nível 1 (D18) dentro dos vídeos.
 
+**Resultado:** o usuário decidiu tirar o selo e renomear o Nível 1 para "Do zero" (D24, 17/12/2026).
+
 ## Verificações pendentes (item 0.6, embalagem)
 
 - Quantos caracteres do título aparecem antes do corte no celular.
