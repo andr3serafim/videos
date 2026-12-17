@@ -40,6 +40,26 @@
   - TikTok `@comoassimexplica`: conta criada ✅ (confirmada em 17/12/2026); falta configurar ⏳
   - YouTube `@comoassimexplicaa`: criar e configurar ⏳
   - Kwai: ⏭️ adiado (D27)
+  - **Checklist do YouTube (feito pelo usuário):**
+    1. Canal como conta de marca, com o nome "Como Assim?".
+    2. Identificador `@comoassimexplicaa`.
+    3. País Brasil; canal "não destinado a crianças".
+    4. Envio padrão: português (Brasil) e "não é conteúdo para crianças". O rótulo de "alterado ou sintético" é marcado vídeo a vídeo, só quando houver cena realista (D19).
+    5. Verificação por telefone, que libera vídeos com mais de 15 minutos e thumbnails personalizadas.
+    6. "Sobre" da D28.
+    7. Logo e banner esperam o parecer sobre a marca (D25).
+  - **Checklist do TikTok (feito pelo usuário):**
+    1. Nome de exibição "Como Assim?".
+    2. Bio da D28, com o link do YouTube. Se o campo de link não estiver liberado, colocar `@comoassimexplicaa` no texto.
+    3. Conta pública, no tipo padrão.
+    4. Nada publicado por enquanto.
+  - **Verificação pendente:** confirmar se uma conta comercial do TikTok fica de fora do programa de recompensas (antes da Fase 6).
+  - **"Sobre" do YouTube (D28):**
+    > O mundo é complicado. Entender não precisa ser.
+    > No Como Assim?, perguntas do dia a dia viram explicações **do zero ao nerd**: a tecnologia que você usa sem pensar, a ciência por trás do cotidiano e como o mundo funciona por trás das cortinas. Para adolescentes e adultos curiosos.
+    > As fontes de cada vídeo ficam na descrição. Visual e narração produzidos com IA.
+  - **Bio do TikTok (D28):**
+    > O mundo explicado do zero ao nerd 🤯 Vídeos completos no YouTube 👇
 
 ## Fase 2 · Laboratório de ferramentas
 
