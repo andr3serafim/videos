@@ -10,7 +10,7 @@
 - **Nunca clonar a voz de outra pessoa.**
 - Originalidade: cada vídeo com analogia própria, arco narrativo e roteiro escrito do zero (evita a regra contra "conteúdo genérico, repetitivo ou de template").
 - Imagens só geradas por nós ou licenciadas. Música só da Biblioteca de Áudio do YouTube ou de um gerador com licença comercial paga. Nunca trechos de filmes, TV ou outros criadores. Fontes de letra só com licença comercial.
-- Toda afirmação com fonte registrada no arquivo de pesquisa, conferida pelo revisor e pelo usuário.
+- Toda afirmação com fonte registrada no arquivo de pesquisa, conferida pelo agente de checagem e pelo revisor final. *(Revisto pela D23; antes: "conferida pelo revisor e pelo usuário". Ver [participacao-humana.md](participacao-humana.md).)*
 - Título e thumb nunca prometem algo que o vídeo não entrega.
 
 ## TikTok e Kwai

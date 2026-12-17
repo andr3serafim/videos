@@ -1,6 +1,7 @@
 # Ritmo de publicação e critérios de sucesso dos pilotos (item 0.7 do roadmap) — ✅ aprovado (D21, 17/12/2026)
 
 > Base: D12 (ritmo, revista por esta decisão), D13 (revisão), D18 (DNA criativo), D19 (conformidade) e D20 (embalagem) em [decisoes.md](decisoes.md).
+> Complementado pela D22 ([participacao-humana.md](participacao-humana.md)): depois dos pilotos, as pessoas de fora assistem só por amostragem; nos curtos, o critério "primeiros 30 s" vira "primeiro frame e primeiros 3 s".
 > Os números marcados como *(aposta)* foram propostos pelo Claude e aprovados pelo usuário como ponto de partida. Revisar com os dados.
 
 ## O que o usuário quer sentir (a origem dos critérios)

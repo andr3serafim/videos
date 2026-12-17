@@ -24,7 +24,7 @@
 - A imagem é **uma cena da Viagem Impossível** (D18), com um só elemento central, legível em tamanho pequeno.
 - **2 a 4 palavras grandes** (D9) que **complementam** o título, sem repeti-lo.
 - **Selo fixo "explica como se eu tivesse 10"** (D9), sempre no mesmo canto. Nenhum outro texto.
-- O selo "checado com fontes" (D18) **não vai na thumb**: aparece só no vídeo e na descrição.
+- Não existe selo "checado com fontes" (removido pela D23). As fontes ficam na descrição do vídeo.
 - De 2 a 3 versões por vídeo, para o "Testar e comparar".
 
 ## Verticais (Shorts, TikTok, Kwai)
@@ -36,4 +36,4 @@
 
 ## Aprovação
 
-Quem aprova a embalagem de cada vídeo será definido no item 0.8 (pontos de participação humana).
+O usuário aprova a embalagem junto com a pauta, uma vez por semana (D22, [participacao-humana.md](participacao-humana.md)).

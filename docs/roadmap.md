@@ -26,9 +26,11 @@
 - 0.5 Regras de conformidade ✅ (D19) → [conformidade.md](conformidade.md)
 - 0.6 Regras de embalagem (título e thumbnail) ✅ (D20) → [embalagem.md](embalagem.md)
 - 0.7 Ritmo de publicação e critérios de sucesso dos pilotos ✅ (D21) → [ritmo-e-pilotos.md](ritmo-e-pilotos.md)
-- 0.8 Pontos de participação humana (pauta, fontes, corte final) ← *estamos aqui*
+- 0.8 Pontos de participação humana (pauta, fontes, corte final) ✅ (D22, D23) → [participacao-humana.md](participacao-humana.md)
 
-## Fase 1 · Marca e contas
+## Fase 1 · Marca e contas ← *estamos aqui*
+
+- Antes de 1.1: resolver a pendência do selo "explica como se eu tivesse 10" (ver Pendências abertas) ⏳
 
 - 1.1 Verificar se os @ estão livres (YouTube, TikTok, Kwai)
 - 1.2 Consultar o INPI
@@ -38,6 +40,7 @@
 
 ## Fase 2 · Laboratório de ferramentas
 
+- 2.0 Panorama de ferramentas de geração de vídeo: pesquisa ampla e com fontes, sem favorecer nenhuma ferramenta (inclusive o HyperFrames). Cobre todas as camadas: imagem das cenas, movimento, textos e grafismos animados, voz, montagem e renderização. Compara qualidade, consistência de estilo, licença comercial, custo, acesso por API e se roda dentro do OpenBot. Resultado em `pesquisa/`.
 - 2.1 Teste cego de voz → voz oficial
 - 2.2 Protótipo HTML com 3 direções de arte, sempre estilizadas, sem fotorrealismo (D19). O usuário vai trazer referências visuais nesta etapa e quer receber novas direções, rodada após rodada, até decidir o estilo que vai para a esteira de produção. Diorama de papel e planta neon (D18) são só os primeiros candidatos.
 - 2.3 Teste de 30 s em movimento
@@ -51,7 +54,7 @@
 ## Fase 3 · Pilotos assistidos
 
 - 3.1 Escolher 5 pautas
-- 3.2 Pesquisa com fontes + checagem do usuário
+- 3.2 Pesquisa com fontes + checagem pelo agente de checagem; o usuário confere uma única vez, para calibrar o agente (D23)
 - 3.3 Embalagem
 - 3.4 Roteiro
 - 3.5 Piloto 1: produzir, revisar e ajustar
@@ -65,6 +68,7 @@
 - 4.2 Agentes, revisores por etapa e revisor final
 - 4.3 Arquivos que um agente entrega ao outro
 - 4.4 Aprovações humanas
+  - Questão aberta: com as pessoas de fora assistindo só por amostragem (D22), como fica a regra de aprovação "nenhum trecho marcado 'pularia' por mais de uma pessoa" (D21) nos vídeos de produção que ninguém de fora assistiu?
 - 4.5 Protótipo HTML
 - 4.6 Spec + plano revisados pelo Advisor → .md final de design
 
