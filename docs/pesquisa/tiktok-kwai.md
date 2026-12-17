@@ -34,6 +34,8 @@ Como foi feito: leitura das páginas públicas de perfil, sem login. "Parece liv
 | `comoassim.tv` | parece livre | ocupado ("Como Assim?! 🎬", curiosidades animadas) | parece livre |
 | `comoassimbr` | ocupado ("Como Assim Brasil") | não verificado | parece livre |
 | **`ocomoassim`** | **parece livre** | **parece livre** | **parece livre** |
+| `tipocomoassim` | ocupado (canal abandonado: 1 vídeo de 15 anos atrás) | ocupado (conta "TIPOCOMOASSIM" vazia: 0 seguidores, 0 curtidas) | parece livre |
+| `comoassimexplicaa` | parece livre | não verificado | não verificado |
 
 **O único @ que parece livre nas três é `@ocomoassim`.**
 
