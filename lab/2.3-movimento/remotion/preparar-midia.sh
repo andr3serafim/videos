@@ -22,3 +22,13 @@ cp ../../2.2-arte/saida/r4/eiffel-mundo.jpg public/eiffel-mundo.jpg
 "$FF" -v error -y -f lavfi -i "aevalsrc='0.55*sin(2*PI*(48+110*exp(-mod(t,0.5)*30))*mod(t,0.5))*exp(-mod(t,0.5)*7)+0.10*(random(0)-0.5)*exp(-mod(t+0.25,0.5)*70)+0.06*(random(0)-0.5)*exp(-mod(t+0.125,0.25)*110)+0.09*sin(2*PI*55*t)*(0.6+0.4*sin(2*PI*0.5*t))+0.05*sin(2*PI*82.4*t)':d=30:s=44100" -af "afade=t=in:d=0.3" public/sfx/trilha.wav
 
 echo "Pronto. Os quadros s1-torre, s2-topo, s3-atomos e s4-rebites (DaVinci, Nano Banana 3, 9:16 2K) precisam estar em public/."
+
+# --- Short das formigas (FormigasShort, ~65 s) ---
+# Quadros: DaVinci, Nano Banana 3, 9:16 2K, gerados por ../formigas/quadros.py (q08 ficou fora da edição;
+# o q01 usado é a versão refeita, q01b). Narração: ../formigas/narrar.py (ElevenLabs, voz D32).
+mkdir -p public/formigas
+for i in 02 03 04 05 06 07 09 10 11 12 13 14 15; do cp ../formigas/saida/quadros/q$i.jpg public/formigas/q$i.jpg; done
+cp ../formigas/saida/quadros/q01b.jpg public/formigas/q01.jpg
+cp ../formigas/saida/narracao.mp3 public/formigas/narracao.mp3
+# Trilha ambiente de 66 s, mais calma que a do Eiffel (pulso a 100 bpm + notas graves)
+"$FF" -v error -y -f lavfi -i "aevalsrc='0.30*sin(2*PI*(50+70*exp(-mod(t,0.6)*30))*mod(t,0.6))*exp(-mod(t,0.6)*9)+0.05*(random(0)-0.5)*exp(-mod(t+0.3,0.6)*80)+0.08*sin(2*PI*55*t)*(0.6+0.4*sin(2*PI*0.2*t))+0.05*sin(2*PI*82.4*t)*(0.5+0.5*sin(2*PI*0.1*t))+0.03*sin(2*PI*164.8*t)*(0.5+0.5*sin(2*PI*0.15*t+1))':d=66:s=44100" -af "afade=t=in:d=0.5,lowpass=f=3000" public/formigas/ambiente.wav
