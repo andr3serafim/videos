@@ -1,7 +1,7 @@
-# Bíblia visual: "Mundo de nanquim", nível 2 (item 2.2 do roadmap) — 🟡 rascunho para aprovação
+# Bíblia visual: "Mundo de nanquim", nível 2 (item 2.2 do roadmap) — ✅ aprovado (D37, 18/12/2026), com itens a validar
 
 > Base: D19 (sem fotorrealismo), D33 (assinaturas visuais), D34 (Mundo de nanquim), D35 (imagens + Remotion) e D36 (nível 2 de realismo), em [decisoes.md](decisoes.md).
-> O que está marcado **(proposta)** ainda não foi aprovado pelo usuário. O que está marcado **(a validar)** espera a rodada de validação.
+> O texto foi aprovado pelo usuário (D37), com as três propostas. O que está marcado **(a validar)** espera a rodada de validação.
 
 ## Para que serve
 
@@ -61,14 +61,14 @@ Exemplo de preenchimento (rodada 5): `[CENA]` = "Wide scene: a vast Arctic sea o
 ## Ciência na imagem
 
 - O gerador **não** é fonte de ciência.
-- **(proposta)** Toda imagem com conteúdo científico passa pela checagem do dossiê antes de entrar no vídeo. Hoje a D23 cobre as fontes e o roteiro, não as imagens; isto a estenderia.
-- **(proposta)** Em cena de molécula, átomo ou estrutura que precisa estar certa, a estrutura é desenhada por código no Remotion (como os átomos do Short da 2.3), e a imagem gerada serve só de fundo e de ambiente. Motivo: na rodada 5, os 3 mergulhos saíram com oxigênios de 3 hidrogênios, embora o prompt pedisse 2. Na rodada 1, a molécula do ar saiu com 4 ou 5 átomos.
+- Toda imagem com conteúdo científico passa pela checagem do dossiê antes de entrar no vídeo (D37, que estende a D23 às imagens).
+- Em cena de molécula, átomo ou estrutura que precisa estar certa, a estrutura é desenhada por código no Remotion (como os átomos do Short da 2.3), e a imagem gerada serve só de fundo e de ambiente. Motivo: na rodada 5, os 3 mergulhos saíram com oxigênios de 3 hidrogênios, embora o prompt pedisse 2. Na rodada 1, a molécula do ar saiu com 4 ou 5 átomos.
 
 ## Thumb
 
 - Valem as regras da [embalagem.md](embalagem.md) (D20): 2 a 4 palavras grandes, a cena da Viagem Impossível, o teste a 120 px (D33, item 5).
 - A thumb sai da cena da Viagem Impossível (D18 e D20), enquadrada com **um assunto grande e poucos elementos**. Na rodada 5, a rede do gelo, densa, virou textura ilegível a 120 px; o problema é a densidade, não o mergulho.
-- **(proposta)** Na thumb, a resposta em amarelo usa um elemento grosso (faixa, seta ou contorno largo), porque a linha fina some a 120 px (rodada 5).
+- Na thumb, a resposta em amarelo usa um elemento grosso (faixa, seta ou contorno largo), porque a linha fina some a 120 px (rodada 5).
 - A 120 px o traço não aparece: a identidade vem do tom (papel claro e azuis frios) e do único ponto amarelo.
 
 ## Os 3 níveis do vídeo (D33, item 3)
