@@ -1,0 +1,16 @@
+# Chaves e segredos
+.env
+*.env
+
+# Áudio e vídeo gerados no laboratório (ficam só na máquina)
+lab/**/*.mp3
+lab/**/*.wav
+lab/**/*.mp4
+lab/**/saida/
+
+# Notas dos ouvintes (têm nomes; no roadmap vai só o resultado agregado)
+lab/**/notas/
+
+# Python
+__pycache__/
+.venv/

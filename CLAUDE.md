@@ -9,7 +9,7 @@ A base do canal de vídeos educativos **"Como Assim?"** (YouTube longo 16:9 e Sh
 - **D16:** a esteira automatizada de produção roda nos agentes do **OpenBot** (instalado localmente, com Claude como inteligência). Os vídeos dela não são criados aqui.
 - **D17:** os testes do laboratório de ferramentas (fase 2) e os pilotos assistidos (fase 3) são produzidos **neste repositório**.
 
-Por enquanto só existem documentos em `docs/`. Ainda não há código, build nem testes.
+Os documentos ficam em `docs/`. Os testes do laboratório (D17) ficam em `lab/`, uma pasta por item do roadmap (ex.: `lab/2.1-voz/`), com scripts Python só de biblioteca padrão e o ffmpeg (instalado via winget). Áudio, vídeo, chaves (`.env`) e notas de ouvintes ficam fora do git (ver `.gitignore`). Ainda não há build nem testes automatizados.
 
 ## Regras de trabalho (do usuário — obrigatórias)
 
