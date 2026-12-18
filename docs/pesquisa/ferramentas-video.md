@@ -99,6 +99,14 @@
 - (of) Licença: os termos dizem que a DaVinci não fica com a propriedade das imagens (11.5). Mas também dizem que o app é para uso "pessoal, de entretenimento e criativo", não para negócios, e que o uso comercial é por conta e risco do usuário (5.9). A página do MCP remete aos termos do plano.
 - (op) Serve bem para testes de laboratório, porque compara muitos modelos numa conta só. Para a esteira de um canal monetizado, a cláusula 5.9 é uma trava: confirmar com o suporte antes de usar em produção, ou gerar pela API oficial do modelo escolhido.
 
+### Remotion na prática (adicionado em 18/12/2026, a pedido do usuário)
+
+- (of) A licença grátis vale para "um indivíduo, para uso pessoal ou comercial", e para equipes de até 3 pessoas. A FAQ responde "Yes" a "posso ganhar dinheiro com a licença grátis?". Também diz que, com ela, dá para automatizar "qualquer número de renders, local ou na nuvem". A cobrança de Automators só vale para quem não se enquadra na licença grátis. Fonte: https://www.remotion.dev/docs/license/faq.md (lida em 18/12/2026).
+- (of) Na versão 5.0, ainda "upcoming" e sem data, freelancers e fundadores passam a contar no limite de pessoas, e quem é Automator passa a ter telemetria obrigatória. Quem não atualiza pode ficar na 4.0. Fonte: https://www.remotion.dev/docs/license/5-0-changes.md (18/12/2026).
+- (of) As skills oficiais para agentes ficam em https://github.com/remotion-dev/skills (versão 4.0.550, lida em 18/12/2026). São 14, cobrindo criação, markup, render, legendas, efeitos e licença. Instala com `npx create-video@latest --skills` ou `npx remotion skills add`.
+- (t) Teste em `lab/2.3-movimento/remotion/`: vídeo de 15 s em 1920×1080 feito com 1 imagem do Mundo de nanquim e a narração oficial já gravada. A câmera, o tremor do traço ("line boil"), o calor, o brilho da resposta, as anotações a nanquim, o gancho, o marcador de nível, as legendas e o encerramento foram todos feitos por código. O render local levou cerca de 27 s (Remotion 4.0.550, Node 26). Custo: zero.
+- (t) Limites que o teste mostrou: (1) o código não mexe no que está dentro da imagem (a figura não anda, as vigas não esticam); para isso continua sendo preciso imagem para vídeo; (2) com uma imagem só, não existe paralaxe de verdade, porque frente e fundo não se separam; (3) a imagem em 1K (1344×756) fica mole quando o zoom passa de 1,5×. Para dar zoom, é preciso gerar em 2K.
+
 ### PixVerse V7 (adicionado em 18/12/2026, a pedido do usuário)
 
 | Item | O que foi encontrado |

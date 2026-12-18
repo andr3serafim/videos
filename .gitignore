@@ -14,3 +14,10 @@ lab/**/notas/
 # Python
 __pycache__/
 .venv/
+
+# Remotion (2.3): dependências, saídas e mídia (imagens DaVinci ficam fora do GitHub)
+lab/**/node_modules/
+lab/**/out/
+lab/2.3-movimento/remotion/public/
+lab/2.3-movimento/remotion/.agents/
+lab/2.3-movimento/remotion/.claude/skills/

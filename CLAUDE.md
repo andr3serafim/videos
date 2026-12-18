@@ -45,3 +45,4 @@ A fonte destas regras é [docs/contexto.md](docs/contexto.md). Se uma delas muda
 
 - Windows 11. Pasta `D:\andr3\videos`. Remoto `origin` = https://github.com/andr3serafim/videos.git, branch `main`.
 - Python 3.15 disponível (`python` / `py`).
+- Node 26 disponível. Exceção à regra de "só Python": o teste do Remotion em `lab/2.3-movimento/remotion/` é um projeto Node, feito a pedido do usuário. Lá, `node_modules/`, `out/`, `public/` e as skills instaladas ficam fora do git.
