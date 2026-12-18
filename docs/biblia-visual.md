@@ -1,0 +1,97 @@
+# Bíblia visual: "Mundo de nanquim", nível 2 (item 2.2 do roadmap) — 🟡 rascunho para aprovação
+
+> Base: D19 (sem fotorrealismo), D33 (assinaturas visuais), D34 (Mundo de nanquim), D35 (imagens + Remotion) e D36 (nível 2 de realismo), em [decisoes.md](decisoes.md).
+> O que está marcado **(proposta)** ainda não foi aprovado pelo usuário. O que está marcado **(a validar)** espera a rodada de validação.
+
+## Para que serve
+
+Toda imagem do canal sai deste documento. A esteira nunca escreve um prompt livre: ela preenche só a **cena** dentro do modelo travado abaixo (D33, item 4). Se uma imagem precisar de ajuste manual para parecer do canal, o problema está na bíblia, e é ela que se corrige.
+
+## O estilo em uma frase
+
+Um mundo inteiro desenhado a nanquim, com luz e materiais de verdade por baixo do traço: parece um quadro de filme ilustrado, nunca uma foto.
+
+## O que fica desenhado e o que fica real
+
+| Fica desenhado (a assinatura) | Fica crível (a profundidade) |
+|---|---|
+| Contorno preto a nanquim em todo objeto | Luz volumétrica, feixes, sombras coerentes |
+| Hachura cruzada nas sombras | Perspectiva atmosférica: névoa que cria distância |
+| Textura de papel visível nas áreas claras | Foco raso: fundo levemente desfocado |
+| A figura neutra e o pino | Materiais com volume: água, gelo, metal, pedra |
+
+Se o traço some em tamanho grande, a imagem passou do nível 2 e vira o nível 3 (rejeitado na D36).
+
+## Paleta
+
+- **Base:** preto nanquim `#1c1f26`, branco papel `#f2ece0`, azuis e cinzas frios.
+- **Destaque:** amarelo `#FFD400` **só no elemento que responde à pergunta** (D33), uma única vez por imagem.
+- **Sol, céu e luz:** sempre em tom neutro (branco ou cinza claro). Nunca amarelo nem laranja (desvio da rodada 4, corrigido na rodada 5).
+- Cores locais de um tema (o verde de uma folha, o vermelho da lava) entram só dessaturadas, para não competir com o amarelo. **(a validar)**
+
+## A figura e o pino
+
+- Figura humana pequena, simples e neutra: sem rosto, sem cabelo, sem gênero, sem roupa detalhada, corpo cinza claro.
+- Sempre com o pino "você está aqui" flutuando acima da cabeça (D33).
+- Serve de escala na Viagem Impossível. Não é mascote (D6) e não fala.
+- Tamanho: grande o bastante para ser vista no vídeo em 1080p. Nas cenas amplas, não deixar a figura menor que cerca de 3% da altura do quadro. **(a validar)**
+
+## Modelo de prompt travado
+
+O gerador é o Nano Banana 3 em 2K (16:9 para vídeo longo, 9:16 para Short), sempre com as imagens de referência abaixo. A esteira troca só o trecho `[CENA]` e o trecho `[RESPOSTA]`.
+
+```text
+[CENA]
+A tiny simple neutral human figure (faceless, no hair, no clothing details, plain light-grey body) is in the scene for scale, with a small map-pin 'you are here' marker floating above its head.
+[RESPOSTA], drawn in electric-yellow (#FFD400): it is the ONLY yellow in the image.
+STYLE 'ink over realistic light': every form keeps crisp black ink contour lines and cross-hatching, but materials and light are rendered believably underneath: real depth, volumetric light shafts, strong atmospheric perspective and shallow depth of field. Muted palette: ink black, off-white, cold blues and greys. Paper texture still faintly visible in the highlights. It must read as a premium illustrated film frame, never as a photograph.
+Sun and light in neutral white tones, no yellow or orange anywhere else. No text, no letters, no labels. Original composition, no reference to famous artworks, logos or recognizable people.
+```
+
+Exemplo de preenchimento (rodada 5): `[CENA]` = "Wide scene: a vast Arctic sea on a calm overcast morning, a huge iceberg in the middle distance, camera at water level in split view showing the small top above and the much larger mass below." · `[RESPOSTA]` = "A single thin line tracing the waterline around the iceberg".
+
+## Vetos
+
+- Fotorrealismo, granulação de foto e defeitos de lente (D19).
+- Texto, letras ou rótulos dentro da imagem. Todo texto entra por código no Remotion (D35).
+- Referência a obras famosas, mesmo em domínio público (a "onda de Hokusai" da rodada 4), a logos e a pessoas reconhecíveis.
+- Cara de infantil: olhos grandes e fofos, paleta de cores primárias, formas de brinquedo (D33, item 6).
+- Mais de um elemento amarelo, ou sol e luz amarelados.
+
+## Ciência na imagem
+
+- O gerador **não** é fonte de ciência. Toda imagem com conteúdo científico passa pela checagem do dossiê (D23) antes de entrar no vídeo.
+- **(proposta)** Em cena de molécula, átomo ou estrutura que precisa estar certa, a estrutura é desenhada por código no Remotion (como os átomos do Short da 2.3), e a imagem gerada serve só de fundo e de ambiente. Motivo: na rodada 5, os 3 mergulhos saíram com oxigênios de 3 hidrogênios, embora o prompt pedisse 2. Na rodada 1, a molécula do ar saiu com 4 ou 5 átomos.
+
+## Thumb
+
+- Valem as regras da [embalagem.md](embalagem.md) (D20): 2 a 4 palavras grandes, a cena da Viagem Impossível, o teste a 120 px (D33, item 5).
+- A thumb sai da cena **ampla**. Os mergulhos viram textura ilegível a 120 px (rodada 5).
+- **(proposta)** Na thumb, a resposta em amarelo usa um elemento grosso (faixa, seta ou contorno largo), porque a linha fina some a 120 px (rodada 5).
+- A 120 px o traço não aparece: a identidade vem do tom (papel claro e azuis frios) e do único ponto amarelo.
+
+## Os 3 níveis do vídeo (D33, item 3)
+
+Ainda não testados no nanquim. Hoje, a ideia é: "Do zero" com a imagem limpa; "O que a escola não contou" com anotações à mão desenhadas por código por cima (como o anel e o "você" do teste de 15 s); "Modo nerd" virando planta técnica. **(a validar)**
+
+## Movimento (D35)
+
+- A imagem é parada. A câmera, os cortes, o traço que respira, os gráficos, as legendas e os contadores são feitos por código no Remotion.
+- Gerar em 2K: a imagem em 1K perde nitidez com zoom acima de 1,5× (teste de 15 s).
+- O traço que respira e a distorção de calor foram ajustados para o nível 1. Conferir se continuam bons sobre o nível 2. **(a validar)**
+
+## Imagens de referência
+
+Os arquivos ficam fora do GitHub (termos do DaVinci, cláusula 5.9). Cada uma é citada pelo id no DaVinci e pelo arquivo local.
+
+| Id no DaVinci | Arquivo local | Para quê |
+|---|---|---|
+| `dc4f7091-e2b9-4d41-99ef-804dca0d0306` | `lab/2.2-arte/saida/r5/n2-ampla.jpg` | Nível 2, cena ampla: a referência principal |
+| `a5192509-a47a-4348-b27e-abea26915acb` | `lab/2.2-arte/saida/r5/n2-mergulho.jpg` | Nível 2, mergulho: **só o estilo**, a química está errada |
+| `e821ff69-d409-48df-83ff-c6f12622e20e` | `lab/2.2-arte/saida/r4/eiffel-mundo.jpg` | Traço, papel e figura (nível 1) |
+
+Meta da D33: de 6 a 10 referências. As que faltam saem da rodada de validação: só entram imagens de nível 2 aprovadas pelo usuário.
+
+## Rodada de validação **(a validar)**
+
+6 imagens em 3 temas novos (cena ampla e mergulho), geradas só com o modelo travado, sem ajuste manual. Passa se: o traço continua visível em tamanho grande; o amarelo aparece uma só vez e só na resposta; sol e luz ficam neutros; a figura sai igual nas 6; nenhuma imagem lembra obra famosa; o feed parece um canal só.
