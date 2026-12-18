@@ -63,9 +63,11 @@
 
 ## Fase 2 · Laboratório de ferramentas ← *estamos aqui* (pilha enxuta da D30)
 
+> Como o usuário quer trabalhar (18/12/2026): testar a pilha enxuta e, quando uma ferramenta não atender à régua de qualidade, testar outras até encontrar as que se enquadram.
+
 - 2.0 Panorama de ferramentas de geração de vídeo ✅ (pesquisa entregue em 18/12/2026 → [pesquisa/ferramentas-video.md](pesquisa/ferramentas-video.md)). Hardware e orçamento respondidos, pilha enxuta aprovada (D30). Escopo original: pesquisa ampla e com fontes, sem favorecer nenhuma ferramenta (inclusive o HyperFrames). Cobre todas as camadas: imagem das cenas, movimento, textos e grafismos animados, voz, montagem e renderização. Compara qualidade, consistência de estilo, licença comercial, custo, acesso por API e se roda dentro do OpenBot. Resultado em `pesquisa/`.
 - 2.1 Teste cego de voz → voz oficial ← *estamos aqui*
-  - Antes do teste: conferir se a Fish Audio dá licença comercial para uma voz da biblioteca (os termos falam só em vozes próprias verificadas, e nós não clonamos ninguém). Se não der, a Fish sai dos finalistas.
+  - Licença da Fish (conferida em 18/12/2026, ver [pesquisa/ferramentas-video.md](pesquisa/ferramentas-video.md)): os termos não garantem o uso comercial de uma voz de Voice Design nem das vozes da biblioteca, nem dizem se a API pré-paga dá esse direito. Decisão do usuário: a Fish **entra no teste cego**, porque o teste não é uso comercial. Se ela vencer, só vira a voz oficial depois de uma confirmação por escrito do suporte da Fish, e quem pede essa confirmação é o usuário.
   - Do 2.0: no Gemini, usar uma voz de estúdio pronta, porque vozes criadas por voice design expiram e isso conflita com a voz fixa da D10. O Eleven v4 lista só `pt`, então o teste precisa conferir se o sotaque é brasileiro. O TTS da OpenAI sai em 06/01/2027.
 - 2.2 Protótipo HTML com 3 direções de arte, sempre estilizadas, sem fotorrealismo (D19). O usuário vai trazer referências visuais nesta etapa e quer receber novas direções, rodada após rodada, até decidir o estilo que vai para a esteira de produção. Diorama de papel e planta neon (D18) são só os primeiros candidatos.
 - 2.3 Teste de 30 s em movimento

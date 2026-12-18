@@ -347,6 +347,15 @@ As três pilhas são propostas para teste (op), não recomendações finais.
 
 ---
 
+## Licença da Fish Audio (verificada em 18/12/2026)
+
+- (of) O plano Plus ou superior traz "Commercial use allowed". O plano Free se contradiz: a lista de recursos diz uma coisa e o FAQ diz que o uso é só pessoal ([plan](https://fish.audio/plan/)).
+- (of) O FAQ diz que assinantes premium podem usar comercialmente "vozes verificadas que você possui". Pela documentação, "verificada" corresponde ao clone profissional com prova de propriedade ou de consentimento ([PVC](https://docs.fish.audio/overview/platform/create-voice/professional-voice-clone.md)). Nenhuma página diz que uma voz de Voice Design conta como sua ([Voice Design](https://docs.fish.audio/overview/platform/create-voice/voice-design.md)).
+- (of) Não há regra explícita para o uso comercial das vozes da biblioteca ou das vozes padrão. Os termos proíbem explorar conteúdo de terceiros sem consentimento ([terms](https://fish.audio/terms/), versão de 18/08/2024).
+- (of) A página de preços da API não diz se o crédito pré-pago dá direito comercial ([pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits)).
+- (of) Os termos permitem que a Fish use o conteúdo para treinar os modelos dela, não exigem crédito e incentivam declarar o uso de IA.
+- (op) A Fish pode entrar no teste cego. Para virar a voz oficial, precisa de uma confirmação por escrito do suporte.
+
 ## Perguntas para o usuário
 
 > **Respostas (18/12/2026):** o PC tem uma RTX 2060 de 6 GB, 16 GB de RAM e um i7. Com isso, gerar imagem e vídeo localmente (Z-Image, FLUX local, Wan, LTX) fica fora. DepthFlow, WhisperX e Stable Audio Small ainda precisam ser testados nos 6 GB (2.3). Orçamento: começar gastando pouco e subir conforme a receita entrar, sem um teto em número. A pilha enxuta foi aprovada para os testes (D30). O tamanho da equipe ficou para a 2.5, porque só importa se o Remotion vencer.
