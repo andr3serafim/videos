@@ -38,7 +38,7 @@ Se o traço some em tamanho grande, a imagem passou do nível 2 e vira o nível 
 
 ## Modelo de prompt travado
 
-O gerador é o Nano Banana 3 em 2K (16:9 para vídeo longo, 9:16 para Short), sempre com as imagens de referência abaixo. A esteira troca só o trecho `[CENA]` e o trecho `[RESPOSTA]`.
+O gerador é o Nano Banana 3 em 2K (16:9 para vídeo longo, 9:16 para Short). Toda chamada leva como `reference_images` só as imagens marcadas "envia" na tabela de referências. A esteira troca só o trecho `[CENA]` e o trecho `[RESPOSTA]`. O `[CENA]` sempre diz onde a figura está (por exemplo, "on a small ice floe in the foreground"), porque sem isso ela sai em tamanho e lugar aleatórios.
 
 ```text
 [CENA]
@@ -60,13 +60,14 @@ Exemplo de preenchimento (rodada 5): `[CENA]` = "Wide scene: a vast Arctic sea o
 
 ## Ciência na imagem
 
-- O gerador **não** é fonte de ciência. Toda imagem com conteúdo científico passa pela checagem do dossiê (D23) antes de entrar no vídeo.
+- O gerador **não** é fonte de ciência.
+- **(proposta)** Toda imagem com conteúdo científico passa pela checagem do dossiê antes de entrar no vídeo. Hoje a D23 cobre as fontes e o roteiro, não as imagens; isto a estenderia.
 - **(proposta)** Em cena de molécula, átomo ou estrutura que precisa estar certa, a estrutura é desenhada por código no Remotion (como os átomos do Short da 2.3), e a imagem gerada serve só de fundo e de ambiente. Motivo: na rodada 5, os 3 mergulhos saíram com oxigênios de 3 hidrogênios, embora o prompt pedisse 2. Na rodada 1, a molécula do ar saiu com 4 ou 5 átomos.
 
 ## Thumb
 
 - Valem as regras da [embalagem.md](embalagem.md) (D20): 2 a 4 palavras grandes, a cena da Viagem Impossível, o teste a 120 px (D33, item 5).
-- A thumb sai da cena **ampla**. Os mergulhos viram textura ilegível a 120 px (rodada 5).
+- A thumb sai da cena da Viagem Impossível (D18 e D20), enquadrada com **um assunto grande e poucos elementos**. Na rodada 5, a rede do gelo, densa, virou textura ilegível a 120 px; o problema é a densidade, não o mergulho.
 - **(proposta)** Na thumb, a resposta em amarelo usa um elemento grosso (faixa, seta ou contorno largo), porque a linha fina some a 120 px (rodada 5).
 - A 120 px o traço não aparece: a identidade vem do tom (papel claro e azuis frios) e do único ponto amarelo.
 
@@ -84,11 +85,13 @@ Ainda não testados no nanquim. Hoje, a ideia é: "Do zero" com a imagem limpa; 
 
 Os arquivos ficam fora do GitHub (termos do DaVinci, cláusula 5.9). Cada uma é citada pelo id no DaVinci e pelo arquivo local.
 
-| Id no DaVinci | Arquivo local | Para quê |
-|---|---|---|
-| `dc4f7091-e2b9-4d41-99ef-804dca0d0306` | `lab/2.2-arte/saida/r5/n2-ampla.jpg` | Nível 2, cena ampla: a referência principal |
-| `a5192509-a47a-4348-b27e-abea26915acb` | `lab/2.2-arte/saida/r5/n2-mergulho.jpg` | Nível 2, mergulho: **só o estilo**, a química está errada |
-| `e821ff69-d409-48df-83ff-c6f12622e20e` | `lab/2.2-arte/saida/r4/eiffel-mundo.jpg` | Traço, papel e figura (nível 1) |
+| Id no DaVinci | Arquivo local | Na chamada | Para quê |
+|---|---|---|---|
+| `dc4f7091-e2b9-4d41-99ef-804dca0d0306` | `lab/2.2-arte/saida/r5/n2-ampla.jpg` | envia | Nível 2, cena ampla: a referência principal de luz e profundidade |
+| `e821ff69-d409-48df-83ff-c6f12622e20e` | `lab/2.2-arte/saida/r4/eiffel-mundo.jpg` | envia | Traço, papel e figura. É de nível 1, mas foi a única referência usada para gerar as imagens de nível 2 da rodada 5 |
+| `a5192509-a47a-4348-b27e-abea26915acb` | `lab/2.2-arte/saida/r5/n2-mergulho.jpg` | **nunca envia** | Só para consulta humana do estilo: a química está errada (oxigênios com 3 hidrogênios) e a referência passaria o erro adiante |
+
+A dupla "envia" ainda não foi testada junta: a rodada de validação confirma se ela segura o nível 2. **(a validar)**
 
 Meta da D33: de 6 a 10 referências. As que faltam saem da rodada de validação: só entram imagens de nível 2 aprovadas pelo usuário.
 

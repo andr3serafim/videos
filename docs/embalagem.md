@@ -8,7 +8,7 @@
 - **A embalagem vem antes do roteiro** (D18).
 - **Nunca prometer o que o vídeo não entrega** (D19).
 - **Medição:** CTR com o "Testar e comparar" do YouTube (D18).
-- **Visual:** sempre estilizado, sem fotorrealismo (D19). O estilo específico de produção **ainda não está decidido**. Na 2.2, o usuário vai receber várias direções de arte até chegar ao formato que espera, e só então ele segue para a esteira. Cores, tipografia e acabamento da thumb dependem dessa decisão.
+- **Visual:** sempre estilizado, sem fotorrealismo (D19). O estilo de produção é o "Mundo de nanquim" no nível 2 de realismo (D34 e D36), descrito em [biblia-visual.md](biblia-visual.md). Tipografia e acabamento da thumb ainda dependem da bíblia aprovada.
 
 ## Título
 
