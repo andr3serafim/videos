@@ -2,7 +2,7 @@
 
 > Legenda: ✅ concluído · 🟡 pendente (teste ou aprovação formal) · ⏳ não iniciado · ⏭️ pulado · ← *estamos aqui*
 > Regra: **um passo de cada vez, sem pular etapas** (ver [contexto.md](contexto.md)).
-> Última atualização: 17/12/2026.
+> Última atualização: 18/12/2026.
 
 ---
 
@@ -28,7 +28,7 @@
 - 0.7 Ritmo de publicação e critérios de sucesso dos pilotos ✅ (D21) → [ritmo-e-pilotos.md](ritmo-e-pilotos.md)
 - 0.8 Pontos de participação humana (pauta, fontes, corte final) ✅ (D22, D23) → [participacao-humana.md](participacao-humana.md)
 
-## Fase 1 · Marca e contas ← *estamos aqui*
+## Fase 1 · Marca e contas ✅ (falta só o depósito no INPI, que é do usuário)
 
 - Antes de 1.1: resolver a pendência do selo "explica como se eu tivesse 10" ✅ (D24: selo removido)
 - 1.1 Verificar se os @ estão livres (YouTube, TikTok, Kwai). ✅ (D26): `@comoassimexplicaa` no YouTube e `@comoassimexplica` no TikTok e no Kwai (ver [pesquisa/tiktok-kwai.md](pesquisa/tiktok-kwai.md))
@@ -36,9 +36,9 @@
   - Depósito do pedido de registro: feito pelo usuário, de preferência com um agente de propriedade industrial. **Urgente**, porque a janela abriu em 10/11/2026 (D25). ⏳
 - 1.3 Nome final ✅ ("Como Assim?", D25) e um plano B ⏭️ (pulado por decisão do usuário em 17/12/2026)
 - 1.4 Criar um e-mail dedicado com verificação em duas etapas (feito pelo usuário) ✅
-- 1.5 Criar e configurar as contas ("não é para crianças", idioma, país; "Sobre" com "do zero ao nerd" e público adolescente e adulto, D24; @ da D26; link do YouTube na bio do TikTok) ← *estamos aqui*
-  - TikTok `@comoassimexplica`: conta criada e configurada. Conferido em 17/12/2026: nome e @ ✅. A bio está com o slogan em vez do texto da D28 e sem link nem menção ao YouTube; o usuário vai ajustar ⏳
-  - YouTube `@comoassimexplicaa`: canal criado e configurado. Conferido em 17/12/2026: nome, identificador e país Brasil ✅. O "Sobre" está vazio; o usuário vai ajustar ⏳. As configurações privadas ("não destinado a crianças", envio padrão, verificação por telefone) não aparecem de fora e dependem da confirmação do usuário.
+- 1.5 Criar e configurar as contas ("não é para crianças", idioma, país; "Sobre" com "do zero ao nerd" e público adolescente e adulto, D24; @ da D26; link do YouTube na bio do TikTok) ✅
+  - TikTok `@comoassimexplica`: conferido em 18/12/2026. Nome, @ e bio da D29 ✅
+  - YouTube `@comoassimexplicaa`: conferido em 18/12/2026. Nome, identificador, país Brasil e "Sobre" da D28 ✅. As configurações privadas ("não destinado a crianças", envio padrão, verificação por telefone) foram feitas pelo usuário e não aparecem de fora.
   - Kwai: ⏭️ adiado (D27)
   - **Checklist do YouTube (feito pelo usuário):**
     1. Canal como conta de marca, com o nome "Como Assim?".
@@ -58,12 +58,12 @@
     > O mundo é complicado. Entender não precisa ser.
     > No Como Assim?, perguntas do dia a dia viram explicações **do zero ao nerd**: a tecnologia que você usa sem pensar, a ciência por trás do cotidiano e como o mundo funciona por trás das cortinas. Para adolescentes e adultos curiosos.
     > As fontes de cada vídeo ficam na descrição. Visual e narração produzidos com IA.
-  - **Bio do TikTok (D28):**
-    > O mundo explicado do zero ao nerd 🤯 Vídeos completos no YouTube 👇
+  - **Bio do TikTok (D29, revisa a da D28):**
+    > O mundo é complicado. Entender não precisa ser. YouTube @comoassimexplicaa
 
-## Fase 2 · Laboratório de ferramentas
+## Fase 2 · Laboratório de ferramentas ← *estamos aqui*
 
-- 2.0 Panorama de ferramentas de geração de vídeo: pesquisa ampla e com fontes, sem favorecer nenhuma ferramenta (inclusive o HyperFrames). Cobre todas as camadas: imagem das cenas, movimento, textos e grafismos animados, voz, montagem e renderização. Compara qualidade, consistência de estilo, licença comercial, custo, acesso por API e se roda dentro do OpenBot. Resultado em `pesquisa/`.
+- 2.0 ← *próximo passo* · Panorama de ferramentas de geração de vídeo: pesquisa ampla e com fontes, sem favorecer nenhuma ferramenta (inclusive o HyperFrames). Cobre todas as camadas: imagem das cenas, movimento, textos e grafismos animados, voz, montagem e renderização. Compara qualidade, consistência de estilo, licença comercial, custo, acesso por API e se roda dentro do OpenBot. Resultado em `pesquisa/`.
 - 2.1 Teste cego de voz → voz oficial
 - 2.2 Protótipo HTML com 3 direções de arte, sempre estilizadas, sem fotorrealismo (D19). O usuário vai trazer referências visuais nesta etapa e quer receber novas direções, rodada após rodada, até decidir o estilo que vai para a esteira de produção. Diorama de papel e planta neon (D18) são só os primeiros candidatos.
 - 2.3 Teste de 30 s em movimento
@@ -148,7 +148,7 @@ Mascote, finanças, "A pergunta é sua" e "Prova Real".
 ## Pendências abertas
 
 - **Marca (D25):** o usuário deposita o pedido no INPI, de preferência com um especialista, que também avalia o direito de precedência de usuários anteriores e as classes. Logo e banner (2.8) esperam esse parecer.
-- **@ (D26):** os @ escolhidos só ficam garantidos quando as contas forem criadas (1.4 e 1.5). Até lá, qualquer pessoa pode pegá-los.
+- **@ (D26):** YouTube e TikTok garantidos (contas criadas). O do Kwai não está garantido (D27).
 - **D10:** teste cego de voz para escolher o narrador oficial (2.1).
 - **Embalagem (0.6):** confirmar o limite de caracteres do título antes do corte no celular e como Shorts, TikTok e Kwai tratam a capa dos vídeos (ver [embalagem.md](embalagem.md)).
 - **Kwai (adiado pela D27):** verificar como postar automaticamente (ver [pesquisa/tiktok-kwai.md](pesquisa/tiktok-kwai.md)) e se o `@comoassimexplica` continua livre quando a conta for criada.
