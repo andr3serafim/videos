@@ -37,8 +37,8 @@
 - 1.3 Nome final ✅ ("Como Assim?", D25) e um plano B ⏭️ (pulado por decisão do usuário em 17/12/2026)
 - 1.4 Criar um e-mail dedicado com verificação em duas etapas (feito pelo usuário) ✅
 - 1.5 Criar e configurar as contas ("não é para crianças", idioma, país; "Sobre" com "do zero ao nerd" e público adolescente e adulto, D24; @ da D26; link do YouTube na bio do TikTok) ← *estamos aqui*
-  - TikTok `@comoassimexplica`: conta criada ✅ (confirmada em 17/12/2026); falta configurar ⏳
-  - YouTube `@comoassimexplicaa`: criar e configurar ⏳
+  - TikTok `@comoassimexplica`: conta criada e configurada. Conferido em 17/12/2026: nome e @ ✅. A bio está com o slogan em vez do texto da D28 e sem link nem menção ao YouTube; o usuário vai ajustar ⏳
+  - YouTube `@comoassimexplicaa`: canal criado e configurado. Conferido em 17/12/2026: nome, identificador e país Brasil ✅. O "Sobre" está vazio; o usuário vai ajustar ⏳. As configurações privadas ("não destinado a crianças", envio padrão, verificação por telefone) não aparecem de fora e dependem da confirmação do usuário.
   - Kwai: ⏭️ adiado (D27)
   - **Checklist do YouTube (feito pelo usuário):**
     1. Canal como conta de marca, com o nome "Como Assim?".
