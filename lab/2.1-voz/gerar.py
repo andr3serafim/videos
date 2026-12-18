@@ -9,6 +9,13 @@ Só biblioteca padrão do Python + ffmpeg. Três comandos, nesta ordem:
                              #   saida/teste-ouvinte.html -> para mandar a quem for ouvir (sem gabarito)
     python gerar.py contar   # soma os notas-*.json da pasta notas/ e aplica a régua
 
+Rodada 2 (só as 2 vozes de Voice Design, as do canal):
+    python gerar.py longo    # narração longa (roteiro-10min.md) de cada voz, uma vez só, e confere por transcrição;
+                             # gera também um trecho datado. Rode de novo no dia seguinte: gera só o trecho do dia,
+                             # para comparar com o do dia anterior -> saida/longo/
+    python gerar.py duelo    # teste curto masculina x feminina para ouvintes de fora -> saida/duelo-ouvinte.html
+    python gerar.py contar duelo   # soma os notas-*.json da pasta notas/duelo/
+
 A chave vem do arquivo .env desta pasta (fica fora do git) ou de variável de ambiente:
     ELEVENLABS_API_KEY   (D31: o canal usa só a ElevenLabs)
 O script nunca imprime as chaves.
@@ -125,12 +132,12 @@ def ffmpeg():
     sys.exit("ffmpeg não encontrado.")
 
 
-def texto_do_roteiro():
-    md = (AQUI / "roteiro.md").read_text(encoding="utf-8")
+def texto_do_roteiro(arquivo="roteiro.md"):
+    md = (AQUI / arquivo).read_text(encoding="utf-8")
     # Os marcadores precisam estar sozinhos na linha (a nota do topo também os cita).
     m = re.search(r"^<!-- texto -->[ \t]*$(.*?)^<!-- fim -->[ \t]*$", md, re.S | re.M)
     if not m:
-        sys.exit("Não achei o texto entre <!-- texto --> e <!-- fim --> no roteiro.md.")
+        sys.exit(f"Não achei o texto entre <!-- texto --> e <!-- fim --> no {arquivo}.")
     texto = m.group(1).strip()
     if len(texto) < 500:
         sys.exit(f"O texto do roteiro saiu curto demais ({len(texto)} caracteres). Confira os marcadores.")
@@ -256,13 +263,26 @@ def cmd_audios():
 
 # ---------------------------------------------------------------- 3. contar as notas
 
-def cmd_contar():
-    js = (SAIDA / "gabarito.js").read_text(encoding="utf-8")
-    teste = json.loads(js[js.index("{"):js.rindex("}") + 1])
-    arquivos = sorted(NOTAS.glob("notas-*.json"))
+def cmd_contar(qual=""):
+    if qual == "duelo":
+        teste = json.loads((SAIDA / "duelo-gabarito.json").read_text(encoding="utf-8"))
+        pasta = NOTAS / "duelo"
+    else:
+        js = (SAIDA / "gabarito.js").read_text(encoding="utf-8")
+        teste = json.loads(js[js.index("{"):js.rindex("}") + 1])
+        pasta = NOTAS
+    arquivos = sorted(pasta.glob("notas-*.json"))
     if not arquivos:
-        sys.exit(f"Nenhum notas-*.json em {NOTAS}.")
-    fichas = [json.loads(a.read_text(encoding="utf-8")) for a in arquivos]
+        sys.exit(f"Nenhum notas-*.json em {pasta}.")
+    fichas = []
+    for a in arquivos:
+        f = json.loads(a.read_text(encoding="utf-8"))
+        if sorted(f.get("notas", {})) != sorted(teste["rotulos"]):
+            print(f"Ignorado: {a.name} é de outro teste (vozes {', '.join(sorted(f.get('notas', {})))}).")
+            continue
+        fichas.append(f)
+    if not fichas:
+        sys.exit("Nenhuma ficha deste teste.")
     n = len(teste["rotulos"])
     linhas = []
     for r in teste["rotulos"]:
@@ -280,7 +300,10 @@ def cmd_contar():
               + f" | {tir} | {pontos} | {'SIM' if passa else 'não'}")
     aprovadas = [l for l in linhas if l[5]]
     print("\nRégua: média >= 4 e nenhum 'tiraria'.")
-    if aprovadas:
+    if aprovadas and qual == "duelo":
+        print("Preferida no duelo (insumo para a decisão do usuário, D22): "
+              + f"{aprovadas[0][1]} ({teste['gabarito'][aprovadas[0][1]]})")
+    elif aprovadas:
         print("Vão para a rodada 2 (10 min + regeração no dia seguinte): "
               + ", ".join(f"{l[1]} ({teste['gabarito'][l[1]]})" for l in aprovadas[:2]))
     else:
@@ -291,8 +314,120 @@ def cmd_contar():
                 print(f"- {f['ouvinte']} sobre {r}: {f['notas'][r]['comentario']}")
 
 
+# ---------------------------------------------------------------- rodada 2
+
+LONGO = SAIDA / "longo"
+TRECHO_MAX = 1500  # caracteres do trecho regerado em outro dia
+
+
+def vozes_do_canal():
+    vozes = [v for v in json.loads(VOZES.read_text(encoding="utf-8")) if v["origem"] == "voice design"]
+    if len(vozes) != 2:
+        sys.exit("Esperava 2 vozes de Voice Design em saida/vozes.json.")
+    return vozes
+
+
+def transcrever(arquivo):
+    corpo, tipo = multipart({"model_id": "scribe_v2", "language_code": "por"},
+                            {"file": (arquivo.name, arquivo.read_bytes(), "audio/mpeg")})
+    return http("POST", f"{API}/v1/speech-to-text", {**chave(), "Content-Type": tipo}, corpo).get("text", "")
+
+
+def palavras(t):
+    return re.findall(r"\w+", t.lower())
+
+
+def conferir_longo(texto, arquivo):
+    """Compara o roteiro com a transcrição, em terços: começo, meio e fim. Queda no fim indica deriva."""
+    import difflib
+    ref, ouv = palavras(texto), palavras(transcrever(arquivo))
+    partes = []
+    for i in range(3):
+        r = ref[i * len(ref) // 3:(i + 1) * len(ref) // 3]
+        o = ouv[i * len(ouv) // 3:(i + 1) * len(ouv) // 3]
+        partes.append(difflib.SequenceMatcher(None, r, o).ratio())
+    return partes
+
+
+def duracao(arquivo):
+    sonda = Path(ffmpeg()).with_name("ffprobe.exe" if os.name == "nt" else "ffprobe")
+    out = subprocess.run([str(sonda), "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                          str(arquivo)], capture_output=True, text=True, check=True).stdout
+    return float(out.strip())
+
+
+def trecho(texto):
+    """Os primeiros parágrafos, até ~TRECHO_MAX caracteres."""
+    saida = ""
+    for par in texto.split("\n\n"):
+        if len(saida) + len(par) > TRECHO_MAX and saida:
+            break
+        saida += par + "\n\n"
+    return saida.strip()
+
+
+def cmd_longo():
+    carregar_chaves()
+    texto = texto_do_roteiro("roteiro-10min.md")
+    hoje = datetime.now().strftime("%Y-%m-%d")
+    LONGO.mkdir(parents=True, exist_ok=True)
+    for voz in vozes_do_canal():
+        g = voz["genero"]
+        completo = LONGO / f"{g}-completo.mp3"
+        if not completo.exists():
+            print(f"Gerando a narração longa ({len(texto)} caracteres) · {g}…")
+            bruto = LONGO / f"{g}-completo-bruto.mp3"
+            bruto.write_bytes(tts_eleven(texto, voz)[0])
+            nivelar(bruto, completo)
+            bruto.unlink()
+            terços = conferir_longo(texto, completo)
+            print(f"  {duracao(completo) / 60:.1f} min · palavras iguais ao roteiro, pela transcrição "
+                  "(começo, meio, fim): " + ", ".join(f"{p:.1%}" for p in terços))
+        dia = LONGO / f"{g}-trecho-{hoje}.mp3"
+        if dia.exists():
+            print(f"  Trecho de hoje já existe: {dia.name}")
+            continue
+        bruto = LONGO / f"{g}-trecho-bruto.mp3"
+        bruto.write_bytes(tts_eleven(trecho(texto), voz)[0])
+        nivelar(bruto, dia)
+        bruto.unlink()
+        trechos = sorted(LONGO.glob(f"{g}-trecho-*.mp3"))
+        print(f"  Trecho do dia salvo: {dia.name} ({len(trechos)} dia(s) até agora)")
+        if len(trechos) > 1:
+            import hashlib
+            md5 = {t.name: hashlib.md5(t.read_bytes()).hexdigest() for t in trechos[-2:]}
+            igual = len(set(md5.values())) == 1
+            print("  Comparado com o dia anterior: " + ("idêntico (seed fixa = saída determinística)"
+                                                        if igual else "diferente: ouvir os dois trechos"))
+    print(f"Arquivos em {LONGO}.")
+
+
+def cmd_duelo():
+    """Masculina x feminina (as 2 vozes do canal), com os áudios da rodada 1, para ouvintes de fora."""
+    js = (SAIDA / "gabarito.js").read_text(encoding="utf-8")
+    teste = json.loads(js[js.index("{"):js.rindex("}") + 1])
+    do_canal = [r for r, d in teste["gabarito"].items() if "voice design" in d]
+    if len(do_canal) != 2:
+        sys.exit("Não achei as 2 vozes de Voice Design no gabarito da rodada 1.")
+    random.shuffle(do_canal)
+    rotulos = ["A", "B"]
+    gabarito = {novo: teste["gabarito"][antigo] for novo, antigo in zip(rotulos, do_canal)}
+    audios = {novo: "data:audio/mpeg;base64," + base64.b64encode((SAIDA / f"{antigo}.mp3").read_bytes()).decode()
+              for novo, antigo in zip(rotulos, do_canal)}
+    dados = {"rotulos": rotulos, "gabarito": None, "audios": audios,
+             "gerado_em": datetime.now().isoformat(timespec="seconds")}
+    (SAIDA / "duelo-gabarito.json").write_text(
+        json.dumps({**dados, "audios": None, "gabarito": gabarito}, ensure_ascii=False, indent=2), encoding="utf-8")
+    modelo = (AQUI / "teste-cego.html").read_text(encoding="utf-8")
+    tag = '<script src="saida/gabarito.js"></script>'
+    pagina = modelo.replace(tag, "<script>window.TESTE = " + json.dumps(dados, ensure_ascii=False) + ";</script>")
+    (SAIDA / "duelo-ouvinte.html").write_text(pagina, encoding="utf-8")
+    print(f"Pronto: mande saida/duelo-ouvinte.html. As notas voltam para {NOTAS / 'duelo'}.")
+
+
 if __name__ == "__main__":
-    comandos = {"vozes": cmd_vozes, "audios": cmd_audios, "contar": cmd_contar}
-    if len(sys.argv) != 2 or sys.argv[1] not in comandos:
+    comandos = {"vozes": cmd_vozes, "audios": cmd_audios, "contar": cmd_contar,
+                "longo": cmd_longo, "duelo": cmd_duelo}
+    if len(sys.argv) not in (2, 3) or sys.argv[1] not in comandos:
         sys.exit(__doc__)
-    comandos[sys.argv[1]]()
+    comandos[sys.argv[1]](*sys.argv[2:])

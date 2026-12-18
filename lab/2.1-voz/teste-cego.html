@@ -39,7 +39,7 @@
 <body>
 <main>
   <h1>Teste cego de voz</h1>
-  <p class="sub">Canal "Como Assim?" · etapa 2.1 do laboratório. São 6 vozes lendo o mesmo texto, com volume igualado. Você não sabe qual é qual até o fim.</p>
+  <p class="sub">Canal "Como Assim?" · etapa 2.1 do laboratório. São <span id="nvozes">6</span> vozes lendo o mesmo texto, com volume igualado. Você não sabe qual é qual até o fim.</p>
 
   <div class="box">
     <h2>Como fazer <small>uns 10 minutos</small></h2>
@@ -84,6 +84,7 @@ const CRITERIOS = [
 ];
 const T = window.TESTE;
 const msg = document.getElementById("msg");
+if (T) document.getElementById("nvozes").textContent = T.rotulos.length;
 if (!T) {
   msg.textContent = "Não achei saida/gabarito.js. Rode o gerar.py antes de abrir esta página.";
   msg.className = "msg err";
