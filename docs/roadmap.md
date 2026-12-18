@@ -63,13 +63,16 @@
 
 ## Fase 2 · Laboratório de ferramentas ← *estamos aqui*
 
-- 2.0 ← *próximo passo* · Panorama de ferramentas de geração de vídeo: pesquisa ampla e com fontes, sem favorecer nenhuma ferramenta (inclusive o HyperFrames). Cobre todas as camadas: imagem das cenas, movimento, textos e grafismos animados, voz, montagem e renderização. Compara qualidade, consistência de estilo, licença comercial, custo, acesso por API e se roda dentro do OpenBot. Resultado em `pesquisa/`.
+- 2.0 Panorama de ferramentas de geração de vídeo ✅ (pesquisa entregue em 18/12/2026 → [pesquisa/ferramentas-video.md](pesquisa/ferramentas-video.md)). Falta o usuário informar a GPU, o tamanho da equipe e o teto de gasto, para definir quais pilhas vão para os testes 2.1–2.3. ← *estamos aqui* · Escopo original: pesquisa ampla e com fontes, sem favorecer nenhuma ferramenta (inclusive o HyperFrames). Cobre todas as camadas: imagem das cenas, movimento, textos e grafismos animados, voz, montagem e renderização. Compara qualidade, consistência de estilo, licença comercial, custo, acesso por API e se roda dentro do OpenBot. Resultado em `pesquisa/`.
 - 2.1 Teste cego de voz → voz oficial
+  - Do 2.0: no Gemini, usar uma voz de estúdio pronta, porque vozes criadas por voice design expiram e isso conflita com a voz fixa da D10. O Eleven v4 lista só `pt`, então o teste precisa conferir se o sotaque é brasileiro. O TTS da OpenAI sai em 06/01/2027.
 - 2.2 Protótipo HTML com 3 direções de arte, sempre estilizadas, sem fotorrealismo (D19). O usuário vai trazer referências visuais nesta etapa e quer receber novas direções, rodada após rodada, até decidir o estilo que vai para a esteira de produção. Diorama de papel e planta neon (D18) são só os primeiros candidatos.
 - 2.3 Teste de 30 s em movimento
+  - Do 2.0: definir se o teste mede vídeo gerado, 2.5D ou um híbrido. Com 2.5D sobre imagens de estilo travado, a consistência sai garantida, e o critério da D18 ("se não mantiver consistência, fica o neon") perde o poder de decidir.
 - 2.4 Legenda
 - 2.5 Montagem e renderização
 - 2.6 Trilhas e o som "Como assim?!", com licença
+  - Do 2.0: a regra de música da conformidade (Biblioteca de Áudio do YouTube ou gerador pago) não encaixa numa esteira automatizada que publica em várias plataformas, porque a biblioteca não tem API e não diz se vale fora do YouTube. Rever a regra aqui.
 - 2.7 Custo e tempo por minuto de vídeo
 - 2.8 Logo e banner (o banner leva a promessa "do zero ao nerd", D24; espera o parecer sobre a marca, D25)
 - 2.9 Protótipo HTML do fluxo de produção
