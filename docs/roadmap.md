@@ -173,6 +173,6 @@ Mascote, finanças, "A pergunta é sua" e "Prova Real".
 - **@ (D26):** YouTube e TikTok garantidos (contas criadas). O do Kwai não está garantido (D27).
 - **Voz (D32):** ouvir as narrações longas e confirmar que voz, energia e sotaque se mantêm do minuto 1 ao 7. Se der, colher a opinião de ouvintes de fora. Gerar de novo o trecho do dia seguinte, para conferir a consistência, só quando o usuário liberar créditos da ElevenLabs.
 - **Embalagem (0.6):** confirmar o limite de caracteres do título antes do corte no celular e como Shorts, TikTok e Kwai tratam a capa dos vídeos (ver [embalagem.md](embalagem.md)).
-- **Fato do Short (2.3):** checar quanto a Torre Eiffel cresce no verão (a narração diz "alguns milímetros"; a conta dá centímetros) antes de usar o roteiro como modelo.
+- **Fato do Short da Torre Eiffel (2.3):** checar quanto a Torre Eiffel cresce no verão (a narração diz "alguns milímetros"; a conta dá centímetros) antes de usar o roteiro como modelo.
 - **Imagens para produção (D35):** escolher o fornecedor pela comparação de preços por API da D30; o DaVinci AI fica só no laboratório (termos de uso, cláusula 5.9).
 - **Kwai (adiado pela D27):** verificar como postar automaticamente (ver [pesquisa/tiktok-kwai.md](pesquisa/tiktok-kwai.md)) e se o `@comoassimexplica` continua livre quando a conta for criada.

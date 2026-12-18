@@ -92,7 +92,7 @@ const Enter: React.FC<{ kind: "whip" | "dive" | "punch" | "cut"; children: React
   const p = interpolate(frame, [0, 7], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   if (kind === "cut") return <>{children}</>;
   if (kind === "whip") {
-    return <AbsoluteFill style={{ translate: `${(1 - p) * 700}px 0px`, filter: `blur(${(1 - p) * 22}px)` }}>{children}</AbsoluteFill>;
+    return <AbsoluteFill style={{ translate: `${(1 - p) * 120}px 0px`, scale: `${1 + (1 - p) * 0.25}`, filter: `blur(${(1 - p) * 22}px)` }}>{children}</AbsoluteFill>;
   }
   if (kind === "dive") {
     const flash = interpolate(frame, [0, 3, 10], [1, 0.85, 0], clamp);
@@ -324,7 +324,7 @@ const pages: Word[][] = (() => {
     const next = WORDS[i + 1];
     const endsPhrase = /[.,?!]$/.test(w.text);
     const gap = next ? next.startMs - w.endMs : 999;
-    const long = cur.reduce((n, x) => n + x.text.length, 0) > 16;
+    const long = cur.reduce((n, x) => n + x.text.length, 0) > 12;
     if (cur.length >= 3 || endsPhrase || gap > 250 || long) {
       out.push(cur);
       cur = [];
@@ -338,7 +338,7 @@ const HIDE: [number, number][] = [
   [6.55, 8.25],
   [59.8, 66],
 ];
-const CAP_TOP = 1300;
+const CAP_TOP = 1180;
 const CAP_MAX = 92;
 const fitSize = (ws: Word[]) =>
   Math.min(CAP_MAX, ...ws.map((w) => (880 - 28) / (w.text.replace(/[.,]$/, "").length * 0.7)));
@@ -692,12 +692,12 @@ export const FormigasShort: React.FC = () => {
       <Audio name="Narração" src={staticFile("formigas/narracao.mp3")} />
       <Audio name="Trilha (sintetizada)" src={staticFile("formigas/ambiente.wav")} volume={music} />
       <Sequence name="sfx" layout="none">
-        <Audio src={staticFile("sfx/impacto.wav")} volume={0.7} />
+        <Audio src={staticFile("sfx/impacto.wav")} volume={0.49} />
         <Audio src={staticFile("sfx/pop.wav")} from={f(1.25)} volume={0.5} />
         <Audio src={staticFile("sfx/whoosh.wav")} from={f(3.55)} volume={0.6} />
         <Audio src={staticFile("sfx/pop.wav")} from={f(3.9)} volume={0.5} />
         <Audio src={staticFile("sfx/whoosh.wav")} from={f(4.9)} volume={0.55} />
-        <Audio src={staticFile("sfx/impacto.wav")} from={f(6.64)} volume={0.85} />
+        <Audio src={staticFile("sfx/impacto.wav")} from={f(6.64)} volume={0.59} />
         <Audio src={staticFile("sfx/pop.wav")} from={f(7.14)} volume={0.45} />
         <Audio src={staticFile("sfx/pop.wav")} from={f(7.48)} volume={0.55} />
         <Audio src={staticFile("sfx/whoosh.wav")} from={f(8.2)} volume={0.75} />
@@ -717,11 +717,11 @@ export const FormigasShort: React.FC = () => {
         {Array.from({ length: 12 }).map((_, i) => (
           <Audio key={`t2${i}`} src={staticFile("sfx/tique.wav")} from={f(29.02) + i * 2} volume={0.3} />
         ))}
-        <Audio src={staticFile("sfx/impacto.wav")} from={f(31.88)} volume={0.55} />
+        <Audio src={staticFile("sfx/impacto.wav")} from={f(31.88)} volume={0.39} />
         <Audio src={staticFile("sfx/pop.wav")} from={f(33.84)} volume={0.55} />
         <Audio src={staticFile("sfx/whoosh.wav")} from={f(34.31)} volume={0.5} />
         <Audio src={staticFile("sfx/whoosh.wav")} from={f(35.05)} volume={0.4} />
-        <Audio src={staticFile("sfx/impacto.wav")} from={f(36.14)} volume={0.6} />
+        <Audio src={staticFile("sfx/impacto.wav")} from={f(36.14)} volume={0.42} />
         <Audio src={staticFile("sfx/whoosh.wav")} from={f(37.33)} volume={0.5} />
         <Audio src={staticFile("sfx/whoosh.wav")} from={f(38.81)} volume={0.4} />
         <Audio src={staticFile("sfx/whoosh.wav")} from={f(40.73)} volume={0.5} />
@@ -731,12 +731,12 @@ export const FormigasShort: React.FC = () => {
         <Audio src={staticFile("sfx/brilho.wav")} from={f(46.1)} volume={0.45} />
         <Audio src={staticFile("sfx/whoosh.wav")} from={f(48.85)} volume={0.5} />
         <Audio src={staticFile("sfx/brilho.wav")} from={f(51.86)} volume={0.5} />
-        <Audio src={staticFile("sfx/impacto.wav")} from={f(53.72)} volume={0.6} />
+        <Audio src={staticFile("sfx/impacto.wav")} from={f(53.72)} volume={0.42} />
         <Audio src={staticFile("sfx/pop.wav")} from={f(55.2)} volume={0.5} />
         <Audio src={staticFile("sfx/riser.wav")} from={f(54.3)} volume={0.35} />
-        <Audio src={staticFile("sfx/impacto.wav")} from={f(56.48)} volume={0.75} />
+        <Audio src={staticFile("sfx/impacto.wav")} from={f(56.48)} volume={0.52} />
         <Audio src={staticFile("sfx/whoosh.wav")} from={f(58.07)} volume={0.5} />
-        <Audio src={staticFile("sfx/impacto.wav")} from={f(59.88)} volume={0.5} />
+        <Audio src={staticFile("sfx/impacto.wav")} from={f(59.88)} volume={0.35} />
         <Audio src={staticFile("sfx/brilho.wav")} from={f(62.5)} volume={0.55} />
       </Sequence>
     </AbsoluteFill>
