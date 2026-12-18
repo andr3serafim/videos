@@ -92,6 +92,13 @@
 
 ---
 
+### DaVinci AI (adicionado em 18/12/2026, a pedido do usuário)
+
+- (of) Agregador de modelos de imagem, vídeo, voz e música da HubX (Izmir, Turquia). Tem servidor MCP em `https://mcp.davinci.ai/mcp`, com login OAuth e sem chave de API. Fontes: https://davinci.ai/mcp e https://davinci.ai/terms.
+- (of) Preços em créditos por imagem, lidos no próprio conector em 18/12/2026. Exemplos em 1K: Nano Banana 3, 13; Flux 3, 17; Flux 2, 10; Flux 3 Klein, 3; Seedream 5.0 Flash, 10; GPT Image 2, 27. O plano do usuário roda 2 gerações por vez.
+- (of) Licença: os termos dizem que a DaVinci não fica com a propriedade das imagens (11.5). Mas também dizem que o app é para uso "pessoal, de entretenimento e criativo", não para negócios, e que o uso comercial é por conta e risco do usuário (5.9). A página do MCP remete aos termos do plano.
+- (op) Serve bem para testes de laboratório, porque compara muitos modelos numa conta só. Para a esteira de um canal monetizado, a cláusula 5.9 é uma trava: confirmar com o suporte antes de usar em produção, ou gerar pela API oficial do modelo escolhido.
+
 ### PixVerse V7 (adicionado em 18/12/2026, a pedido do usuário)
 
 | Item | O que foi encontrado |
