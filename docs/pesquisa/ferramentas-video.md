@@ -3,7 +3,7 @@
 > Fatos verificados em 18/12/2026. Todas as fontes foram acessadas nessa data. Preços em US$, sem impostos. Modelos e preços mudaram várias vezes em 2026, então é preciso reverificar antes de basear uma decisão neles.
 > **Este arquivo não decide nada.** As escolhas saem dos testes 2.1 (voz), 2.2 (direção de arte) e 2.3 (30 s em movimento) e, depois, do 2.4 (legenda) e do 2.5 (montagem).
 > Decisões relacionadas em [../decisoes.md](../decisoes.md): D10 (voz) · D16/D17 (a esteira roda no OpenBot e o laboratório roda aqui) · D18 (DNA criativo) · D19 (conformidade). Regras em [../conformidade.md](../conformidade.md).
-> Rótulos: **(of)** = fato de fonte oficial · **(t)** = terceiros (imprensa, ranking, revendedor, fórum) · **(est)** = estimativa, com a conta mostrada · **(op)** = opinião do pesquisador.
+> Rótulos: **(of)** = fato de fonte oficial · **(t)** = terceiros (imprensa, ranking, revendedor, fórum) · **(est)** = estimativa, com a conta mostrada · **(op)** = opinião do pesquisador · **(lab)** = medido no nosso laboratório.
 
 ## Resumo
 
@@ -104,8 +104,8 @@
 - (of) A licença grátis vale para "um indivíduo, para uso pessoal ou comercial", e para equipes de até 3 pessoas. A FAQ responde "Yes" a "posso ganhar dinheiro com a licença grátis?". Também diz que, com ela, dá para automatizar "qualquer número de renders, local ou na nuvem". A cobrança de Automators só vale para quem não se enquadra na licença grátis. Fonte: https://www.remotion.dev/docs/license/faq.md (lida em 18/12/2026).
 - (of) Na versão 5.0, ainda "upcoming" e sem data, freelancers e fundadores passam a contar no limite de pessoas, e quem é Automator passa a ter telemetria obrigatória. Quem não atualiza pode ficar na 4.0. Fonte: https://www.remotion.dev/docs/license/5-0-changes.md (18/12/2026).
 - (of) As skills oficiais para agentes ficam em https://github.com/remotion-dev/skills (versão 4.0.550, lida em 18/12/2026). São 14, cobrindo criação, markup, render, legendas, efeitos e licença. Instala com `npx create-video@latest --skills` ou `npx remotion skills add`.
-- (t) Teste em `lab/2.3-movimento/remotion/`: vídeo de 15 s em 1920×1080 feito com 1 imagem do Mundo de nanquim e a narração oficial já gravada. A câmera, o tremor do traço ("line boil"), o calor, o brilho da resposta, as anotações a nanquim, o gancho, o marcador de nível, as legendas e o encerramento foram todos feitos por código. O render local levou cerca de 27 s (Remotion 4.0.550, Node 26). Custo: zero.
-- (t) Limites que o teste mostrou: (1) o código não mexe no que está dentro da imagem (a figura não anda, as vigas não esticam); para isso continua sendo preciso imagem para vídeo; (2) com uma imagem só, não existe paralaxe de verdade, porque frente e fundo não se separam; (3) a imagem em 1K (1344×756) fica mole quando o zoom passa de 1,5×. Para dar zoom, é preciso gerar em 2K.
+- (lab) Teste em `lab/2.3-movimento/remotion/`: vídeo de 15 s em 1920×1080 feito com 1 imagem do Mundo de nanquim e a narração oficial já gravada. A câmera, o tremor do traço ("line boil"), o calor, o brilho da resposta, as anotações a nanquim, o gancho, o marcador de nível, as legendas e o encerramento foram todos feitos por código. O render local levou cerca de 27 s (Remotion 4.0.550, Node 26). Custo: zero.
+- (lab) Limites que o teste mostrou: (1) o código não mexe no que está dentro da imagem (a figura não anda, as vigas não esticam); para isso continua sendo preciso imagem para vídeo; (2) com uma imagem só, não existe paralaxe de verdade, porque frente e fundo não se separam; (3) a imagem em 1K (1344×756) fica mole quando o zoom passa de 1,5×. Para dar zoom, é preciso gerar em 2K.
 
 ### PixVerse V7 (adicionado em 18/12/2026, a pedido do usuário)
 
