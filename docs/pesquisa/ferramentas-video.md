@@ -92,6 +92,20 @@
 
 ---
 
+### PixVerse V7 (adicionado em 18/12/2026, a pedido do usuário)
+
+| Item | O que foi encontrado |
+|---|---|
+| Lançamento | 15/12/2026; app, API e parceiros (of, [blog](https://pixverse.ai/en/blog/pixverse-unveils-v7)) |
+| Recursos | 1 a 60 s (60 s em beta), até 2k, 16:9 e 9:16; imagem para vídeo segue a proporção da imagem. **Sem quadro inicial/final e sem extend** (o V6 tem) (of, [mapa de recursos](https://docs.platform.pixverse.ai/model-capability-map-2394982m0.md)) |
+| Ranking | Imagem para vídeo: empatado no topo, Elo 1186; Kling 4.0 em 10º; Gemini Omni 1.2 Flash em 23º. Categoria animação: 1º com áudio (t, [Artificial Analysis](https://artificialanalysis.ai/video/leaderboard/image-to-video)) |
+| Preço da API | 225 créditos = US$ 1; V7: 16 créditos/s em 720p (≈ US$ 0,071/s) e 32 em 1080p (≈ US$ 0,142/s). Uma cena de 5 s ≈ US$ 0,36 (720p) (of, [preços](https://docs.platform.pixverse.ai/pixverse-api-pricing-2394995m0.md)). Recarga mínima da API: "a partir de US$ 100" no app, não confirmado |
+| App | Grátis só tem V6, com marca d'água e uso não comercial. Standard US$ 10/mês (até 720p); Pro US$ 30/mês (of, [planos](https://app.pixverse.ai/subscribe)) |
+| Licença | App pago: "uso comercial irrestrito" dos modelos da PixVerse (of, [termos pagos §3.1.2](https://pixverse.ai/en/terms-of-paid-service)). **API: os termos se contradizem** (§5.3 libera uso comercial, §1.4 proíbe "atividades comerciais com fins lucrativos" sem autorização escrita) e exigem manter o identificador de IA (of, [termos da plataforma](https://pixverse.ai/en/pixverse-platform-terms-of-service)) |
+| Empresa | Série C de US$ 439 mi em 07/2026, avaliação acima de US$ 2 bi (t, [TechCrunch](https://techcrunch.com/2026/07/13/video-generation-startup-pixverse-raises-439m-valuation-soars-past-2b/)). Lança versões em ritmo alto |
+
+- (op) É o candidato mais forte para as poucas cenas de ação: mesmo preço do Omni em 720p e muito acima no ranking de imagem para vídeo. Antes de entrar na esteira: confirmação por escrito da licença da API, teste de quanto ele preserva o estilo das nossas ilustrações (2.3) e decidir entre V7 e V6 (o V6 tem quadro inicial/final, útil para emendar no 2.5D).
+
 ## 3. Grafismos e texto animado
 
 | Ferramenta | Como funciona | Licença | Custo | Automação | Riscos e lacunas |
