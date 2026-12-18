@@ -1,0 +1,364 @@
+# Pesquisa — Panorama de ferramentas de vídeo (item 2.0)
+
+> Fatos verificados em 18/12/2026. Todas as fontes foram acessadas nessa data. Preços em US$, sem impostos. Modelos e preços mudaram várias vezes em 2026, então é preciso reverificar antes de basear uma decisão neles.
+> **Este arquivo não decide nada.** As escolhas saem dos testes 2.1 (voz), 2.2 (direção de arte) e 2.3 (30 s em movimento) e, depois, do 2.4 (legenda) e do 2.5 (montagem).
+> Decisões relacionadas em [../decisoes.md](../decisoes.md): D10 (voz) · D16/D17 (a esteira roda no OpenBot e o laboratório roda aqui) · D18 (DNA criativo) · D19 (conformidade). Regras em [../conformidade.md](../conformidade.md).
+> Rótulos: **(of)** = fato de fonte oficial · **(t)** = terceiros (imprensa, ranking, revendedor, fórum) · **(est)** = estimativa, com a conta mostrada · **(op)** = opinião do pesquisador.
+
+## Resumo
+
+- **O dinheiro gasto com ferramentas deixou de ser o gargalo.** Imagem, voz, legenda e render somam poucos dólares por vídeo de 10 min. A exceção é o GPT Image 2.6 no máximo, com ~US$ 30 só de imagem. O que pesa é o movimento gerado por IA e as refações (est, ver "Pilhas candidatas").
+- **Nenhum ranking mede consistência de estilo entre cenas**, e é exatamente isso que o canal precisa. O caminho mais controlável é gerar o keyframe estático com o estilo travado e só depois animar: a maior parte em 2.5D determinístico, com image-to-video (i2v) só nos momentos de ação (op).
+- **A licença comercial dos geradores de vídeo fechados (Omni, Kling e outros) não foi confirmada em fonte oficial.** Isso não impede testar no 2.3. Impede colocar esses geradores na esteira sem antes ler os termos (op).
+- **O risco de fornecedor é concreto.** Em 2026 saíram de cena o Sora, o Veo 3.1 Preview, a Hume, a PlayHT e a LMNT, e o TTS da OpenAI desliga em 06/01/2027. A pilha precisa de camadas trocáveis (of/op).
+- **Grafismos:** o HyperFrames CLI e o Remotion são os dois candidatos reais, com prós e contras diferentes. Testar os dois com a mesma cena (op).
+- **Música:** a regra atual ("Biblioteca de Áudio do YouTube ou gerador pago") não encaixa numa esteira automatizada multiplataforma (ver "Impacto nas regras").
+
+## Premissas das contas (est)
+
+- Vídeo longo de 10 min: cerca de 80 imagens (no tier 2K, porque o 1K não cobre 1080p em 16:9), cerca de 9.000 caracteres de narração (cerca de 600 s) e de 30% a 50% de movimento gerado, ou seja, 180 a 300 s. A pilha híbrida usa menos movimento gerado (ver cada pilha).
+- Multiplicadores de refação (op): imagem 1,75×, movimento 2 a 3×, voz 1,5 a 3×.
+- Vídeo curto de 60 a 90 s: de 15 a 25 imagens. Custa cerca de 1/4 a 1/8 de um longo, dependendo da camada.
+
+---
+
+## 1. Imagem com consistência de estilo e de personagem
+
+| Modelo | Consistência | Licença comercial | Preço por imagem (1K / 2K) | API | Nota |
+|---|---|---|---|---|---|
+| **Nano Banana 3** (Google, lançado em 08/12/2026) | Várias referências de estilo, personagem, edição multi-turno e camadas ([of][nb3]). Até 14 referências ([t][9to5]) | Gemini API paga: o Google não reivindica o output. Exige 18+ ([of][gterms]) | 0,0336 / 0,0504, Batch pela metade ([of][gprice]) | `gemini-nano-banana-3`, Batch ([of][gprice]) | SynthID + C2PA em toda imagem ([of][nb3]). Elo 1212 ([t][aai]) |
+| **GPT Image 2.6** Sunburst/Flare (OpenAI) | Várias referências. Máscara guiada por prompt "pode não seguir a forma exata". Multi-turno. Seed não documentado ([of][oaiimg]) | O usuário é dono do output ([of][oaitos]) | Saída a US$ 30/1M tokens ([of][oaiprice]). ~0,211 no máximo, em 1024² ([t][aai]) | Image API e Responses API. Pode exigir verificação da organização ([of][oaiimg]) | 1º no Elo, com 1264 ([t][aai]) |
+| **FLUX 3.1 / FLUX.2** (BFL) | LoRA e fine-tuning a partir da licença Builder. Fill, Outpaint ([of][bfl]) | Output comercial pela API. Pesos: depende do checkpoint (abaixo) | 3.1 Fast 0,015 / 0,04. 3.1 Quality 0,03 / 0,06, **com 25% de desconto até 31/12** ([of][bfl]) | Sim ([of][bfl]) | Elo 1183–1185 ([t][aai]) |
+| **Ideogram 4.6** | "Unlimited character consistency" nos planos. Modelos customizados por API ([of][ideo]) | Não reivindica propriedade e permite uso comercial ([of][ideo]) | API "a partir de" 0,008 ([of][ideo]) | Sim | Não vi a tarifa por opção |
+| **Recraft V4.1** | Estilos customizados não descritos ([of][recraft]) | Só nos planos pagos. No Free, a imagem é da Recraft e fica pública ([of][recraft]) | Não publicado | Sim | — |
+| **Midjourney V9** (lançado em 09/12/2026) | sref e moodboards compatíveis ([t][mjv9]). Status oficial de omni/cref desconhecido | Pro/Mega se a receita passar de US$ 1 mi ([t][wsimg]). Os termos oficiais deram erro 403 | US$ 10–120/mês ([t][wsimg]) | **Sem API oficial**. Wrappers arriscam banimento ([t][unif]) | Fora da esteira (op) |
+| **Local, Apache 2.0** (Z-Image 6B, FLUX.2 klein-4B, Qwen-Image pré-2026) | Seed e LoRA sob nosso controle | Apache 2.0 ([t][invlic]). Conferir o LICENSE de cada checkpoint | US$ 0 por imagem | ComfyUI ou script | Z-Image em GPU de ~16 GB ([t][invlic]) |
+
+- **Pesos com pegadinha:** FLUX.2 dev e klein-9B usam a FLUX Non-Commercial. O output pode ser comercial, mas rodar o modelo para produção comercial pede licença da BFL ([t][invlic]). O FLUX 3 Image Klein é grátis só abaixo de um teto de receita ([t][vbklein]).
+- **Custo de 80 imagens em 2K, com 1,75× de refação (est):** Nano Banana 3 ≈ US$ 7,06 (≈ 3,53 em Batch) · FLUX 3.1 Quality ≈ 8,40 · GPT Image 2.6 no máximo ≈ 29,50 (base 1024² de terceiros, porque a OpenAI só publica preço por token).
+- **O ranking mede preferência geral, não fidelidade a um estilo fixo em 80 cenas.** O 2.2 deveria rodar o mesmo roteiro de cenas em 3 ou 4 modelos (op).
+- **A "bíblia visual" é o ativo que sobrevive à troca de fornecedor:** de 6 a 14 imagens de referência aprovadas por estilo e, se possível, um LoRA num checkpoint Apache 2.0 (op). O Midjourney serve no máximo para explorar essas referências à mão, e só depois de conferir os termos (op).
+
+[nb3]: https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/
+[9to5]: https://9to5google.com/2026/12/08/nano-banana-3-launch/
+[gterms]: https://aistudio.google.com/docs/terms
+[gprice]: https://aistudio.google.com/docs/pricing
+[aai]: https://artificialanalysis.ai/image/leaderboard/text-to-image
+[oaiimg]: https://developers.openai.com/api/docs/guides/image-generation
+[oaitos]: https://openai.com/policies/row-terms-of-use/
+[oaiprice]: https://developers.openai.com/api/docs/pricing
+[bfl]: https://bfl.ai/pricing
+[ideo]: https://ideogram.ai/pricing
+[recraft]: https://www.recraft.ai/pricing
+[mjv9]: https://letsdatascience.com/news/midjourney-moves-all-users-to-v9-image-model-with-thinking-m-db1acbf1
+[wsimg]: https://wavespeed.ai/blog/posts/best-ai-image-generators-2026/
+[unif]: https://unifically.com/blogs/midjourney-api
+[invlic]: https://invideo.io/blog/open-source-image-models-licenses/
+[vbklein]: https://venturebeat.com/technology/black-forest-labs-opens-flux-3-image-klein-weights-with-free-commercial-use-limited-to-smaller-businesses
+
+---
+
+## 2. Movimento: image/text-to-video e 2.5D por código
+
+| Opção | Duração e aspecto | Controle | Licença comercial | Preço | Acesso |
+|---|---|---|---|---|---|
+| **Gemini Omni 1.2 Flash** (`gemini-omni-1.2-flash`) | 3 a 15 s (extensão até 30 s). 720p, com 1080p e 4K por upscale. **16:9 e 9:16** ([of][omni]) | i2v, primeiro/último frame (3–10 s), até 6 referências de sujeito, edição multi-turno, áudio nativo ([of][omni]) | **Não verificada** | US$ 12/1M tokens ≈ 0,07/s em 720p e 0,104/s em 1080p ([of][gprice]) | Interactions API ([of][omni]) |
+| **Kling 4.0** (Kuaishou) | 720p, 1080p, 4K ([t][krea]) | text, image, reference, edit ([t][segmind]) | **As fontes conflitam** sobre os planos pagos e a API. O Free tem marca d'água e não permite uso comercial ([t][photut]) | 0,157–0,25/s em 1080p via revendedores ([t][krea]). US$ 12,60/min ([t][aav]) | Krea, Segmind, Runway |
+| **Runway** (Gen-4.5; revende HappyWan e Kling 4.0) | Duração não informada ([of][runway]) | — | O Standard diz "No watermarks". Direitos comerciais não descritos na página ([of][runway]) | Gen-4.5 = 12 créditos/s ≈ 0,12–0,29/s, conforme o plano (est sobre [of][runway]) | Créditos mensais. O Max dá ~790 s/mês (est) |
+| **Topo do ranking I2V**: HappyWan 1186, PixVerse V7 1186, Muse Video 2 1185 | — | — | Não verificada | US$ 12 · 8,45 · 4,80/min ([t][aav]) | Empate estatístico (±12–16). O HappyWan é fechado, só por API ([t][oakgen]) |
+| **Wan 2.2** (aberto) | 5 s em 720p em menos de 9 min numa RTX 4090 ([t][decoder]) | — | Apache 2.0 ([t][decoder]) | US$ 0 por clipe | ComfyUI local |
+| **LTX-2.5** (Lightricks, aberto) | Multi-shot ([t][ltxnyu]). Com 24 GB a memória fica apertada ([of][nvltx]) | — | Community License, grátis abaixo de US$ 10 mi de receita ([t][gamesbeat]) | US$ 0 por clipe | ComfyUI local |
+| **DepthFlow** (2.5D, parallax por mapa de profundidade) | Qualquer duração | Determinístico: a mesma imagem dá o mesmo look | Licença do projeto não verificada | US$ 0 | CLI/Python, build portátil para Windows ([of][depthflow]) |
+
+- **Saíram do mercado:** o Sora (app em 26/04/2026 e API em 24/09/2026) ([of][sora]) e o Veo 3.1 Preview na Gemini API, desligado em 22/10/2026 ([of][gvideo]). Qualquer plano antigo que cite esses dois está desatualizado.
+- **Custo líquido de 180 a 300 s de movimento (est):** Omni 720p US$ 12,60–21,00 · Omni 1080p 18,70–31,20 · Kling 4.0 1080p 31–75. Multiplicar por 2 a 3 pelas refações.
+- **Não há benchmark de consistência de estilo entre clipes.** O 2.3 vai ter que medir isso por conta própria. Sugestão: os mesmos keyframes em três trilhas, (a) DepthFlow, (b) Omni i2v com primeiro/último frame e (c) um modelo do topo via agregador (op).
+- **Arquitetura híbrida:** 60–80% do tempo em 2.5D, motion graphics e Ken Burns, e 20–40% em i2v só nas cenas de ação. O diorama de papel já é feito em camadas e combina com parallax. O limite do 2.5D é que ele não gera ação, como um objeto que se transforma (op).
+
+[omni]: https://aistudio.google.com/docs/omni
+[gvideo]: https://aistudio.google.com/docs/video
+[sora]: https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation
+[krea]: https://www.krea.ai/models/kling-4/api
+[segmind]: https://blog.segmind.com/kling-4-0-api-on-segmind-text-image-reference-and-edit-with-real-costs/
+[photut]: https://photutorial.com/kling-ai-review/
+[aav]: https://artificialanalysis.ai/video/leaderboard/image-to-video
+[runway]: https://runway.com/pricing
+[oakgen]: https://oakgen.ai/blog/is-happywan-open-source
+[decoder]: https://the-decoder.com/alibaba-launches-wan2-2-its-improved-open-source-video-generation-model/
+[ltxnyu]: https://rits.shanghai.nyu.edu/ai/ltx-2-5-adds-native-multi-shot-video-and-a-diffusion-decoder/
+[nvltx]: https://www.nvidia.com/pt-br/geforce/news/rtx-ai-video-generation-guide/
+[gamesbeat]: https://gamesbeat.com/lightricks-open-sources-ltx-2-ai-audio-and-video-generation-model/
+[depthflow]: https://pypi.org/project/depthflow/
+
+---
+
+## 3. Grafismos e texto animado
+
+| Ferramenta | Como funciona | Licença | Custo | Automação | Riscos e lacunas |
+|---|---|---|---|---|---|
+| **HyperFrames CLI** (HeyGen) | Converte HTML/CSS/JS em MP4 com Chrome headless + FFmpeg. Saída determinística. Mais de 150 blocos prontos (lower thirds, legenda cinética, transições) ([of][hfdocs]) | Apache 2.0, sem taxa por render ([of][hfgh]). O output é do usuário, inclusive para uso comercial ([of][hfhelp]) | Render local grátis e ilimitado. Studio Pro a US$ 25/mês. Cloud render em "créditos por minuto", **sem tabela publicada**. 4K custa 1,5× ([of][hfprice], [of][hfcloud]) | CLI não interativa. `cloud render` usa chave de API e webhook. Requer Node 22.19+ e FFmpeg ([of][hfgh], [of][hfcloud]) | Lançado em 17/04/2026 ([t][hfdev]). **CLI no Windows não confirmada.** O cloud render exige mídia em URL pública não assinada ([of][hfcloud]). O README fala em 20 mil créditos grátis e o help center em 5 mil (conflito, ambos of) |
+| **HyperFrames conector MCP** | Gera o vídeo dentro do chat | — | Free: 3 vídeos finais/mês no Claude (6 somando todos os assistentes), em 1080p ([of][hfprice]) | Mídia precisa estar em link HTTPS público ([of][hfhelp]) | Serve para protótipo, não para a esteira (op) |
+| **Remotion** | Converte React em vídeo. Render local ou em Lambda. Pacote `@remotion/captions` com SRT e presets ([of][remcap]) | Grátis para até 3 pessoas. Company: Creators a US$ 25/assento/mês, Automators a US$ 0,01/render com mínimo de US$ 100/mês ([of][remprice]) | Lambda, 10 min em HD ≈ US$ 0,10 ([of][remlambda]) | Ecossistema maduro | O 5.0 ainda está "upcoming". Nele, freelancers e fundadores passam a contar como pessoas ([of][rem5]). As páginas de preço conflitam entre si |
+| **Motion Canvas** | Biblioteca + editor | MIT ([of][mcgh]) | 0 | Render headless não confirmado ([of][mcgh]) | Não serve para a esteira (op) |
+| **Revideo** | `renderVideo()` headless, render paralelo ([of][revgh]) | MIT | 0 | Sim | Mudou de organização. ~4,3 mil estrelas ([of][revgh]) |
+| **Manim Community** | CLI de diagramas e equações ([of][manim]) | MIT | 0 | Sim | Em refatoração, sem aceitar recursos novos ([of][manim]). A estética pode destoar do canal (op) |
+| **Blender + Python** | 2.5D/3D | O output é do usuário. A GPL vale só para o aplicativo ([of][blender]) | 0 | Sim, mas pesado | Curva alta para o agente (op) |
+| **After Effects (aerender)** | CLI de render ([of][aerender]) | Licença por nó ambígua ([t][aecomm]) | Assinatura | Frágil para um agente (op) | — |
+
+- **HyperFrames CLI e Remotion são os dois candidatos reais (op).** O HyperFrames usa HTML puro, que o Claude escreve bem, tem licença Apache 2.0 sem condição de tamanho de equipe e já traz blocos prontos. O Remotion é mais maduro, tem legendas nativas e Lambda testado, mas a licença depende do tamanho da equipe. Testar a mesma cena nos dois: pergunta na tela, marcador de nível, legenda palavra a palavra, em 9:16 e 16:9 (op).
+- **O conector do HyperFrames no Claude é para protótipo.** A cota é pequena, a mídia tem que ser pública e o fluxo fica preso ao chat (op).
+- **Um render de 10 min a 30 fps no Chrome headless captura cerca de 18 mil frames.** O tempo de render local no Windows não tem benchmark e precisa ser medido no 2.5 (est/op).
+
+[hfdocs]: https://developers.heygen.com/docs/hyperframes-overview.md
+[hfgh]: https://github.com/heygen-com/hyperframes
+[hfhelp]: https://help.heygen.com/en/articles/15001510-hyperframes-x-heygen
+[hfprice]: https://help.heygen.com/en/articles/19016846-hyperframes-plans-pricing-and-credits
+[hfcloud]: https://hyperframes.heygen.com/deploy/cloud
+[hfdev]: https://dev.to/andrew-ooo/hyperframes-review-heygens-html-to-video-for-ai-agents-170i
+[remcap]: https://www.remotion.dev/docs/captions/
+[remprice]: https://www.remotion.dev/docs/license/pricing.md
+[remlambda]: https://www.remotion.dev/docs/lambda/cost-example
+[rem5]: https://www.remotion.dev/docs/license/5-0-changes.md
+[mcgh]: https://github.com/motion-canvas/motion-canvas
+[revgh]: https://github.com/redotvideo/revideo
+[manim]: https://github.com/ManimCommunity/manim
+[blender]: https://www.blender.org/support/faq/
+[aerender]: https://helpx.adobe.com/en/after-effects/using/automated-rendering-network-rendering.html
+[aecomm]: https://community.adobe.com/t5/after-effects-discussions/licensing-requirement-to-run-aerender-as-background-job/m-p/14339769
+
+---
+
+## 4. Voz TTS em PT-BR
+
+| Modelo | PT-BR | Elo ([t][aatts]) | Preço oficial | Custo de 10 min (est) | Licença e controle | Riscos |
+|---|---|---|---|---|---|---|
+| **Eleven v4** | Lista só `pt`, sem separar Brasil e Portugal. O Multilingual v2 separa os dois ([of][elmodels]) | 1340 | US$ 0,08 por mil caracteres ([of][elprice]) | ~0,72 | Planos pagos com licença comercial, **exceto "Beta Services"** ([of][elpub]). Até 100 mil caracteres por requisição, "preservação do locutor" ([of][elmodels]) | Free sem licença ([of][elpub]) |
+| **Eleven v4 Turbo** | `pt` | 1344 | US$ 0,04 por mil caracteres | ~0,36 | Audio tags ([of][elmodels]) | — |
+| **Fish Audio S3 Pro** (`s3-pro`) | Não verificado especificamente | 1343 | US$ 15/1M bytes UTF-8 ([of][fishapi]) | ~0,14 | Uso comercial só com voz própria e verificada, em plano pago (FAQ, [of][fishplan]). Dicionário de pronúncia ([of][fishapi]) | Concorrência de 5 requisições no PAYG ([of][fishapi]). A página do Free se contradiz ([of][fishplan]) |
+| **Gemini 3.8 Flash TTS** | Aparece como "Portuguese", sem pt-BR separado ([of][gtts]) | 1286 | Saída: US$ 9/1M tokens até 31/12/2026 → **US$ 18 a partir de 01/01/2027**. Áudio a 25 tokens/s. Batch pela metade ([of][gprice]) | ~0,27 em 2027 (~0,14 em Batch) | Vozes de estúdio. **Vozes de voice design expiram:** TTL de 1 ano, e a chave stateless dura 7 dias ([of][gtts]). Drift com blocos de estilo longos ([of][gtts]) | O free tier usa os dados para treino ([of][gprice]) |
+| **Qwen-Audio-3.1-TTS-Plus** | Não verificado | 1357 | 19,31/1M caracteres ([t][aatts]) | ~0,17 | Não verificada | — |
+| **Cartesia Sonic 3.6** | 44 idiomas ([t][stork]) | 1296 | Pro: US$ 5 por 100 mil créditos ([of][cartesia]) | ~0,45–0,59 | O Pro tem licença comercial ([of][cartesia]) | Concorrência de 3 no Pro ([of][cartesia]) |
+| **OpenAI** tts-1, tts-1-hd, gpt-4o-mini-tts | — | — | — | — | **Desligados em 06/01/2027.** O substituto é Realtime ([of][oaidep]) | Fora |
+
+- **A arena da AA não tem filtro de português** ([t][aatts]). Ela serve para pré-filtrar, não para decidir. Quem decide é o teste cego do 2.1. Finalistas sugeridos: Eleven v4 (ou v4 Turbo), Gemini 3.8 Flash TTS e Fish S3 Pro, com o Qwen como quarto opcional se tiver PT-BR e licença (op).
+- **Encerrados em 12 meses:** Hume Octave (13/11/2026, [t][stork]), PlayHT ([t, arquivo][playht]) e LMNT ([of][lmnt]). Entre os abertos, o Kokoro (Apache 2.0) lista pt-BR, mas não clona voz ([t][bitdoze]). Uma fonte diz que o Chatterbox virou "pesquisa aposentada" ([t][andrewooo]).
+- **O preço não decide: no máximo US$ 0,72 por 10 min** (est). O que decide é a qualidade em PT-BR, a estabilidade em 10 min e a solidez do fornecedor (op).
+- **Para a voz nunca mudar:** fixar ID da voz + versão do modelo + parâmetros numa config versionada. Normalizar o texto antes da síntese (siglas, números), o que funciona em qualquer fornecedor. Guardar desde o dia 1 uma biblioteca de áudio de referência, depois de verificar se os termos permitem usá-la para recriar a voz (op).
+
+[aatts]: https://artificialanalysis.ai/text-to-speech/leaderboard
+[elmodels]: https://elevenlabs.io/docs/overview/models
+[elprice]: https://elevenlabs.io/pricing/api
+[elpub]: https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform
+[fishapi]: https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits
+[fishplan]: https://fish.audio/plan/
+[gtts]: https://aistudio.google.com/docs/speech-generation
+[stork]: https://www.stork.ai/blog/playht-alternatives-2026
+[cartesia]: https://cartesia.ai/pricing
+[oaidep]: https://developers.openai.com/api/docs/deprecations
+[playht]: https://web.archive.org/web/20260106201747/https://play.ht/
+[lmnt]: https://lmnt.com/
+[bitdoze]: https://www.bitdoze.com/md/best-open-source-tts.md
+[andrewooo]: https://andrew.ooo/answers/best-open-source-text-to-speech-models-2026/
+
+---
+
+## 5. Legendas
+
+| Opção | Função | Preço | PT-BR e notas |
+|---|---|---|---|
+| **Alinhamento forçado ElevenLabs** | Recebe texto + áudio e devolve o tempo de cada palavra e caractere ([of][elalign]) | Mesma taxa do STT (Scribe v2 a US$ 0,20/h) ([of][elprice]) | Limites: 3 GB e 10 h por arquivo ([of][elalign]) |
+| **WhisperX** (local) | Transcrição + alinhamento wav2vec2 ([of][wxgh]) | 0 | **Tem modelo de alinhamento `pt`** ([of][wxalign]). BSD-2, menos de 8 GB de VRAM, CUDA 12.8 no Windows. O README não confirma alinhar a partir do roteiro |
+| **faster-whisper** (local) | STT com timestamp por palavra ([of][fwgh]) | 0 | MIT. No Windows, as bibliotecas NVIDIA vêm do pacote Purfview ([of][fwgh]) |
+| **Scribe v2** (ElevenLabs) | STT | US$ 0,20/h ([of][elprice]) | O fornecedor alega WER de 3,1% em PT no FLEURS ([of][elstt]). A Soniox contesta ([t][soniox]) |
+| **Deepgram Nova-3 / AssemblyAI** | STT | ~US$ 0,31/h / US$ 0,15–0,21/h ([t][dg], [t][aai2]) | Sem WER independente em PT-BR |
+| **OpenAI whisper-1** | STT | US$ 0,36/h ([t][devdig]) | Desligamento em 26/02/2027 segundo terceiros, sem confirmação oficial ([t][devdig]) |
+| **Remotion captions / bloco do HyperFrames** | Legenda queimada animada | 0 | O Remotion importa e exporta SRT ([of][remcap]) |
+
+- **Com narração TTS, não é preciso transcrever:** basta alinhar o roteiro exato ao áudio. O resultado gera o SRT para as plataformas e os dados da legenda queimada palavra a palavra. Isso evita erros em nomes próprios e termos técnicos (op). Custo: ~US$ 0,03 por 10 min, ou 0 rodando local (est).
+- O STT fica como controle de qualidade: comparar a transcrição com o roteiro para pegar falhas do TTS (op).
+- **A máquina tem Python 3.15.** O torch e o ctranslate2 costumam demorar a suportar versões novas, então WhisperX e faster-whisper devem precisar de um venv separado em 3.11/3.12. Isso não foi verificado (op).
+
+[elalign]: https://elevenlabs.io/docs/overview/capabilities/forced-alignment
+[wxgh]: https://github.com/m-bain/whisperX
+[wxalign]: https://raw.githubusercontent.com/m-bain/whisperX/main/whisperx/alignment.py
+[fwgh]: https://github.com/SYSTRAN/faster-whisper
+[elstt]: https://elevenlabs.io/speech-to-text/portuguese
+[soniox]: https://soniox.com/compare-stt/soniox-vs-elevenlabs/portuguese
+[dg]: https://convertaudiototext.com/blog/deepgram-nova-3-explained
+[aai2]: https://assemblyai.com/blog/speech-to-text-api-pricing
+[devdig]: https://www.developersdigest.tech/models/speech/openai
+
+---
+
+## 6. Montagem e render
+
+| Opção | Custo por 10 min | Automação | Licença e riscos |
+|---|---|---|---|
+| **HyperFrames CLI local** | 0 ([of][hfhelp]) | Script com Node e FFmpeg | Ver camada 3 |
+| **Remotion local / Lambda** | 0 / ~US$ 0,10 ([of][remlambda]) | Script | Licença conforme o tamanho da equipe |
+| **ffmpeg direto** | 0 | Concatenar, mixar, queimar legenda, encode final | Base comum de qualquer arquitetura (op) |
+| **MoviePy 2.x** | 0 | Python | A última versão encontrada é a 2.2.1, de 21/05/2025. O projeto pede mantenedores ([of][moviepy]) |
+| **Shotstack** | US$ 2–3 (0,20–0,30/min) ([of][shotstack]) | API JSON | O template limita o design (op) |
+| **Creatomate / JSON2Video** | ~37 créditos/min em 1080p30 ([t][creato]) / planos conflitantes ([of][j2v]) | API | Preços conflitantes entre as fontes |
+| **DaVinci Resolve Free** | — | O Python externo saiu do Free na versão 21.1 ([t][puget]) | Não serve (op) |
+| **CapCut** | — | Sem API oficial. Os termos proibiriam scripts automatizados ([t][wfcapcut]) | Não serve (op) |
+
+- **O render custa de US$ 0 a cerca de US$ 3 por vídeo.** O que decide é a qualidade visual, a facilidade para o agente e a robustez (est/op).
+- **Usar formatos abertos entre as etapas** (WAV, JSON de palavras, SRT, HTML/CSS) mantém cada camada trocável. Se a HeyGen mudar algo, o fork Apache 2.0 continua utilizável (op).
+
+[moviepy]: https://pypi.org/project/moviepy
+[shotstack]: https://www.shotstack.io/pricing
+[creato]: https://www.wireflow.ai/blog/creatomate-pricing
+[j2v]: https://json2video.com/docs/v2/reference/credits/plans.md
+[puget]: https://www.pugetsystems.com/?p=49790
+[wfcapcut]: https://www.wireflow.ai/blog/capcut-api
+
+---
+
+## 7. Trilha e efeitos com licença comercial
+
+| Fonte | Licença para YouTube + TikTok | Download / API | Preço | Riscos |
+|---|---|---|---|---|
+| **Biblioteca de Áudio do YouTube** | Não recebe claim do Content ID. Faixa CC exige crédito na descrição ([of][ytal]). **O uso fora do YouTube não é tratado**, e as fontes secundárias divergem ([t][licorg]) | Só dentro do Studio, com um prompt manual por download ([of][ytal]). API não encontrada | Grátis | Não encaixa na esteira multiplataforma (op) |
+| **TikTok CML** | Pré-liberada, 1 milhão de faixas. Empresas devem usá-la ([of][tkcml]) | Via API só em Direct Post, com o escopo `discovery.cml.read` ([of][tkapi]) | Grátis | Prende a música ao TikTok e não entra na trilha mixada (op) |
+| **ElevenLabs Music + SFX** | Todo uso comercial online e offline, exceto filme, TV, rádio e games. O output é do usuário (termos de 09/10/2026, [of][elmusic]) | **API: o FAQ diz que exige o Pro, mas a página da Music API cita um Self-Serve PAYG** (conflito, [of][elpricing], [of][elmapi]) | Creator US$ 22, Pro US$ 99. ~900 créditos por minuto de música e ~200 por SFX ([of][elpricing]) | "Music library creation" é proibida até o plano Business ([of][elmusic]). Não está claro se um banco próprio de stingers conta |
+| **Suno** | Os planos pagos cedem os direitos, sem garantia de copyright, e só valem para downloads por canal aprovado ([of][sunotos]) | Sem API oficial encontrada. 20 downloads/mês no Pro ([of][sunoprice]) | Pro US$ 8/mês no anual ([of][sunoprice]) | Sem acordo público com UMG e Sony ([t][dynamoi]) |
+| **Udio** | — | Downloads desligados desde 29–30/10/2025 ([t][mbwudio]) | — | Não usar (op) |
+| **Stable Audio 3.0** (Small, Medium e Small SFX abertos) | Treinado com dados licenciados. O output é do usuário e o uso comercial é grátis abaixo de US$ 1 mi de receita ([of][sa3]) | Pesos locais. O Large é via API ([of][sa3]) | 0 local | Qualidade ainda não testada (op) |
+| **Google Lyria 3 / 3.5** | Uso comercial permitido no Vertex, em preview ([of][lyria]). SynthID em todo output ([of][lyriasid]) | API | ~US$ 0,03–0,08 por faixa, com fontes conflitantes ([t][pika]) | Indenização não confirmada ([t][invlyria]) |
+| **Epidemic Sound Creator** | 1 canal monetizado por plataforma. **Só fica liberado o que foi publicado durante a assinatura** ([of][epid]) | Downloads ilimitados. API não verificada | ~US$ 9,99/mês no anual ([t][actp]) | Se cancelar, o que for publicado depois perde a cobertura ([of][epid]) |
+| **Pixabay / Zapsplat / Freesound** | Pixabay grátis e sem atribuição ([of][pixa]). Zapsplat aceita vídeo monetizado ([of][zap]). Freesound tem licença por som ([t][fsforum]) | Manual | 0 ou baixo | Sem processo de liberação de claims (op) |
+
+- **Para a esteira:** ElevenLabs Music/SFX via API ou Stable Audio 3.0 local. Suno só para gerar à mão poucas faixas, como o sting (op).
+- **Banco próprio pequeno e já testado:** tema, sting "Como assim?!" e 3 a 5 trilhas, com um manifesto de licença por arquivo (fornecedor, plano, data, ID, prompt, texto da licença). Isso viabiliza contestar claims rápido (op).
+- **Os casos de 2026 mostram claims indevidos e contestações rejeitadas** ([t][techspot], [t][mbwfolk]). A defesa é documental. Nunca registrar as próprias faixas em distribuidoras com Content ID, e fazer um upload-teste não listado antes de usar uma faixa em escala (op).
+
+[ytal]: https://support.google.com/youtube/answer/3376882?hl=en
+[licorg]: https://www.licenseorg.com/guide/music-audio/youtube-audio-library
+[tkcml]: https://ads.tiktok.com/help/article/commercial-music-library
+[tkapi]: https://developers.tiktok.com/doc/content-posting-api-add-music
+[elmusic]: https://elevenlabs.io/eleven-music-model-specific-terms
+[elpricing]: https://elevenlabs.io/pricing
+[elmapi]: https://elevenlabs.io/it/music-api
+[sunotos]: https://suno.com/terms
+[sunoprice]: https://suno.com/pricing
+[dynamoi]: https://dynamoi.com/learn/ai-music-distribution/suno-vs-udio-for-commercial-distribution
+[mbwudio]: https://www.musicbusinessworldwide.com/universal-music-settles-udio-lawsuit-strikes-deal-for-licensed-ai-music-platform
+[sa3]: https://stability.ai/news-updates/meet-stable-audio-3-the-model-family-built-for-artistic-experimentation-with-open-weight-models
+[lyria]: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/lyria/lyria-3
+[lyriasid]: https://blog.google/innovation-and-ai/technology/developers-tools/lyria-3-developers/
+[pika]: https://dev.pika.art/models/google/lyria-3/text-to-audio/pricing
+[invlyria]: https://invideo.io/blog/lyria-ai-music-generator/
+[epid]: https://www.epidemicsound.com/our-plans/creator-plan/
+[actp]: https://www.activepieces.com/blog/epidemic-sound-pricing-plans-and-costs-2026-guide.md
+[pixa]: https://pixabay.com/service/license-summary/
+[zap]: https://www.zapsplat.com/faq-category/license-and-usage/
+[fsforum]: https://freesound.org/forum/legal-help-and-attribution-questions/43120/?page=1
+[techspot]: https://www.techspot.com/community/topics/ai-music-company-claims-copyright-over-musicians-own-recording-gets-her-youtube-video-removed.299488/
+[mbwfolk]: https://musicbusinessworldwide.com/a-folk-musician-had-her-voice-cloned-by-ai-and-her-recordings-claimed-by-a-copyright-troll-welcome-to-2026
+
+---
+
+## Pilhas candidatas (para os testes 2.1–2.3)
+
+As três pilhas são propostas para teste (op), não recomendações finais.
+
+| Camada | A · Qualidade máxima | B · Melhor custo | C · Código primeiro |
+|---|---|---|---|
+| Imagem | GPT Image 2.6 Sunburst (referências + edição). Reserva: Nano Banana 3 | Nano Banana 3 em 2K, Batch, referências de estilo | FLUX 3.1 via API, ou checkpoint Apache 2.0 local + LoRA (se a GPU tiver 16 GB ou mais) |
+| Movimento | 30–50% em i2v: topo do ranking via agregador (Kling 4.0 / HappyWan) + Omni 1.2 Flash | ~20% em i2v com Omni 1.2 Flash 720p. O resto em DepthFlow 2.5D | 0–10% em i2v (Wan 2.2 local ou Omni). O resto em DepthFlow + grafismos |
+| Grafismos | Remotion ou HyperFrames CLI | HyperFrames CLI ou Remotion | HyperFrames CLI ou Remotion (+ Manim para diagramas) |
+| Voz | Eleven v4 | Gemini 3.8 Flash TTS (Batch) ou Fish S3 Pro | Fish S3 Pro (Kokoro local como reserva) |
+| Legendas | Alinhamento forçado ElevenLabs | Alinhamento ElevenLabs ou WhisperX | WhisperX local |
+| Montagem | Remotion (local ou Lambda) + ffmpeg | Local + ffmpeg | Local + ffmpeg |
+| Trilha e SFX | ElevenLabs Music + SFX via API | Banco próprio (Stable Audio 3.0 local ou ElevenLabs Creator à mão) | Stable Audio 3.0 local + banco próprio |
+
+**Custo estimado por vídeo de 10 min, com refação (est):**
+
+| Item | A | B | C |
+|---|---|---|---|
+| Imagem | 80 × 0,211 × 1,75 ≈ **29,50** | 80 × 0,0252 (2K Batch) × 1,75 ≈ **3,53** (sem Batch ≈ 7,06) | Local = 0, ou FLUX 3.1 Quality 2K: 80 × 0,06 × 1,75 ≈ **8,40** |
+| Movimento | 180–300 s × 0,17–0,25 × 2–3 ≈ **61–225** | 120 s × 0,07 × 2–3 ≈ **16,80–25,20** | 0–60 s: Wan local = 0 (~1,8 h de GPU por 60 s numa 4090, sem refação), ou Omni 60 × 0,07 × 2–3 ≈ **8,40–12,60** |
+| Voz | 0,72 × 1,5–3 ≈ **1,08–2,16** | 0,27 × 1,5–3 ≈ **0,41–0,81** (Fish: 0,21–0,42) | 0,14 × 1,5–3 ≈ **0,21–0,42** |
+| Legenda + render | ~0,03–0,13 | ~0–0,03 | 0 |
+| **Total por vídeo** | **≈ US$ 92–257** | **≈ US$ 21–33** | **≈ US$ 0,2–21** |
+| Custos fixos/mês | ElevenLabs Pro US$ 99 (se a Music API exigir) + plano de vídeo + Remotion (0 ou US$ 25/assento) | ElevenLabs Creator US$ 22 (opcional) | ~0 (Remotion, se 4 pessoas ou mais) |
+| Ordem de grandeza/mês no ritmo da D12* | ~US$ 2.300–6.400 | ~US$ 525–825 | ~US$ 5–525 |
+
+\* Conta da última linha (est): 15 longos/mês (D12 prevê 3 a 4 por semana) mais 60 curtos/mês (2 por dia), com cada curto custando cerca de 1/6 de um longo. Pela D21, esse ritmo só começa depois que a esteira for aprovada.
+
+**Riscos principais:**
+- **A:** a licença comercial dos i2v fechados não foi verificada (os termos do Kling conflitam e os do Omni não foram lidos). O custo e a variância são altos. O GPT Image não tem seed documentado. A pilha depende de mais fornecedores, e a disponibilidade de APIs chinesas no Brasil não foi pesquisada.
+- **B:** a licença do Omni não foi verificada, e o ID do modelo já mudou de 1.1 para 1.2 em meses. O preço do Gemini TTS dobra em 01/01/2027. SynthID e C2PA vêm em toda imagem. O Nano Banana 3 tem 10 dias de vida. O 2.5D tem menos "vida" que o i2v.
+- **C:** depende da GPU, que não sabemos qual é. Exige manutenção (ComfyUI, drivers). A qualidade local fica abaixo do topo. Menos movimento pode pesar na retenção (op). O desconto do FLUX 3.1 acaba em 31/12. A Fish é um fornecedor menor, com concorrência de 5 requisições.
+
+---
+
+## Riscos de fornecedor
+
+| Evento | Data | Fonte |
+|---|---|---|
+| Sora: app encerrado / API encerrada | 26/04/2026 / 24/09/2026 | [of][sora] |
+| Veo 3.1 Preview desligado na Gemini API. A migração para o Omni exige a Interactions API | 22/10/2026 | [of][gvideo]; reescrita: [t][aiide] |
+| `gemini-omni-1.1-flash` descontinuado e roteado para o 1.2 | 2026 | [of][omni] |
+| Fish `s1` aposentado e cobrado como `s3-pro` | 31/12/2026 | [of][fishapi] |
+| Gemini 3.8 Flash TTS: saída de US$ 9 para US$ 18/1M tokens | 01/01/2027 | [of][gprice] |
+| TTS da OpenAI (tts-1, tts-1-hd, gpt-4o-mini-tts) desligado | 06/01/2027 | [of][oaidep] |
+| whisper-1 desligado (não confirmado oficialmente) | 26/02/2027 | [t][devdig] |
+| `gemini-2.5-flash-image` desligado | 15/03/2027 | [of][gprice] |
+| Hume Octave / PlayHT / LMNT encerrados | 11/2026 / 2026 / — | [t][stork], [t, arquivo][playht], [of][lmnt] |
+| Midjourney sem API oficial. Udio sem downloads | — / desde 10/2025 | [t][unif], [t][mbwudio] |
+| Remotion 5.0 com regra de pessoas mais estrita | sem data | [of][rem5] |
+
+**Mitigação (op):**
+- **Fixar o ID exato de cada modelo** numa config versionada (por exemplo `gemini-nano-banana-3`, `gpt-image-2.6-sunburst`, `gemini-omni-1.2-flash`, e voz + modelo de TTS) e acompanhar as páginas de deprecations.
+- **Bíblia de estilo independente de fornecedor:** referências aprovadas, keyframes estáticos sempre guardados e LoRA num checkpoint Apache 2.0. É isso que permite recriar o look em outro modelo.
+- **Camada trocável:** um adaptador por fornecedor, ou um agregador, com formatos abertos entre as etapas. Ter dois fornecedores validados nas camadas críticas (imagem e voz).
+- **Plano B local e 2.5D:** DepthFlow + Wan 2.2/LTX + Kokoro + Stable Audio 3.0 + WhisperX rodam sem fornecedor externo, se a GPU permitir.
+
+[aiide]: https://aiidelist.com/blog/veo-3-1-preview-api-shutdown-omni-flash-migration
+
+---
+
+## Impacto nas regras já aprovadas (só sinalização; nada foi alterado)
+
+**(a) Conformidade: "Música só da Biblioteca de Áudio do YouTube ou de um gerador com licença comercial paga".**
+- A Biblioteca só existe dentro do Studio, com um prompt manual por download e sem API conhecida ([of][ytal]). A licença padrão não trata do uso fora do YouTube, e as fontes divergem ([t][licorg]). **Não encaixa numa esteira automatizada para YouTube + TikTok.**
+- Na prática sobra a segunda metade da regra (gerador pago). Vale avaliar se a regra deve incluir bibliotecas com licença multiplataforma (Epidemic) e modelos abertos com licença comercial (Stable Audio 3.0), que hoje ficam de fora pelo texto (op).
+
+**(b) D10, candidatas de voz.**
+- **A OpenAI sai:** o TTS é desligado em 06/01/2027 ([of][oaidep]).
+- **A Fish S3 Pro subiu:** empata com o Eleven v4 na arena (1343 contra 1340) custando ~1/5 ([t][aatts]).
+- **O Gemini 3.8 Flash TTS dobra de preço** em 01/01/2027 e continua barato (~US$ 0,27 por 10 min) ([of][gprice]).
+- **O Eleven v4 lista só `pt`** ([of][elmodels]). O sotaque brasileiro precisa ser confirmado no 2.1.
+- **O Gemini conflita com "voz que nunca muda":** as vozes criadas por voice design expiram em 1 ano, e a chave stateless em 7 dias ([of][gtts]). Usar voz de estúdio pré-pronta.
+
+**(c) Outros pontos.**
+- **Conformidade, Fish Free:** a regra diz "sem licença comercial", o que bate com o FAQ. A lista de recursos do plano diz o contrário ([of][fishplan]). A regra atual é a leitura conservadora e pode ficar como está.
+- **Conformidade, modelos abertos de TTS:** o status "não comercial" de XTTS v2 e F5-TTS não foi reverificado. O Chatterbox teria virado "pesquisa aposentada" ([t][andrewooo]).
+- **Conformidade, rótulo de IA só para conteúdo realista:** o SynthID + C2PA do Nano Banana 3 ([of][nb3]) e o SynthID do Lyria ([of][lyriasid]) podem disparar rótulos automáticos nas plataformas. Verificar.
+- **D3 × termos da Gemini API** (exige 18+ e proíbe cliente voltado a menores, [of][gterms]): a esteira é uso interno de um adulto, mas os vídeos alcançam adolescentes. Provavelmente é compatível (op). Confirmar na leitura dos termos.
+- **D18 (o teste de 30 s decide entre diorama e neon):** com 2.5D a consistência é garantida por construção, e o parallax combina com camadas de papel. O 2.3 precisa definir se mede i2v, 2.5D ou o híbrido, senão o critério muda de sentido (op).
+- **DNA, som-marca "Como assim?!":** deve ser áudio próprio com licença paga. A proibição de "music library creation" da ElevenLabs até o Business pode alcançar um banco de stingers ([of][elmusic]).
+- **D27 (Kwai depois):** o Epidemic Creator cobre 1 canal por plataforma. Não verifiquei se o Kwai entra ([of][epid]).
+- **Conformidade, "fontes de letra só com licença comercial":** a regra vale também para os templates HTML/React de grafismos. Registrar a licença de cada fonte (op).
+- **`pesquisa/tts.md`:** os preços de novembro/2026 estão desatualizados (Gemini em 2027, Fish `drama-3` a US$ 50) ([of][gprice], [of][fishapi]).
+- **Ambiente (CLAUDE.md, Python 3.15):** WhisperX e faster-whisper devem precisar de um venv 3.11/3.12 (op).
+
+---
+
+## Perguntas para o usuário
+
+1. **Qual é a GPU do PC (modelo e VRAM)?** Isso decide as opções locais: Z-Image precisa de ~16 GB, Wan 2.2 e LTX ficam no limite em 24 GB, e WhisperX usa menos de 8 GB.
+2. **Quantas pessoas vão operar o canal**, contando freelancers, parceiros e sócios? O Remotion é grátis até 3 pessoas, e no 5.0 os freelancers passam a contar.
+3. **Existe um teto mensal para ferramentas?** Ele decide entre as pilhas A, B e C (ordens de grandeza acima).
+
+## Lacunas
+
+- Termos oficiais de licença comercial dos i2v fechados (Omni, Kling, Seedance, MiniMax, PixVerse, Luma, Pika, Muse, HappyWan), e as specs oficiais de duração e aspecto desses modelos (exceto o Omni).
+- Não existe benchmark de consistência de estilo entre cenas, nem benchmark independente de TTS em PT-BR. Os snapshots da AA não têm data, e os rankings em cache conflitam com os atuais.
+- HyperFrames: preço do cloud render por minuto, suporte da CLI no Windows e tempo de render local. Remotion: data do 5.0.
+- Termos não lidos (erro 403): Midjourney, Artlist e a licença completa da Zapsplat. Leonardo e Firefly API não verificados.
+- ElevenLabs: se o uso da API desconta dos créditos do plano, se existe o endpoint "with-timestamps", o texto do Voice Library Addendum e o escopo de "music library creation". Fish: se o PAYG dá uso comercial e se uma voz de Voice Design conta como "verificada".
+- Preço oficial do Lyria, do Stable Audio Large e do Epidemic Sound (e se há API). Licença do DepthFlow e do Depth Anything V2. Render headless do Motion Canvas.
+- Disponibilidade de APIs chinesas no Brasil. Data oficial do desligamento do whisper-1. Limites de taxa (RPM) da OpenAI e do Gemini para imagem e TTS.
