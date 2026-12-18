@@ -349,6 +349,8 @@ As três pilhas são propostas para teste (op), não recomendações finais.
 
 ## Perguntas para o usuário
 
+> **Respostas (18/12/2026):** o PC tem uma RTX 2060 de 6 GB, 16 GB de RAM e um i7. Com isso, gerar imagem e vídeo localmente (Z-Image, FLUX local, Wan, LTX) fica fora. DepthFlow, WhisperX e Stable Audio Small ainda precisam ser testados nos 6 GB (2.3). Orçamento: começar gastando pouco e subir conforme a receita entrar, sem um teto em número. A pilha enxuta foi aprovada para os testes (D30). O tamanho da equipe ficou para a 2.5, porque só importa se o Remotion vencer.
+
 1. **Qual é a GPU do PC (modelo e VRAM)?** Isso decide as opções locais: Z-Image precisa de ~16 GB, Wan 2.2 e LTX ficam no limite em 24 GB, e WhisperX usa menos de 8 GB.
 2. **Quantas pessoas vão operar o canal**, contando freelancers, parceiros e sócios? O Remotion é grátis até 3 pessoas, e no 5.0 os freelancers passam a contar.
 3. **Existe um teto mensal para ferramentas?** Ele decide entre as pilhas A, B e C (ordens de grandeza acima).
