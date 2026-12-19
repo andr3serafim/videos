@@ -430,3 +430,12 @@ As três pilhas são propostas para teste (op), não recomendações finais.
 - ElevenLabs: se o uso da API desconta dos créditos do plano, se existe o endpoint "with-timestamps", o texto do Voice Library Addendum e o escopo de "music library creation". Fish: se o PAYG dá uso comercial e se uma voz de Voice Design conta como "verificada".
 - Preço oficial do Lyria, do Stable Audio Large e do Epidemic Sound (e se há API). Render headless do Motion Canvas.
 - Disponibilidade de APIs chinesas no Brasil. Data oficial do desligamento do whisper-1. Limites de taxa (RPM) da OpenAI e do Gemini para imagem e TTS.
+
+### Licença do Remotion para um operador só (verificado em 19/12/2026)
+
+- (of) A licença gratuita cobre "an individual, whether for personal or commercial use", empresas com fins lucrativos de até 3 funcionários e organizações sem fins lucrativos ([LICENSE.md](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md), [FAQ](https://www.remotion.dev/docs/license/faq)).
+- (of) A FAQ diz que a licença gratuita permite automatizar "any number of renders locally or in the cloud" e ganhar dinheiro. A única proibição é vender o próprio Remotion como produto.
+- (of) O plano pago "Remotion for Automators" (US$ 0,01 por render, mínimo de US$ 100/mês) só vale para quem não se enquadra na licença gratuita ([licença](https://www.remotion.dev/license)).
+- (of) Remotion 5.0: a FAQ anuncia telemetria obrigatória só para clientes do Automators; para quem usa a licença gratuita, a telemetria na renderização no servidor continua opcional. O LICENSE.md diz apenas que a licença "will slightly change". Reverificar quando a 5.0 sair.
+- (op) Com o canal operado só pelo usuário, a esteira inteira no Remotion fica na licença gratuita. Se o canal virar empresa com 4 ou mais pessoas, a licença precisa ser revista.
+
