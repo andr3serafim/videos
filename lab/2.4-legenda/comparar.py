@@ -1,7 +1,7 @@
 """2.4 — compara o roteiro exato com as palavras de uma transcrição (JSON do `npx remotion whisper transcribe`).
 
 Uso: python comparar.py <roteiro.md ou .txt> <transcricao.json>
-Se o roteiro tiver as linhas <!-- texto --> e <!-- fim -->, lê só o que está entre elas.
+O roteiro é lido como em alinhar.py: entre <!-- texto --> e <!-- fim -->, ou as citações (>) da seção "## Roteiro".
 Mostra cada trecho em que o texto falado (segundo o Whisper) difere do roteiro, com o tempo no áudio.
 Só biblioteca padrão.
 """
@@ -10,12 +10,7 @@ import json
 import re
 import sys
 
-
-def ler_roteiro(caminho: str) -> list[str]:
-    linhas = open(caminho, encoding="utf-8").read().splitlines()
-    if "<!-- texto -->" in linhas and "<!-- fim -->" in linhas:
-        linhas = linhas[linhas.index("<!-- texto -->") + 1 : linhas.index("<!-- fim -->")]
-    return " ".join(linhas).split()
+from alinhar import ler_roteiro  # mesma leitura do roteiro (marcadores ou seção "## Roteiro")
 
 
 def norm(p: str) -> str:

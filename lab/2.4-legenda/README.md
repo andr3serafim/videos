@@ -3,7 +3,7 @@
 O texto da legenda sai sempre do roteiro (D40). Da transcrição só se aproveitam os tempos das palavras.
 
 - `comparar.py`: mostra onde a transcrição difere do roteiro. Serve para conferir se o TTS pulou ou trocou palavras.
-- `alinhar.py`: encaixa o roteiro exato nos tempos da transcrição e gera `<saída>.json` (palavras no formato de legenda do Remotion, para os Shorts) e `<saída>.srt` (até 2 linhas de 42 caracteres e até 6 s por bloco, para as plataformas). Ele descarta os trechos que o Whisper repete, corta o fim de palavra esticado pela pausa (máximo de 1,5 s) e reparte o tempo das palavras trocadas pelo tamanho de cada uma.
+- `alinhar.py`: encaixa o roteiro exato nos tempos da transcrição e gera `<saída>.json` (palavras com `text`, `startMs` e `endMs`, no mesmo formato de `formigas-palavras.json`, lido pelo componente de legenda dos Shorts; o `text` não leva o espaço inicial que o Whisper põe) e `<saída>.srt` (até 2 linhas de 42 caracteres e até 6 s por bloco, para as plataformas). Ele descarta os trechos que o Whisper repete, corta o fim de palavra esticado pela pausa (máximo de 1,5 s), dá pelo menos 0,1 s a cada palavra e reparte o tempo das palavras trocadas pelo tamanho de cada uma.
 
 Só biblioteca padrão. A transcrição vem do Whisper local do Remotion:
 

@@ -36,6 +36,7 @@ def norm(p: str) -> str:
     return re.sub(r"[^\wà-ü]", "", p.lower())
 
 
+PALAVRA_MIN_MS = 100  # abaixo disso a palavra pisca ou nem aparece na legenda palavra por palavra
 PALAVRA_MAX_MS = 1500  # o Whisper às vezes estica o fim da palavra pela pausa seguinte
 
 
@@ -108,6 +109,30 @@ def alinhar(roteiro: list[str], ws: list[dict]) -> tuple[list[dict], dict]:
     for k in range(1, len(tempos)):  # sem sobreposição entre vizinhas
         if tempos[k][0] < tempos[k - 1][1]:
             tempos[k - 1] = (tempos[k - 1][0], max(tempos[k - 1][0], tempos[k][0]))
+    # palavra com menos de PALAVRA_MIN_MS some da legenda palavra por palavra:
+    # primeiro ocupa a pausa ao lado; se não houver, pega tempo da vizinha mais longa
+    for k in range(len(tempos)):
+        a, b = tempos[k]
+        falta = PALAVRA_MIN_MS - (b - a)
+        if falta <= 0:
+            continue
+        ant = tempos[k - 1] if k > 0 else None
+        prox = tempos[k + 1] if k + 1 < len(tempos) else None
+        b2 = min(prox[0], b + falta) if prox else b + falta
+        falta, b = falta - (b2 - b), b2
+        if falta > 0 and ant:
+            a2 = max(ant[1], a - falta)
+            falta, a = falta - (a - a2), a2
+        if falta > 0:
+            dur_ant = ant[1] - ant[0] if ant else -1
+            dur_prox = prox[1] - prox[0] if prox else -1
+            if prox and dur_prox >= dur_ant and dur_prox - falta >= PALAVRA_MIN_MS:
+                b += falta
+                tempos[k + 1] = (b, prox[1])
+            elif ant and dur_ant - falta >= PALAVRA_MIN_MS:
+                a -= falta
+                tempos[k - 1] = (ant[0], a)
+        tempos[k] = (a, b)
     palavras = [
         {"text": p, "startMs": t[0], "endMs": t[1], "timestampMs": (t[0] + t[1]) // 2, "confidence": None}
         for p, t in zip(roteiro, tempos)
