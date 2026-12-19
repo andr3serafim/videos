@@ -129,6 +129,7 @@
 | Empresa | Série C de US$ 439 mi em 07/2026, avaliação acima de US$ 2 bi (t, [TechCrunch](https://techcrunch.com/2026/07/13/video-generation-startup-pixverse-raises-439m-valuation-soars-past-2b/)). Lança versões em ritmo alto |
 
 - (op) É o candidato mais forte para as poucas cenas de ação: mesmo preço do Omni em 720p e muito acima no ranking de imagem para vídeo. Antes de entrar na esteira: confirmação por escrito da licença da API, teste de quanto ele preserva o estilo das nossas ilustrações (2.3) e decidir entre V7 e V6 (o V6 tem quadro inicial/final, útil para emendar no 2.5D).
+- (lab) Teste em 19/12/2026, pelo DaVinci AI (48 créditos, 3 s, 720p, 9:16, sem som), partindo do quadro q01b das formigas, em `lab/2.3-movimento/video-gerado/`. O prompt pedia câmera parada, a morta imóvel e a viva andando até tocá-la com as antenas. Resultado: a câmera ficou parada (o fundo quase não muda), a morta continuou de patas para cima e a viva andou e tocou a morta como pedido, sem patas a mais ou a menos visíveis. O contorno a nanquim se manteve, mas a formiga viva ficou um pouco mais brilhante e "renderizada" que o quadro original. Não apareceu amarelo. Sai em 720×1280 a 24 fps: ampliado para 1080×1920, perde um pouco dos pelos e da textura fina, o que é aceitável numa cena de 2 a 3 s. No fim, as antenas se misturam às patas erguidas da morta e a leitura fica menos clara. Foi uma tentativa só, então não mede a taxa de acerto do modelo.
 
 ## 3. Grafismos e texto animado
 
