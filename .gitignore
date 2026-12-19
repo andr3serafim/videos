@@ -21,3 +21,6 @@ lab/**/out/
 lab/2.3-movimento/remotion/public/
 lab/2.3-movimento/remotion/.agents/
 lab/2.3-movimento/remotion/.claude/skills/
+
+# DepthFlow (2.3): ambiente isolado (uv, Python 3.12, cache, modelo)
+lab/2.3-movimento/depthflow/env/
