@@ -80,6 +80,7 @@ Ainda não testados no nanquim. Hoje, a ideia é: "Do zero" com a imagem limpa; 
 - A imagem é parada. A câmera, os cortes, o traço que respira, os gráficos, as legendas e os contadores são feitos por código no Remotion.
 - Gerar em 2K: a imagem em 1K perde nitidez com zoom acima de 1,5× (teste de 15 s).
 - **Parallax real (D38):** cenas sem desenho por código preso a objetos (abertura, respiro, "imagine que você encolheu") podem usar um clipe do DepthFlow, sempre com o modelo Depth Anything V2 Small. Cenas com aura, trilha, círculos, setas ou rótulos presos à imagem usam a câmera 2D do Remotion.
+- **Vídeo gerado (D39):** só em poucas cenas-chave em que algo precisa se mover dentro da imagem. Parte de um quadro já aprovado. O prompt descreve o que se move e o que fica parado, pede câmera parada e pede para manter o traço a nanquim. Conferir anatomia, estilo e ausência de amarelo antes de usar.
 - O traço que respira e a distorção de calor foram ajustados para o nível 1. Conferir se continuam bons sobre o nível 2. **(a validar)**
 
 ## Imagens de referência
