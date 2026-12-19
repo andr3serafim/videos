@@ -75,6 +75,14 @@ Exemplo de preenchimento (rodada 5): `[CENA]` = "Wide scene: a vast Arctic sea o
 
 Ainda não testados no nanquim. Hoje, a ideia é: "Do zero" com a imagem limpa; "O que a escola não contou" com anotações à mão desenhadas por código por cima (como o anel e o "você" do teste de 15 s); "Modo nerd" virando planta técnica. **(a validar)**
 
+## Gancho do vídeo longo (D44)
+
+- Único texto gravado no vídeo longo (D43). Referência: composição `GanchoLongoAjustado` em `lab/2.3-movimento/remotion/`.
+- Etiqueta "COMO ASSIM" em bloco de nanquim; a pergunta em serifa grossa com contorno de papel, palavra por palavra no tempo da voz.
+- Entrada com quique leve, sem gelatina. A palavra-chave do assunto vai na cor do assunto, tirada da paleta do quadro; sublinhado a pincel preto.
+- Texto num canto livre do quadro, longe da figura e do assunto; legível também no feed vertical do TikTok (16:9 a 56%).
+- Em aberto: assunto amarelo (o amarelo é só da resposta, D33).
+
 ## Movimento (D35)
 
 - A imagem é parada. A câmera, os cortes, o traço que respira, os gráficos, as legendas e os contadores são feitos por código no Remotion.
