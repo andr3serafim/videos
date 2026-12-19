@@ -81,7 +81,8 @@ Ainda não testados no nanquim. Hoje, a ideia é: "Do zero" com a imagem limpa; 
 - Etiqueta "COMO ASSIM" em bloco de nanquim; a pergunta em serifa grossa com contorno de papel, palavra por palavra no tempo da voz.
 - Entrada com quique leve, sem gelatina. A palavra-chave do assunto vai na cor do assunto, tirada da paleta do quadro; sublinhado a pincel preto.
 - Texto num canto livre do quadro, longe da figura e do assunto; legível também no feed vertical do TikTok (16:9 a 56%).
-- Em aberto: assunto amarelo (o amarelo é só da resposta, D33).
+- Assunto amarelo (D45): a palavra pode ser amarela, num amarelo menos claro e com contorno escuro.
+- Vale também para os Shorts (D45): os textos entram com quique leve, sem gelatina.
 
 ## Movimento (D35)
 

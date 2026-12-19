@@ -273,7 +273,7 @@ const LoopDiagram: React.FC = () => {
   const spin = t < 2.76 ? 0 : (t - 2.76) * 90;
   const slam = t < 2.76 ? 1 : interpolate(t, [2.76, 2.96], [1.25, 1], { ...clamp, easing: Easing.out(Easing.back(2)) });
   const box = (txt: string, sig: boolean, op: number, x: number, y: number) => (
-    <div style={{ position: "absolute", left: x, top: y, translate: "-50% -50%", opacity: op, scale: `${interpolate(op, [0, 1], [1.5, 1])}`, background: sig ? SIGNAL : PAPER, border: `6px solid ${INK}`, boxShadow: `10px 10px 0 ${INK}`, padding: "10px 26px", fontFamily: sans, fontWeight: 900, fontSize: 58, color: INK, whiteSpace: "nowrap" }}>
+    <div style={{ position: "absolute", left: x, top: y, translate: "-50% -50%", opacity: op, scale: `${interpolate(op, [0, 1], [1.15, 1])}`, background: sig ? SIGNAL : PAPER, border: `6px solid ${INK}`, boxShadow: `10px 10px 0 ${INK}`, padding: "10px 26px", fontFamily: sans, fontWeight: 900, fontSize: 58, color: INK, whiteSpace: "nowrap" }}>
       {txt}
     </div>
   );
@@ -305,7 +305,7 @@ const SpeciesTag: React.FC<{ end: number }> = ({ end }) => {
   const op = interpolate(t, [0, 0.15, end - 0.25, end], [0, 1, 1, 0], clamp);
   return (
     <AbsoluteFill style={{ top: 270, alignItems: "center", opacity: op }}>
-      <div style={{ background: PAPER, border: `5px solid ${INK}`, boxShadow: `10px 10px 0 ${INK}`, padding: "8px 30px 14px", rotate: "2deg", textAlign: "center", scale: `${interpolate(t, [0, 0.2], [1.3, 1], clamp)}` }}>
+      <div style={{ background: PAPER, border: `5px solid ${INK}`, boxShadow: `10px 10px 0 ${INK}`, padding: "8px 30px 14px", rotate: "2deg", textAlign: "center", scale: `${interpolate(t, [0, 0.2], [1.12, 1], clamp)}` }}>
         <div style={{ fontFamily: hand, fontWeight: 700, fontSize: 84, color: INK, lineHeight: 1 }}>formiga-argentina</div>
         <div style={{ fontFamily: serif, fontStyle: "italic", fontSize: 38, color: INK, opacity: 0.75 }}>Linepithema humile</div>
       </div>
@@ -387,7 +387,7 @@ const Captions: React.FC<LegendaProps> = ({ capTop = CAP_TOP, capLargura }) => {
 // ---------- textos grandes ----------
 const HookTag: React.FC = () => {
   const frame = useCurrentFrame();
-  const inn = interpolate(frame, [0, 6], [1.5, 1], { ...clamp, easing: Easing.out(Easing.back(2)) });
+  const inn = interpolate(frame, [0, 7], [1.12, 1], { ...clamp, easing: Easing.out(Easing.back(0.9)) }); // D45: quique leve
   const out = interpolate(frame, [f(3.3), f(3.6)], [1, 0], clamp);
   return (
     <AbsoluteFill style={{ top: 300, alignItems: "center", opacity: out }}>
@@ -403,13 +403,13 @@ const BigQuestion: React.FC = () => {
   const frame = useCurrentFrame();
   const ms = (frame / FPS) * 1000 + 6640;
   const word = (txt: string, at: number, size: number, tag = false) => {
-    const p = interpolate(ms, [at - 80, at + 90], [0, 1], { ...clamp, easing: Easing.out(Easing.back(2.2)) });
+    const p = interpolate(ms, [at - 80, at + 120], [0, 1], { ...clamp, easing: Easing.out(Easing.back(0.9)) }); // D45
     return (
       <span style={{
         fontFamily: tag ? sans : serif, fontWeight: tag ? 900 : 800, fontSize: size, lineHeight: 1.02,
         color: tag ? PAPER : INK, background: tag ? INK : "transparent", padding: tag ? "6px 22px" : 0,
         letterSpacing: tag ? 6 : 0, WebkitTextStroke: tag ? undefined : `16px ${PAPER}`, paintOrder: "stroke",
-        opacity: p, scale: `${interpolate(p, [0, 1], [1.6, 1])}`, display: "inline-block",
+        opacity: p, scale: `${interpolate(p, [0, 1], [1.15, 1])}`, display: "inline-block",
       }}>
         {txt}
       </span>
@@ -434,14 +434,14 @@ const Ending: React.FC = () => {
   const frame = useCurrentFrame();
   const t = frame / FPS; // local, 0 = 59.88 s
   const l1 = interpolate(t, [0, 0.25], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
-  const l2 = interpolate(t, [1.68, 1.95], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.8)) });
+  const l2 = interpolate(t, [1.68, 1.98], [0, 1], { ...clamp, easing: Easing.out(Easing.back(0.9)) }); // D45
   const vida = interpolate(t, [2.65, 2.9], [0, 1], clamp);
   const out = interpolate(t, [4.65, 5.1], [1, 0], clamp);
   const line = { fontFamily: serif, fontWeight: 800, color: INK, WebkitTextStroke: `16px ${PAPER}`, paintOrder: "stroke", lineHeight: 1.05, textAlign: "center" } as const;
   return (
     <AbsoluteFill style={{ top: 230, alignItems: "center", opacity: out }}>
       <div style={{ ...line, fontSize: 92, opacity: l1, translate: `0px ${(1 - l1) * 30}px` }}>Ela não sente a morte.</div>
-      <div style={{ ...line, fontSize: 112, marginTop: 26, opacity: l2, scale: `${interpolate(l2, [0, 1], [1.3, 1])}` }}>
+      <div style={{ ...line, fontSize: 112, marginTop: 26, opacity: l2, scale: `${interpolate(l2, [0, 1], [1.15, 1])}` }}>
         Sente a falta
         <br />
         da{" "}
