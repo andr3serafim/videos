@@ -22,7 +22,7 @@
 
 ## O projeto em uma frase
 
-Canal de vídeos educativos **"Como Assim?"**, para adultos curiosos, que explica assuntos complexos do cotidiano de forma simples. Ele é produzido por uma **esteira automatizada de agentes de IA no OpenBot** (instalado localmente, com Claude como inteligência) e publicado no YouTube (vídeos longos 16:9 e Shorts), TikTok e Kwai.
+Canal de vídeos educativos **"Como Assim?"**, para adultos curiosos, que explica assuntos complexos do cotidiano de forma simples. Ele é produzido por uma **esteira automatizada de agentes de IA no OpenBot** (instalado localmente, com Claude como inteligência) e publicado assim (D41): vídeos longos 16:9 no YouTube e no TikTok; Shorts 9:16 no YouTube Shorts, no Instagram Reels e no TikTok. O Kwai saiu dos planos.
 
 **Princípio fundamental:** automatizar o processo, não a mediocridade. O diferencial é a qualidade editorial e a experiência de quem assiste, não o volume.
 

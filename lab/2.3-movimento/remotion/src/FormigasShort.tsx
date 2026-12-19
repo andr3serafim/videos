@@ -340,10 +340,13 @@ const HIDE: [number, number][] = [
 ];
 const CAP_TOP = 1180;
 const CAP_MAX = 92;
-const fitSize = (ws: Word[]) =>
-  Math.min(CAP_MAX, ...ws.map((w) => (880 - 28) / (w.text.replace(/[.,]$/, "").length * 0.7)));
+const fitSize = (ws: Word[], largura = 880) =>
+  Math.min(CAP_MAX, ...ws.map((w) => (largura - 28) / (w.text.replace(/[.,]$/, "").length * 0.7)));
 
-const Captions: React.FC = () => {
+// Teste 2.4 (área segura): por padrão, a legenda fica como no Short aprovado (topo 1180, até 940 px de largura).
+type LegendaProps = { capTop?: number; capLargura?: number };
+
+const Captions: React.FC<LegendaProps> = ({ capTop = CAP_TOP, capLargura }) => {
   const frame = useCurrentFrame();
   const ms = (frame / FPS) * 1000;
   if (HIDE.some(([a, b]) => ms >= a * 1000 && ms < b * 1000)) return null;
@@ -353,10 +356,10 @@ const Captions: React.FC = () => {
   });
   if (!page) return null;
   const pin = interpolate(ms, [page[0].startMs - 60, page[0].startMs + 60], [0.85, 1], clamp);
-  const fs = fitSize(page);
+  const fs = fitSize(page, capLargura ?? 880);
   return (
-    <AbsoluteFill style={{ top: CAP_TOP, alignItems: "center" }}>
-      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "6px 18px", maxWidth: 940, scale: `${pin}` }}>
+    <AbsoluteFill style={{ top: capTop, alignItems: "center" }}>
+      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "6px 18px", maxWidth: capLargura ?? 940, scale: `${pin}` }}>
         {page.map((w) => {
           const active = ms >= w.startMs - 40 && ms < w.endMs;
           return (
@@ -465,7 +468,7 @@ const VOLTA: [number, number][] = [[0.33, 0.82], [0.46, 0.79], [0.57, 0.73], [0.
 const NINHO: [number, number][] = [[0.57, 0.55], [0.55, 0.38], [0.52, 0.26], [0.5, 0.185]];
 
 // ---------- composição ----------
-export const FormigasShort: React.FC = () => {
+export const FormigasShort: React.FC<LegendaProps> = ({ capTop, capLargura }) => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
   const music = interpolate(t, [0, 6.6, 6.65, 8.2, 8.3, 62.9, 63.3, 64.6, 65], [0.17, 0.17, 0.04, 0.04, 0.17, 0.17, 0.26, 0.26, 0], clamp);
@@ -685,7 +688,7 @@ export const FormigasShort: React.FC = () => {
       <Sequence name="Gancho (texto)" durationInFrames={f(3.64)}>
         <HookTag />
       </Sequence>
-      <Captions />
+      <Captions capTop={capTop} capLargura={capLargura} />
       <Progress />
 
       {/* áudio */}
