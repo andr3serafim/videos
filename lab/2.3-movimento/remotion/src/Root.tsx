@@ -3,6 +3,7 @@ import { NanquimEiffel } from "./NanquimEiffel";
 import { ShortEiffel } from "./ShortEiffel";
 import { FormigasShort } from "./FormigasShort";
 import { TesteCamera } from "./TesteCamera";
+import { LegendaLonga } from "./LegendaLonga";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -39,6 +40,15 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{ src: "formigas/q01.jpg" }}
+      />
+      <Composition
+        id="LegendaLonga"
+        component={LegendaLonga}
+        durationInFrames={660}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{ tamanho: 50 }}
       />
     </>
   );
