@@ -339,7 +339,7 @@ const HIDE: [number, number][] = [
   [59.8, 66],
 ];
 const CAP_TOP = 1180;
-const CAP_MAX = 92;
+const CAP_MAX = 60; // D46: era 92; a legenda grande tirava a atenção do vídeo
 const fitSize = (ws: Word[], largura = 880, max = CAP_MAX) =>
   Math.min(max, ...ws.map((w) => (largura - 28) / (w.text.replace(/[.,]$/, "").length * 0.7)));
 

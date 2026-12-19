@@ -84,6 +84,12 @@ Ainda não testados no nanquim. Hoje, a ideia é: "Do zero" com a imagem limpa; 
 - Assunto amarelo (D45): a palavra pode ser amarela, num amarelo menos claro e com contorno escuro.
 - Vale também para os Shorts (D45): os textos entram com quique leve, sem gelatina.
 
+## Legenda dos Shorts (D43, D46)
+
+- Gravada no vídeo, palavra por palavra, com o texto do roteiro. Sem SRT.
+- Letra de no máximo 60 px em 1080×1920, centralizada, com o topo em 1180 px. A palavra falada ganha bloco de nanquim.
+- Some quando um texto grande já está na tela (pergunta em tela cheia, frase final).
+
 ## Movimento (D35)
 
 - A imagem é parada. A câmera, os cortes, o traço que respira, os gráficos, as legendas e os contadores são feitos por código no Remotion.
