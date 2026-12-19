@@ -12,11 +12,12 @@ D=env; mkdir -p $D/bin
 curl -sL -o $D/uv.zip https://github.com/astral-sh/uv/releases/latest/download/uv-x86_64-pc-windows-msvc.zip
 unzip -o -q $D/uv.zip -d $D/bin && rm $D/uv.zip
 export UV_PYTHON_INSTALL_DIR="$PWD/env/python" UV_CACHE_DIR="$PWD/env/cache" UV_PYTHON_PREFERENCE=only-managed
-export UV_PYTHON_BIN_DIR="$PWD/env/pybin"   # sem isso o uv cria um atalho em ~/.local/bin
-env/bin/uv.exe python install 3.12
+env/bin/uv.exe python install 3.12 --no-bin --no-registry   # sem isso o uv cria um atalho em ~/.local/bin e uma chave no Registro
 env/bin/uv.exe venv --python 3.12 env/venv
 env/bin/uv.exe pip install --python env/venv/Scripts/python.exe "depthflow==1.0.1"
 ```
+
+Câmera 2D de referência (Remotion, mesma aproximação de 1/0,88): `npx remotion render TesteCamera` com `--props` (ver `comparar.sh`).
 
 Rodar (o ffmpeg precisa estar no PATH):
 

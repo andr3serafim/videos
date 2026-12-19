@@ -2,6 +2,7 @@ import { Composition } from "remotion";
 import { NanquimEiffel } from "./NanquimEiffel";
 import { ShortEiffel } from "./ShortEiffel";
 import { FormigasShort } from "./FormigasShort";
+import { TesteCamera } from "./TesteCamera";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -29,6 +30,15 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1080}
         height={1920}
+      />
+      <Composition
+        id="TesteCamera"
+        component={TesteCamera}
+        durationInFrames={120}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{ src: "formigas/q01.jpg" }}
       />
     </>
   );
