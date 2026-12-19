@@ -17,10 +17,17 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const T = { como: 280, assim: 700, o: 920, ceu: 1100, e: 1280, azul: 1680, fimAzul: 2000, olha: 2460 };
 const SAIDA = 2380; // o texto sai com um chicote logo antes de "Olha pra cima"
 
-const pop = (ms: number, at: number) =>
-  interpolate(ms, [at - 70, at + 110], [0, 1], { ...clamp, easing: Easing.out(Easing.back(2.2)) });
+const AZUL = "#2f64a8"; // azul frio da aguada do quadro, saturado para ler sobre o papel
 
-export const GanchoLongo: React.FC = () => {
+// ajustado (pedido do usuário depois das 3 direções): menos gelatina — quique leve e escala menor — e "azul?" em azul.
+// Sem a prop, sai igual à primeira versão, para comparar.
+type Props = { ajustado?: boolean };
+
+export const GanchoLongo: React.FC<Props> = ({ ajustado = false }) => {
+  const pop = (ms: number, at: number) =>
+    interpolate(ms, [at - 70, at + (ajustado ? 150 : 110)], [0, 1], { ...clamp, easing: Easing.out(Easing.back(ajustado ? 0.9 : 2.2)) });
+  const escalaPalavra = ajustado ? 1.15 : 1.7;
+  const escalaEtiqueta = ajustado ? 1.12 : 1.6;
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const ms = (frame / fps) * 1000;
@@ -33,14 +40,14 @@ export const GanchoLongo: React.FC = () => {
   const tag = pop(ms, T.como);
   const sub = interpolate(ms, [T.azul + 60, T.fimAzul + 200], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
 
-  const palavra = (txt: string, at: number) => {
+  const palavra = (txt: string, at: number, cor = INK) => {
     const p = pop(ms, at);
     return (
       <span
         style={{
-          display: "inline-block", fontFamily: serif, fontWeight: 800, fontSize: 168, lineHeight: 1, color: INK,
+          display: "inline-block", fontFamily: serif, fontWeight: 800, fontSize: 168, lineHeight: 1, color: cor,
           WebkitTextStroke: `20px ${PAPER}`, paintOrder: "stroke", textShadow: `10px 12px 0 rgba(28,31,38,0.18)`,
-          opacity: p, scale: `${interpolate(p, [0, 1], [1.7, 1])}`, translate: `0px ${interpolate(p, [0, 1], [-30, 0])}px`,
+          opacity: p, scale: `${interpolate(p, [0, 1], [escalaPalavra, 1])}`, translate: `0px ${interpolate(p, [0, 1], [ajustado ? -14 : -30, 0])}px`,
         }}
       >
         {txt}
@@ -66,7 +73,7 @@ export const GanchoLongo: React.FC = () => {
           style={{
             alignSelf: "flex-start", fontFamily: sans, fontWeight: 900, fontSize: 70, letterSpacing: 9, color: PAPER,
             background: INK, padding: "12px 34px", rotate: "-2.5deg", boxShadow: `12px 12px 0 rgba(28,31,38,0.25)`,
-            opacity: tag, scale: `${interpolate(tag, [0, 1], [1.6, 1])}`, marginBottom: 26,
+            opacity: tag, scale: `${interpolate(tag, [0, 1], [escalaEtiqueta, 1])}`, marginBottom: 26,
           }}
         >
           COMO {ms >= T.assim - 70 ? "ASSIM" : ""}
@@ -76,7 +83,7 @@ export const GanchoLongo: React.FC = () => {
           {palavra("céu", T.ceu)}
           {palavra("é", T.e)}
           <span style={{ position: "relative", display: "inline-block" }}>
-            {palavra("azul?", T.azul)}
+            {palavra("azul?", T.azul, ajustado ? AZUL : INK)}
             {/* sublinhado a pincel, desenhado da esquerda para a direita */}
             <svg width={470} height={60} viewBox="0 0 470 60" style={{ position: "absolute", left: -10, bottom: -46, overflow: "visible" }}>
               <path
