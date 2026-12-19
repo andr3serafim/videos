@@ -162,7 +162,7 @@ Implantação gradual sugerida: nem todos precisam ser agentes independentes no 
 
 - 6.1 YouTube por API
 - 6.2 TikTok (auditoria, serviço auditado ou rascunho)
-- 6.3 Kwai (adiado pela D27; antes, criar a conta e checar o @)
+- 6.3 ~~Kwai~~ fora dos planos (D41). No lugar: Instagram Reels (antes, checar o @, criar a conta e estudar as regras de publicação automática)
 - 6.4 Agente de análise
 - 6.5 Aumentar o ritmo
 
@@ -175,9 +175,9 @@ Mascote, finanças, "A pergunta é sua" e "Prova Real".
 ## Pendências abertas
 
 - **Marca (D25):** o usuário deposita o pedido no INPI, de preferência com um especialista, que também avalia o direito de precedência de usuários anteriores e as classes. Logo e banner (2.8) esperam esse parecer.
-- **@ (D26):** YouTube e TikTok garantidos (contas criadas). O do Kwai não está garantido (D27).
+- **@ (D26):** YouTube e TikTok garantidos (contas criadas). **Instagram (D41):** checar se o @ está livre; a conta é criada pelo usuário.
+- **Conformidade do Instagram (D41):** pesquisar rótulo de IA, música e monetização dos Reels, com fonte e data, e acrescentar ao [conformidade.md](conformidade.md).
 - **Voz (D32):** ouvir as narrações longas e confirmar que voz, energia e sotaque se mantêm do minuto 1 ao 7. Se der, colher a opinião de ouvintes de fora. Gerar de novo o trecho do dia seguinte, para conferir a consistência, só quando o usuário liberar créditos da ElevenLabs.
-- **Embalagem (0.6):** confirmar o limite de caracteres do título antes do corte no celular e como Shorts, TikTok e Kwai tratam a capa dos vídeos (ver [embalagem.md](embalagem.md)).
+- **Embalagem (0.6):** confirmar o limite de caracteres do título antes do corte no celular e como Shorts, Reels e TikTok tratam a capa dos vídeos (ver [embalagem.md](embalagem.md)).
 - **Fato do Short da Torre Eiffel (2.3):** checar quanto a Torre Eiffel cresce no verão (a narração diz "alguns milímetros"; a conta dá centímetros) antes de usar o roteiro como modelo.
 - **Imagens para produção (D35):** escolher o fornecedor pela comparação de preços por API da D30; o DaVinci AI fica só no laboratório (termos de uso, cláusula 5.9).
-- **Kwai (adiado pela D27):** verificar como postar automaticamente (ver [pesquisa/tiktok-kwai.md](pesquisa/tiktok-kwai.md)) e se o `@comoassimexplica` continua livre quando a conta for criada.

@@ -26,7 +26,7 @@
 - **Nenhum selo e nenhum outro texto.** O selo "explica como se eu tivesse 10" foi removido pela D24, por risco de classificação como conteúdo infantil. O selo "checado com fontes" foi removido pela D23, e as fontes ficam na descrição do vídeo.
 - De 2 a 3 versões por vídeo, para o "Testar e comparar".
 
-## Verticais (Shorts, TikTok, Kwai)
+## Verticais (Shorts, Reels, TikTok; D41)
 
 - O primeiro frame mostra a pergunta escrita na tela (D8) sobre a imagem mais forte do vídeo.
 - A capa do perfil segue a mesma regra.

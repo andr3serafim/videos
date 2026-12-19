@@ -15,6 +15,8 @@
 
 ## TikTok e Kwai
 
+> O Kwai saiu dos planos e o Instagram Reels entrou (D41). As regras do Instagram ainda precisam de pesquisa.
+
 - Rotular a IA quando houver conteúdo realista.
 - Vídeos com mais de 1 min para o programa de recompensas. Arquivo limpo por plataforma, sem marca d'água de outra.
 

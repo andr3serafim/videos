@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## O que é este repositório
 
-A base do canal de vídeos educativos **"Como Assim?"** (YouTube longo 16:9 e Shorts, TikTok, Kwai). Ele guarda a governança, as decisões, as regras, a pesquisa, as especificações e os protótipos HTML.
+A base do canal de vídeos educativos **"Como Assim?"** (vídeos longos 16:9 no YouTube e no TikTok; Shorts 9:16 no YouTube Shorts, Instagram Reels e TikTok; D41). Ele guarda a governança, as decisões, as regras, a pesquisa, as especificações e os protótipos HTML.
 
 - **D16:** a esteira automatizada de produção roda nos agentes do **OpenBot** (instalado localmente, com Claude como inteligência). Os vídeos dela não são criados aqui.
 - **D17:** os testes do laboratório de ferramentas (fase 2) e os pilotos assistidos (fase 3) são produzidos **neste repositório**.
