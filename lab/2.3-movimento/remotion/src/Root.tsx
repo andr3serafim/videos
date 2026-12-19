@@ -4,6 +4,7 @@ import { ShortEiffel } from "./ShortEiffel";
 import { FormigasShort } from "./FormigasShort";
 import { TesteCamera } from "./TesteCamera";
 import { LegendaLonga } from "./LegendaLonga";
+import { GanchoLongo } from "./GanchoLongo";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -50,6 +51,7 @@ export const RemotionRoot: React.FC = () => {
         height={1080}
         defaultProps={{ tamanho: 50 }}
       />
+      <Composition id="GanchoLongo" component={GanchoLongo} durationInFrames={180} fps={30} width={1920} height={1080} />
     </>
   );
 };
