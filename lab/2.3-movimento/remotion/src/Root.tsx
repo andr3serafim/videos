@@ -6,6 +6,7 @@ import { TesteCamera } from "./TesteCamera";
 import { LegendaLonga } from "./LegendaLonga";
 import { GanchoLongo } from "./GanchoLongo";
 import { GanchoDirecoes } from "./GanchoDirecoes";
+import { VideoLongo } from "./VideoLongo";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -54,6 +55,7 @@ export const RemotionRoot: React.FC = () => {
       />
       <Composition id="GanchoLongo" component={GanchoLongo} durationInFrames={180} fps={30} width={1920} height={1080} />
       <Composition id="GanchoLongoAjustado" component={GanchoLongo} durationInFrames={180} fps={30} width={1920} height={1080} defaultProps={{ ajustado: true }} />
+      <Composition id="VideoLongo" component={VideoLongo} durationInFrames={14208} fps={30} width={1920} height={1080} />
       <Composition id="GanchoA" component={GanchoDirecoes} durationInFrames={180} fps={30} width={1920} height={1080} defaultProps={{ direcao: "a" as const }} />
       <Composition id="GanchoB" component={GanchoDirecoes} durationInFrames={180} fps={30} width={1920} height={1080} defaultProps={{ direcao: "b" as const }} />
       <Composition id="GanchoC" component={GanchoDirecoes} durationInFrames={180} fps={30} width={1920} height={1080} defaultProps={{ direcao: "c" as const }} />

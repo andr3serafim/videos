@@ -21,9 +21,10 @@ const AZUL = "#2f64a8"; // azul frio da aguada do quadro, saturado para ler sobr
 
 // ajustado (pedido do usuário depois das 3 direções): menos gelatina — quique leve e escala menor — e "azul?" em azul.
 // Sem a prop, sai igual à primeira versão, para comparar.
-type Props = { ajustado?: boolean };
+// semNarracao: dentro do vídeo longo (2.5), a narração inteira toca uma vez só, no nível de cima.
+type Props = { ajustado?: boolean; semNarracao?: boolean };
 
-export const GanchoLongo: React.FC<Props> = ({ ajustado = false }) => {
+export const GanchoLongo: React.FC<Props> = ({ ajustado = false, semNarracao = false }) => {
   const pop = (ms: number, at: number) =>
     interpolate(ms, [at - 70, at + (ajustado ? 150 : 110)], [0, 1], { ...clamp, easing: Easing.out(Easing.back(ajustado ? 0.9 : 2.2)) });
   const escalaPalavra = ajustado ? 1.15 : 1.7;
@@ -96,7 +97,7 @@ export const GanchoLongo: React.FC<Props> = ({ ajustado = false }) => {
         </div>
       </AbsoluteFill>
 
-      <Audio src={staticFile("legenda/longo-6s.mp3")} />
+      {semNarracao ? null : <Audio src={staticFile("legenda/longo-6s.mp3")} />}
       <Sequence from={Math.round((T.como / 1000) * fps) - 2}>
         <Audio src={staticFile("sfx/impacto.wav")} volume={0.35} />
       </Sequence>
