@@ -12,27 +12,39 @@ IMAGEM_2K = {  # US$ por imagem no tier 2K (cobre 1920x1080 e 1080x1920)
     "FLUX 3.1 Fast": 0.04,  # preço de lista; 0,03 com 25% de desconto até 31/12/2026
     "FLUX 3.1 Quality": 0.06,
 }
-PIXVERSE_720P_S = 16 / 225  # V7: 16 créditos/s em 720p, 225 créditos = US$ 1
-ELEVEN_API = [  # (plano, US$/mês, caracteres do Eleven v4 por mês pela API)
-    ("Starter", 6, 75_000),
-    ("Creator", 22, 275_000),
-    ("Pro", 99, 1_238_000),
-    ("Scale", 299, 3_738_000),
-]
+PIXVERSE_720P_S = 16 / 225  # V7: 16 créditos/s em 720p, 225 créditos = US$ 1 (só referência de preço:
+#                             a licença da API da PixVerse ainda se contradiz, D39)
 ELEVEN_PAYG_1K = 0.08  # US$ por 1.000 caracteres do v4, em créditos pré-pagos
-CONTA_ATUAL = ("Starter (conta do usuário)", 6, 40_000)  # limite lido na API da conta; não estende
+# As páginas não dizem se a assinatura dá o limite da página de API ou os créditos da página do aplicativo,
+# então a conta mostra as duas leituras. (plano, US$/mês, caracteres por mês, aceita pré-pago?)
+ELEVEN = {
+    "leitura API": [("Starter", 6, 75_000, True), ("Creator", 22, 275_000, True),
+                    ("Pro", 99, 1_238_000, True), ("Scale", 299, 3_738_000, True)],
+    "leitura aplicativo": [("Starter", 6, 30_000, False), ("Creator", 22, 121_000, True),
+                           ("Pro", 99, 600_000, True), ("Scale", 299, 1_800_000, True)],
+}
+CONTA_ATUAL = 40_000  # limite da conta do usuário lido na API em 20/12/2026 (Starter, não estende)
 
 # ---------- Premissas (est) ----------
 LONGO = {"min": 10, "imagens": 80, "caracteres": 9_000, "clipes": 2, "clipe_s": 5}
 SHORT = {"min": 1.25, "imagens": 20, "caracteres": 1_100, "clipes": 1, "clipe_s": 5}
+SHORT_REAPROVEITA = {"min": 1.25, "imagens": 0, "caracteres": 1_100, "clipes": 0, "clipe_s": 5}
 REFAZ = {"imagem": 1.75, "voz": 1.5, "clipe": 2.5}  # multiplicadores de refação (op, da pesquisa)
 RENDER_S_POR_MIN = 538 / 7.9  # medido na 2.5 (RTX 2060): 68 s de render por minuto de vídeo
 SEMANAS_MES = 52 / 12
-CENARIOS = {  # vídeos por mês
-    "Ritmo inicial da D12 (3,5 longos/semana + 2 Shorts/dia)": (3.5 * SEMANAS_MES, 2 * 365 / 12),
-    "Escala da D12 (1 longo/dia + 2 Shorts/dia)": (365 / 12, 2 * 365 / 12),
-    "Pilotos da fase 3 (5 longos)": (5, 0),
-}
+INI = (3.5 * SEMANAS_MES, 2 * 365 / 12)
+CENARIOS = [  # (nome, longos/mês, Shorts/mês, modelo de Short)
+    ("Ritmo inicial da D12 (3,5 longos/semana + 2 Shorts/dia), Shorts com imagens próprias", *INI, SHORT),
+    ("Ritmo inicial da D12, Shorts reaproveitando imagens e clipes dos longos", *INI, SHORT_REAPROVEITA),
+    ("Escala da D12 (1 longo/dia + 2 Shorts/dia), Shorts com imagens próprias", 365 / 12, 2 * 365 / 12, SHORT),
+    ("Pilotos da fase 3 (5 longos)", 5, 0, SHORT),
+]
+
+
+def br(x, casas=0):
+    """Número no formato brasileiro: 305.125 e 3,53."""
+    t = f"{x:,.{casas}f}"
+    return t.replace(",", "§").replace(".", ",").replace("§", ".")
 
 
 def custo_video(v, preco_img):
@@ -42,55 +54,65 @@ def custo_video(v, preco_img):
     return img, clipe, car
 
 
-def plano_eleven(caracteres):
-    """Plano mais barato para o volume: mensalidade + créditos pré-pagos para o que passar do limite."""
+def plano_eleven(caracteres, leitura):
+    """Plano mais barato para o volume: mensalidade + pré-pago para o que passar do limite (se o plano aceita)."""
     opcoes = []
-    for nome, preco, limite in ELEVEN_API:
-        extra = max(0, caracteres - limite) / 1000 * ELEVEN_PAYG_1K
-        opcoes.append((preco + extra, nome + (f" + pré-pago US$ {extra:.0f}" if extra else ""), limite))
-    total, nome, limite = min(opcoes)
-    return nome, round(total), limite
+    for nome, preco, limite, aceita in ELEVEN[leitura]:
+        falta = max(0, caracteres - limite)
+        if falta and not aceita:
+            continue
+        extra = falta / 1000 * ELEVEN_PAYG_1K
+        opcoes.append((preco + extra, nome + (f" + pré-pago {br(extra)}" if extra else "")))
+    return min(opcoes)
 
 
 def tabelas():
     linhas = []
     add = linhas.append
-    add("### Por vídeo (só o que varia por vídeo; a narração entra no plano mensal)\n")
+    add("### Por vídeo, em US$ (a narração entra no plano mensal)\n")
     add("| Imagem 2K | Longo: imagens | Longo: clipes | Short: imagens | Short: clipe |")
     add("|---|---|---|---|---|")
     for nome, p in IMAGEM_2K.items():
         li, lc, _ = custo_video(LONGO, p)
         si, sc, _ = custo_video(SHORT, p)
-        add(f"| {nome} | {li:.2f} | {lc:.2f} | {si:.2f} | {sc:.2f} |")
+        add(f"| {nome} | {br(li, 2)} | {br(lc, 2)} | {br(si, 2)} | {br(sc, 2)} |")
     _, _, lcar = custo_video(LONGO, 0)
     _, _, scar = custo_video(SHORT, 0)
-    add(f"\nNarração com refação: {lcar:,.0f} caracteres por longo e {scar:,.0f} por Short "
-        f"(a {ELEVEN_PAYG_1K} US$/1.000 em pré-pago: {lcar / 1000 * ELEVEN_PAYG_1K:.2f} e {scar / 1000 * ELEVEN_PAYG_1K:.2f}).")
-    add("Trilhas, efeitos, som-marca, legendas e montagem: US$ 0 (no PC do usuário).\n")
+    add(f"\nNarração com refação: {br(lcar)} caracteres por longo e {br(scar)} por Short "
+        f"(no pré-pago a US$ 0,08 por 1.000: {br(lcar / 1000 * ELEVEN_PAYG_1K, 2)} e {br(scar / 1000 * ELEVEN_PAYG_1K, 2)}).")
+    add("Clipes: preço da API da PixVerse V7 em 720p, só como referência, porque a licença da API ainda se contradiz.")
+    add("Trilhas, efeitos, som-marca, legendas e montagem: US$ 0 (no PC do usuário).")
+    add("Não incluído: o custo do Claude no OpenBot (pesquisa, roteiro, checagem), que depende de assinatura ou API.\n")
 
-    add("### Por mês\n")
-    add("| Cenário | Longos | Shorts | Caracteres | Plano ElevenLabs (API) | Imagens (lote) | Clipes | **Total/mês** | Total com imagem padrão |")
+    add("### Por mês, em US$ (imagens do Nano Banana 3 em lote)\n")
+    add("| Cenário | Longos | Shorts | Caracteres | ElevenLabs, leitura API | ElevenLabs, leitura aplicativo | Imagens | Clipes | Total/mês |")
     add("|---|---|---|---|---|---|---|---|---|")
     p_lote = IMAGEM_2K["Nano Banana 3, lote (Batch)"]
-    p_pad = IMAGEM_2K["Nano Banana 3, padrão"]
-    for nome, (nl, ns) in CENARIOS.items():
+    for nome, nl, ns, short in CENARIOS:
         li, lc, lcar = custo_video(LONGO, p_lote)
-        si, sc, scar = custo_video(SHORT, p_lote)
+        si, sc, scar = custo_video(short, p_lote)
         car = nl * lcar + ns * scar
-        plano, preco, limite = plano_eleven(car)
+        ea, na = plano_eleven(car, "leitura API")
+        ep, np_ = plano_eleven(car, "leitura aplicativo")
         img = nl * li + ns * si
         clip = nl * lc + ns * sc
-        tot = preco + img + clip
-        img_pad = nl * custo_video(LONGO, p_pad)[0] + ns * custo_video(SHORT, p_pad)[0]
-        add(f"| {nome} | {nl:.0f} | {ns:.0f} | {car:,.0f} | {plano} (US$ {preco}; inclui {limite:,}) | "
-            f"{img:.0f} | {clip:.0f} | **{tot:.0f}** | {preco + img_pad + clip:.0f} |")
-    add(f"\nConta atual do usuário: {CONTA_ATUAL[0]}, {CONTA_ATUAL[2]:,} caracteres por mês pela API, sem extensão.\n")
+        lo, hi = img + clip + min(ea, ep), img + clip + max(ea, ep)
+        add(f"| {nome} | {br(nl)} | {br(ns)} | {br(car)} | {na}: {br(ea)} | {np_}: {br(ep)} | {br(img)} | "
+            f"{br(clip)} | **{br(lo)} a {br(hi)}** |")
+    pil = 5 * custo_video(LONGO, 0)[2]
+    add(f"\nConta atual do usuário: Starter com {br(CONTA_ATUAL)} caracteres por mês pela API, sem extensão. "
+        f"Os 5 pilotos pedem cerca de {br(pil)} caracteres: **não cabem num ciclo**; ou sobe de plano, ou os pilotos "
+        f"se espalham por dois ciclos.")
+    lt = custo_video(LONGO, p_lote)
+    add(f"Um vídeo longo sai por cerca de US$ {br(lt[0] + lt[1] + lt[2] / 1000 * ELEVEN_PAYG_1K, 2)} "
+        f"(imagens em lote, clipes e narração no pré-pago), dentro dos US$ 2 a 11 da D30. "
+        "Valores em US$; o cartão soma IOF e spread.\n")
 
     add("### Tempo de máquina por vídeo (medido ou estimado)\n")
     add("| Etapa | Longo (10 min) | Short (75 s) |")
     add("|---|---|---|")
-    add(f"| Render no Remotion (medido na 2.5) | {LONGO['min'] * RENDER_S_POR_MIN / 60:.0f} min | "
-        f"{SHORT['min'] * RENDER_S_POR_MIN / 60:.1f} min |")
+    add(f"| Render no Remotion (medido na 2.5) | {br(LONGO['min'] * RENDER_S_POR_MIN / 60)} min | "
+        f"{br(SHORT['min'] * RENDER_S_POR_MIN / 60, 1)} min |")
     add("| Trilha e efeitos no Stable Audio (medido na 2.6) | ~1 min (carga do modelo) + segundos | idem |")
     add("| Som-marca por código (medido) | ~1 s | ~1 s |")
     add("| Imagens em lote (Batch) | até a fila do lote terminar (prazo do Google a confirmar) | idem |")
