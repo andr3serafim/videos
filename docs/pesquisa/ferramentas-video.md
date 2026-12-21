@@ -524,3 +524,16 @@ Proposta do usuário, com um script de lote escrito pelo Muse (`lab/2.7-custo/mu
 [metaimg]: https://dev.meta.ai/docs/muse-image
 [metatos]: https://dev.meta.ai/legal/terms-of-service
 [metaaup]: https://dev.meta.ai/legal/acceptable-use-policy
+
+### Muse Image 2 na fal.ai (2.7, verificado em 21/12/2026)
+
+- (lit) **Endpoints e preço** ([texto][falmuse], [edição][falmuseed]): `meta/muse-image-2` (texto) e `meta/muse-image-2/edit` (com 1 a 10 imagens de referência em `image_urls`, URL ou data URL). **US$ 0,01 por imagem gerada**, sem cobrança à parte das referências na página. `image_size` em pixels, cada lado arredondado para cima a múltiplo de 16 (1080 vira 1088; o Full HD sai com 8 px a mais para cortar), de 262.144 a 4.608.000 pixels; até 10 imagens por pedido. Fila em `queue.fal.run`, autenticação `Authorization: Key …`.
+- (lit) **Cobrança** ([termos][falterms]): créditos pré-pagos ("purchase credits in advance"), que vencem em 365 dias e não são reembolsáveis; promocionais vencem em 90 dias. Valor mínimo de recarga e teto de gasto não aparecem nas páginas lidas.
+- (lit) **MCP** ([fal MCP][falmcp]): o servidor `mcp.fal.ai/mcp-relay` entra com login OAuth no navegador, não com a chave; é grátis, e as gerações gastam os créditos normais.
+- (lit) **Termos**: idade mínima de 18 anos; modelos de terceiros são chamados pela API do fornecedor e o conteúdo vai para ele (API Services 2.3), e materiais de terceiros "may be subject to additional terms" (14.2), sem citar a Meta. Posse da saída e regra de menores não aparecem nas partes lidas; a página do modelo mostra o selo "Commercial use".
+- (lab) **Teste de 12 imagens** (`lab/2.7-custo/muse/fal_lote.py`, mesmo manifesto do teste da Meta): a fal recusou com **HTTP 403, saldo esgotado** ("Exhausted balance"). Nada gerado, nada cobrado.
+
+[falmuse]: https://fal.ai/models/meta/muse-image-2/llms.txt
+[falmuseed]: https://fal.ai/models/meta/muse-image-2/edit/llms.txt
+[falterms]: https://fal.ai/legal/terms-of-service
+[falmcp]: https://fal.ai/mcp
