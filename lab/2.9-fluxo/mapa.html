@@ -50,6 +50,20 @@ ul.notas li{padding:6px 0;border-top:1px solid var(--linha)}
 .ex a{display:inline-block;margin:3px 8px 3px 0;color:var(--tinta)}
 .aviso{font-size:12.5px;color:var(--cinza)}
 #semana{display:none;padding:20px 28px 40px}
+.topo-semana{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.caixa{background:#fff;border:1.5px solid var(--linha);border-radius:8px;padding:10px 14px}
+.caixa b{font-size:20px}
+table.grade{border-collapse:collapse;width:100%;table-layout:fixed;background:#fff}
+.grade th,.grade td{border:1px solid var(--linha);padding:6px 4px;text-align:center;font-size:12.5px}
+.grade th{background:var(--tinta);color:var(--papel);font-weight:600}
+.grade th.vid,.grade td.vid{width:110px;text-align:left;padding-left:8px;font-weight:650}
+.grade td.vid{background:var(--papel)}
+.grade td.cel{cursor:default}
+.grade td.aprov{box-shadow:inset 0 0 0 3px var(--amarelo)}
+.grade .marca{display:inline-block;width:14px;height:14px;border-radius:3px;border:1.5px solid}
+.em-aberto{margin-top:20px}
+.em-aberto ol{padding-left:22px}
+.em-aberto li{margin:6px 0}
 </style>
 <body>
 <header>
@@ -78,176 +92,805 @@ ul.notas li{padding:6px 0;border-top:1px solid var(--linha)}
 
 <script type="application/json" id="dados">
 {
- "custo": {"usd": 17.85, "brl": 98, "fonte": "custo.py, 21/12/2026"},
+ "custo": {
+  "usd": 17.85,
+  "brl": 98,
+  "fonte": "custo.py, 21/12/2026"
+ },
  "etapas": [
-  {"n": 1, "id": "pauta", "nome": "Pauta e embalagem", "estado": "decidido", "decisoes": ["D20", "D22"], "aprovacao": true,
-   "quem": {"semana1": "Claude neste repositório propõe; você aprova", "depois": "esteira no OpenBot (a desenhar na fase 4); você aprova"},
-   "ferramenta": "Claude (pela assinatura, D55)", "entra": "ideias de tema", "sai": "lista da semana com o título-pergunta e o conceito da thumb de cada vídeo",
-   "custo": "US$ 0", "tempo": "—",
+  {
+   "n": 1,
+   "id": "pauta",
+   "nome": "Pauta e embalagem",
+   "estado": "decidido",
+   "decisoes": [
+    "D20",
+    "D22"
+   ],
+   "aprovacao": true,
+   "quem": {
+    "semana1": "Claude neste repositório propõe; você aprova",
+    "depois": "esteira no OpenBot (a desenhar na fase 4); você aprova"
+   },
+   "ferramenta": "Claude (pela assinatura, D55)",
+   "entra": "ideias de tema",
+   "sai": "lista da semana com o título-pergunta e o conceito da thumb de cada vídeo",
+   "custo": "US$ 0",
+   "tempo": "—",
    "longo": "Título no formato C: a pergunta que alguém digitaria, com a surpresa dentro (D20). Conceito da thumb com 2 a 4 palavras, em 2 a 3 versões para o Testar e comparar.",
    "short": "A pergunta que vai escrita na tela no primeiro frame (D8).",
    "notas": [
-    {"texto": "Você aprova a pauta e a embalagem juntas, uma vez por semana. Aprovar a pauta já é aprovar a promessa do vídeo.", "estado": "decidido", "decisoes": ["D22"]},
-    {"texto": "A embalagem vem antes do roteiro.", "estado": "decidido", "decisoes": ["D18"]}
+    {
+     "texto": "Você aprova a pauta e a embalagem juntas, uma vez por semana. Aprovar a pauta já é aprovar a promessa do vídeo.",
+     "estado": "decidido",
+     "decisoes": [
+      "D22"
+     ]
+    },
+    {
+     "texto": "A embalagem vem antes do roteiro.",
+     "estado": "decidido",
+     "decisoes": [
+      "D18"
+     ]
+    }
    ],
-   "exemplos": [], "paralelo_com": []},
-
-  {"n": 2, "id": "pesquisa", "nome": "Pesquisa → dossiê com fontes", "estado": "buraco", "decisoes": ["D23"], "aprovacao": false,
-   "quem": {"semana1": "Claude neste repositório", "depois": "esteira no OpenBot (a desenhar na fase 4)"},
-   "ferramenta": "a definir", "entra": "pauta aprovada", "sai": "dossiê: cada afirmação com a fonte e o trecho citado (D23)",
-   "custo": "US$ 0 (Claude pela assinatura)", "tempo": "sem medição",
+   "exemplos": [],
+   "paralelo_com": []
+  },
+  {
+   "n": 2,
+   "id": "pesquisa",
+   "nome": "Pesquisa → dossiê com fontes",
+   "estado": "buraco",
+   "decisoes": [
+    "D23"
+   ],
+   "aprovacao": false,
+   "quem": {
+    "semana1": "Claude neste repositório",
+    "depois": "esteira no OpenBot (a desenhar na fase 4)"
+   },
+   "ferramenta": "a definir",
+   "entra": "pauta aprovada",
+   "sai": "dossiê: cada afirmação com a fonte e o trecho citado (D23)",
+   "custo": "US$ 0 (Claude pela assinatura)",
+   "tempo": "sem medição",
    "longo": null,
    "short": "A definir: depende de onde vêm os assuntos dos Shorts (próprios ou tirados do longo).",
    "notas": [
-    {"texto": "O método de pesquisa ainda não foi testado: fontes aceitas, profundidade e formato do dossiê.", "estado": "buraco", "decisoes": []}
+    {
+     "texto": "O método de pesquisa ainda não foi testado: fontes aceitas, profundidade e formato do dossiê.",
+     "estado": "buraco",
+     "decisoes": []
+    }
    ],
-   "exemplos": [], "paralelo_com": []},
-
-  {"n": 3, "id": "checagem", "nome": "Checagem de fontes", "estado": "decidido", "decisoes": ["D23"], "aprovacao": false,
-   "quem": {"semana1": "Claude, numa passada separada da pesquisa; você confere uma vez", "depois": "esteira no OpenBot (a desenhar na fase 4)"},
-   "ferramenta": "Claude (checagem separada de quem pesquisou)", "entra": "dossiê", "sai": "dossiê checado",
-   "custo": "US$ 0", "tempo": "sem medição",
+   "exemplos": [],
+   "paralelo_com": []
+  },
+  {
+   "n": 3,
+   "id": "checagem",
+   "nome": "Checagem de fontes",
+   "estado": "decidido",
+   "decisoes": [
+    "D23"
+   ],
+   "aprovacao": false,
+   "quem": {
+    "semana1": "Claude, numa passada separada da pesquisa; você confere uma vez",
+    "depois": "esteira no OpenBot (a desenhar na fase 4)"
+   },
+   "ferramenta": "Claude (checagem separada de quem pesquisou)",
+   "entra": "dossiê",
+   "sai": "dossiê checado",
+   "custo": "US$ 0",
+   "tempo": "sem medição",
    "longo": null,
    "short": "A definir, pelo mesmo motivo da pesquisa.",
    "notas": [
-    {"texto": "Na primeira semana você confere as fontes uma única vez, para calibrar a checagem. Não é uma aprovação recorrente.", "estado": "decidido", "decisoes": ["D23"]},
-    {"texto": "A checagem acontece no dossiê, antes do roteiro, para um erro não se espalhar pela voz e pela edição.", "estado": "decidido", "decisoes": ["D23"]}
+    {
+     "texto": "Na primeira semana você confere as fontes uma única vez, para calibrar a checagem. Não é uma aprovação recorrente.",
+     "estado": "decidido",
+     "decisoes": [
+      "D23"
+     ]
+    },
+    {
+     "texto": "A checagem acontece no dossiê, antes do roteiro, para um erro não se espalhar pela voz e pela edição.",
+     "estado": "decidido",
+     "decisoes": [
+      "D23"
+     ]
+    }
    ],
-   "exemplos": [], "paralelo_com": []},
-
-  {"n": 4, "id": "roteiro", "nome": "Roteiro e lista de cenas", "estado": "decidido", "decisoes": ["D8", "D18", "D37"], "aprovacao": false,
-   "quem": {"semana1": "Claude neste repositório", "depois": "esteira no OpenBot (a desenhar na fase 4)"},
-   "ferramenta": "Claude + DNA criativo + bíblia visual", "entra": "dossiê checado e título-pergunta", "sai": "roteiro e lista de cenas, com o prompt de cada imagem no modelo travado da bíblia",
-   "custo": "US$ 0", "tempo": "sem medição",
+   "exemplos": [],
+   "paralelo_com": []
+  },
+  {
+   "n": 4,
+   "id": "roteiro",
+   "nome": "Roteiro e lista de cenas",
+   "estado": "decidido",
+   "decisoes": [
+    "D8",
+    "D18",
+    "D37"
+   ],
+   "aprovacao": false,
+   "quem": {
+    "semana1": "Claude neste repositório",
+    "depois": "esteira no OpenBot (a desenhar na fase 4)"
+   },
+   "ferramenta": "Claude + DNA criativo + bíblia visual",
+   "entra": "dossiê checado e título-pergunta",
+   "sai": "roteiro e lista de cenas, com o prompt de cada imagem no modelo travado da bíblia",
+   "custo": "US$ 0",
+   "tempo": "sem medição",
    "longo": "De 8 a 12 min (cerca de 9 mil caracteres) e cerca de 80 cenas: gancho \"como assim…?\", analogia, explicação em camadas e surpresa final.",
    "short": "Cerca de 75 s (cerca de 1.100 caracteres) e de 15 a 20 cenas.",
    "notas": [
-    {"texto": "Um revisor confere se o roteiro bate com o dossiê.", "estado": "decidido", "decisoes": ["D13", "D23"]},
-    {"texto": "A bíblia trava o prompt: a esteira troca só a cena e a resposta.", "estado": "decidido", "decisoes": ["D37"]}
+    {
+     "texto": "Um revisor confere se o roteiro bate com o dossiê.",
+     "estado": "decidido",
+     "decisoes": [
+      "D13",
+      "D23"
+     ]
+    },
+    {
+     "texto": "A bíblia trava o prompt: a esteira troca só a cena e a resposta.",
+     "estado": "decidido",
+     "decisoes": [
+      "D37"
+     ]
+    }
    ],
-   "exemplos": [], "paralelo_com": []},
-
-  {"n": 5, "id": "narracao", "nome": "Narração", "estado": "decidido", "decisoes": ["D31", "D32"], "aprovacao": false,
-   "quem": {"semana1": "Claude roda a ElevenLabs", "depois": "esteira no OpenBot (a desenhar na fase 4)"},
-   "ferramenta": "ElevenLabs, Eleven v4, voz \"ComoAssim design masculina\" (do canal)", "entra": "roteiro", "sai": "áudio da narração, normalizado",
-   "custo": "plano Starter atual (US$ 6 por mês, 40 mil caracteres); a semana usa cerca de 25 mil", "tempo": "minutos (sem medição)",
-   "longo": "Cerca de 9 mil caracteres.", "short": "Cerca de 1.100 caracteres.",
+   "exemplos": [],
+   "paralelo_com": []
+  },
+  {
+   "n": 5,
+   "id": "narracao",
+   "nome": "Narração",
+   "estado": "decidido",
+   "decisoes": [
+    "D31",
+    "D32"
+   ],
+   "aprovacao": false,
+   "quem": {
+    "semana1": "Claude roda a ElevenLabs",
+    "depois": "esteira no OpenBot (a desenhar na fase 4)"
+   },
+   "ferramenta": "ElevenLabs, Eleven v4, voz \"ComoAssim design masculina\" (do canal)",
+   "entra": "roteiro",
+   "sai": "áudio da narração, normalizado",
+   "custo": "plano Starter atual (US$ 6 por mês, 40 mil caracteres); a semana usa cerca de 25 mil",
+   "tempo": "minutos (sem medição)",
+   "longo": "Cerca de 9 mil caracteres.",
+   "short": "Cerca de 1.100 caracteres.",
    "notas": [],
-   "exemplos": [{"rotulo": "trecho da voz do canal", "caminho": "../2.1-voz/saida/longo/masculina-trecho-2026-12-18.mp3"}],
-   "paralelo_com": ["imagens"]},
-
-  {"n": 6, "id": "alinhamento", "nome": "Alinhamento palavra a palavra", "estado": "decidido", "decisoes": ["D40"], "aprovacao": false,
-   "quem": {"semana1": "Claude roda o alinhador no PC", "depois": "esteira no OpenBot (a desenhar na fase 4)"},
-   "ferramenta": "alinhador local, com o texto sempre do roteiro", "entra": "narração e roteiro", "sai": "tempo de cada palavra, que define os cortes em fim de frase e as legendas",
-   "custo": "US$ 0 (no PC)", "tempo": "segundos a minutos",
-   "longo": null, "short": null, "notas": [], "exemplos": [], "paralelo_com": ["imagens"]},
-
-  {"n": 7, "id": "imagens", "nome": "Imagens", "estado": "decidido", "decisoes": ["D34", "D36", "D37", "D58"], "aprovacao": false,
-   "quem": {"semana1": "Claude gera pela fal", "depois": "esteira no OpenBot (a desenhar na fase 4)"},
-   "ferramenta": "Muse Image 2 pela fal, no Mundo de nanquim (nível 2)", "entra": "lista de cenas com os prompts e as referências da bíblia", "sai": "uma imagem por cena",
-   "custo": "US$ 0,01 por imagem, com refação de 1,5 a 1,75×; semana ≈ US$ 3,85", "tempo": "22 a 50 s por pedido de até 4 imagens (teste de 21/12)",
-   "longo": "Cerca de 80 cenas em 2048×1152, mais a thumb.", "short": "De 15 a 20 cenas em 1152×2048.",
+   "exemplos": [
+    {
+     "rotulo": "trecho da voz do canal",
+     "caminho": "../2.1-voz/saida/longo/masculina-trecho-2026-12-18.mp3"
+    }
+   ],
+   "paralelo_com": [
+    "imagens"
+   ]
+  },
+  {
+   "n": 6,
+   "id": "alinhamento",
+   "nome": "Alinhamento palavra a palavra",
+   "estado": "decidido",
+   "decisoes": [
+    "D40"
+   ],
+   "aprovacao": false,
+   "quem": {
+    "semana1": "Claude roda o alinhador no PC",
+    "depois": "esteira no OpenBot (a desenhar na fase 4)"
+   },
+   "ferramenta": "alinhador local, com o texto sempre do roteiro",
+   "entra": "narração e roteiro",
+   "sai": "tempo de cada palavra, que define os cortes em fim de frase e as legendas",
+   "custo": "US$ 0 (no PC)",
+   "tempo": "segundos a minutos",
+   "longo": null,
+   "short": null,
+   "notas": [],
+   "exemplos": [],
+   "paralelo_com": [
+    "imagens"
+   ]
+  },
+  {
+   "n": 7,
+   "id": "imagens",
+   "nome": "Imagens",
+   "estado": "decidido",
+   "decisoes": [
+    "D34",
+    "D36",
+    "D37",
+    "D58"
+   ],
+   "aprovacao": false,
+   "quem": {
+    "semana1": "Claude gera pela fal",
+    "depois": "esteira no OpenBot (a desenhar na fase 4)"
+   },
+   "ferramenta": "Muse Image 2 pela fal, no Mundo de nanquim (nível 2)",
+   "entra": "lista de cenas com os prompts e as referências da bíblia",
+   "sai": "uma imagem por cena",
+   "custo": "US$ 0,01 por imagem, com refação de 1,5 a 1,75×; semana ≈ US$ 3,85",
+   "tempo": "22 a 50 s por pedido de até 4 imagens (teste de 21/12)",
+   "longo": "Cerca de 80 cenas em 2048×1152, mais a thumb.",
+   "short": "De 15 a 20 cenas em 1152×2048.",
    "notas": [
-    {"texto": "Thumb do longo: uma cena da Viagem Impossível com um assunto grande, em 2 a 3 versões. Gerá-la no Muse é proposta: a D58 fala das imagens de produção, e você já cogitou outro modelo para a thumb.", "estado": "proposta", "decisoes": ["D20"]},
-    {"texto": "As 2 a 4 palavras da thumb não podem vir da imagem (a bíblia veta texto). Falta a ferramenta que compõe o texto da thumb.", "estado": "buraco", "decisoes": []},
-    {"texto": "Capa dos Shorts: o primeiro frame, com a pergunta na tela, feito no Remotion.", "estado": "decidido", "decisoes": ["D8", "D35"]},
-    {"texto": "O Muse erra mais a composição que o Nano Banana 3: a refação fica prevista, e cenas com corte acima e abaixo d'água pedem prompt que amarre topo e base.", "estado": "decidido", "decisoes": ["D58"]}
+    {
+     "texto": "Thumb do longo: uma cena da Viagem Impossível com um assunto grande, em 2 a 3 versões. Gerá-la no Muse é proposta: a D58 fala das imagens de produção, e você já cogitou outro modelo para a thumb.",
+     "estado": "proposta",
+     "decisoes": [
+      "D20"
+     ]
+    },
+    {
+     "texto": "As 2 a 4 palavras da thumb não podem vir da imagem (a bíblia veta texto). Falta a ferramenta que compõe o texto da thumb.",
+     "estado": "buraco",
+     "decisoes": []
+    },
+    {
+     "texto": "Capa dos Shorts: o primeiro frame, com a pergunta na tela, feito no Remotion.",
+     "estado": "decidido",
+     "decisoes": [
+      "D8",
+      "D35"
+     ]
+    },
+    {
+     "texto": "O Muse erra mais a composição que o Nano Banana 3: a refação fica prevista, e cenas com corte acima e abaixo d'água pedem prompt que amarre topo e base.",
+     "estado": "decidido",
+     "decisoes": [
+      "D58"
+     ]
+    }
    ],
    "exemplos": [
-    {"rotulo": "iceberg nível 2 (bíblia)", "caminho": "../2.2-arte/saida/r5/n2-ampla.jpg"},
-    {"rotulo": "Muse × Nano Banana 3", "caminho": "../2.7-custo/muse/saida/comparacao-fal.html"}
+    {
+     "rotulo": "iceberg nível 2 (bíblia)",
+     "caminho": "../2.2-arte/saida/r5/n2-ampla.jpg"
+    },
+    {
+     "rotulo": "Muse × Nano Banana 3",
+     "caminho": "../2.7-custo/muse/saida/comparacao-fal.html"
+    }
    ],
-   "paralelo_com": ["narracao", "alinhamento"]},
-
-  {"n": 8, "id": "movimento", "nome": "Movimento", "estado": "decidido", "decisoes": ["D35", "D38", "D39"], "aprovacao": false,
-   "quem": {"semana1": "Claude no Remotion, DepthFlow e gerador de clipes", "depois": "esteira no OpenBot (a desenhar na fase 4)"},
-   "ferramenta": "câmera 2D no Remotion; DepthFlow (parallax) em cenas sem desenho por cima; clipe gerado em poucas cenas", "entra": "imagens e tempos do alinhamento", "sai": "cenas em movimento",
-   "custo": "câmera e parallax US$ 0 (no PC); clipes ≈ US$ 8 na semana (preço de referência da PixVerse)", "tempo": "sem medição separada",
-   "longo": "2 clipes gerados.", "short": "1 clipe gerado.",
+   "paralelo_com": [
+    "narracao",
+    "alinhamento"
+   ]
+  },
+  {
+   "n": 8,
+   "id": "movimento",
+   "nome": "Movimento",
+   "estado": "decidido",
+   "decisoes": [
+    "D35",
+    "D38",
+    "D39"
+   ],
+   "aprovacao": false,
+   "quem": {
+    "semana1": "Claude no Remotion, DepthFlow e gerador de clipes",
+    "depois": "esteira no OpenBot (a desenhar na fase 4)"
+   },
+   "ferramenta": "câmera 2D no Remotion; DepthFlow (parallax) em cenas sem desenho por cima; clipe gerado em poucas cenas",
+   "entra": "imagens e tempos do alinhamento",
+   "sai": "cenas em movimento",
+   "custo": "câmera e parallax US$ 0 (no PC); clipes ≈ US$ 8 na semana (preço de referência da PixVerse)",
+   "tempo": "sem medição separada",
+   "longo": "2 clipes gerados.",
+   "short": "1 clipe gerado.",
    "notas": [
-    {"texto": "Falta um fornecedor de clipes com licença comercial confirmada para a API: a da PixVerse se contradiz.", "estado": "buraco", "decisoes": ["D39"]}
+    {
+     "texto": "Falta um fornecedor de clipes com licença comercial confirmada para a API: a da PixVerse se contradiz.",
+     "estado": "buraco",
+     "decisoes": [
+      "D39"
+     ]
+    }
    ],
    "exemplos": [
-    {"rotulo": "2D × DepthFlow (fila de formigas)", "caminho": "../2.3-movimento/depthflow/saida/q13-comparativo.mp4"},
-    {"rotulo": "clipe gerado (PixVerse)", "caminho": "../2.3-movimento/video-gerado/saida/q01b-comparativo.mp4"}
+    {
+     "rotulo": "2D × DepthFlow (fila de formigas)",
+     "caminho": "../2.3-movimento/depthflow/saida/q13-comparativo.mp4"
+    },
+    {
+     "rotulo": "clipe gerado (PixVerse)",
+     "caminho": "../2.3-movimento/video-gerado/saida/q01b-comparativo.mp4"
+    }
    ],
-   "paralelo_com": []},
-
-  {"n": 9, "id": "som", "nome": "Trilha, efeitos e som-marca", "estado": "decidido", "decisoes": ["D49", "D50", "D51", "D52"], "aprovacao": false,
-   "quem": {"semana1": "Claude no PC", "depois": "esteira no OpenBot (a desenhar na fase 4)"},
-   "ferramenta": "Stable Audio 3.0 Small no PC; som-marca em marimba por código", "entra": "roteiro, tempos e momentos de revelação", "sai": "trilha, efeitos e som-marca mixados sob a voz",
-   "custo": "US$ 0 (no PC)", "tempo": "60 s de trilha em 2 s; cerca de 1 min para carregar o modelo",
-   "longo": null, "short": null,
+   "paralelo_com": []
+  },
+  {
+   "n": 9,
+   "id": "som",
+   "nome": "Trilha, efeitos e som-marca",
+   "estado": "decidido",
+   "decisoes": [
+    "D49",
+    "D50",
+    "D51",
+    "D52"
+   ],
+   "aprovacao": false,
+   "quem": {
+    "semana1": "Claude no PC",
+    "depois": "esteira no OpenBot (a desenhar na fase 4)"
+   },
+   "ferramenta": "Stable Audio 3.0 Small no PC; som-marca em marimba por código",
+   "entra": "roteiro, tempos e momentos de revelação",
+   "sai": "trilha, efeitos e som-marca mixados sob a voz",
+   "custo": "US$ 0 (no PC)",
+   "tempo": "60 s de trilha em 2 s; cerca de 1 min para carregar o modelo",
+   "longo": null,
+   "short": null,
    "notas": [
-    {"texto": "Pendência sua: registrar o uso comercial (gratuito) na Stability AI antes da produção.", "estado": "decidido", "decisoes": ["D50"]},
-    {"texto": "Volumes de partida: trilha 18 LU abaixo da voz e som-marca 9 dB abaixo do próprio pico; fechar nos pilotos.", "estado": "proposta", "decisoes": []}
+    {
+     "texto": "Pendência sua: registrar o uso comercial (gratuito) na Stability AI antes da produção.",
+     "estado": "decidido",
+     "decisoes": [
+      "D50"
+     ]
+    },
+    {
+     "texto": "Volumes de partida: trilha 18 LU abaixo da voz e som-marca 9 dB abaixo do próprio pico; fechar nos pilotos.",
+     "estado": "proposta",
+     "decisoes": []
+    }
    ],
    "exemplos": [
-    {"rotulo": "som-marca (marimba)", "caminho": "../2.6-som/saida/somarca-1-marimba.wav"},
-    {"rotulo": "trilhas e efeitos", "caminho": "../2.6-som/saida/ouvir.html"}
+    {
+     "rotulo": "som-marca (marimba)",
+     "caminho": "../2.6-som/saida/somarca-1-marimba.wav"
+    },
+    {
+     "rotulo": "trilhas e efeitos",
+     "caminho": "../2.6-som/saida/ouvir.html"
+    }
    ],
-   "paralelo_com": []},
-
-  {"n": 10, "id": "textos", "nome": "Textos na tela", "estado": "decidido", "decisoes": ["D43", "D44", "D45", "D46"], "aprovacao": false,
-   "quem": {"semana1": "Claude no Remotion", "depois": "esteira no OpenBot (a desenhar na fase 4)"},
-   "ferramenta": "Remotion, com os tempos do alinhamento", "entra": "roteiro e tempos", "sai": "texto gravado no vídeo",
-   "custo": "US$ 0", "tempo": "—",
+   "paralelo_com": []
+  },
+  {
+   "n": 10,
+   "id": "textos",
+   "nome": "Textos na tela",
+   "estado": "decidido",
+   "decisoes": [
+    "D43",
+    "D44",
+    "D45",
+    "D46"
+   ],
+   "aprovacao": false,
+   "quem": {
+    "semana1": "Claude no Remotion",
+    "depois": "esteira no OpenBot (a desenhar na fase 4)"
+   },
+   "ferramenta": "Remotion, com os tempos do alinhamento",
+   "entra": "roteiro e tempos",
+   "sai": "texto gravado no vídeo",
+   "custo": "US$ 0",
+   "tempo": "—",
    "longo": "Só o gancho gravado (etiqueta \"COMO ASSIM\" e a pergunta palavra por palavra); sem legenda e sem SRT.",
    "short": "Legenda dinâmica de até 60 px, quique leve e a palavra-chave na cor do assunto.",
    "notas": [],
    "exemplos": [
-    {"rotulo": "gancho do longo", "caminho": "../2.4-legenda/saida/gancho-longo-ajustado.mp4"},
-    {"rotulo": "Short com legenda de 60 px", "caminho": "../2.4-legenda/saida/formigas-legenda60.mp4"}
+    {
+     "rotulo": "gancho do longo",
+     "caminho": "../2.4-legenda/saida/gancho-longo-ajustado.mp4"
+    },
+    {
+     "rotulo": "Short com legenda de 60 px",
+     "caminho": "../2.4-legenda/saida/formigas-legenda60.mp4"
+    }
    ],
-   "paralelo_com": []},
-
-  {"n": 11, "id": "render", "nome": "Montagem e render", "estado": "decidido", "decisoes": ["D35", "D48"], "aprovacao": false,
-   "quem": {"semana1": "Claude no Remotion", "depois": "esteira no OpenBot (a desenhar na fase 4)"},
-   "ferramenta": "Remotion: render inteiro, cor BT.709, CRF 18", "entra": "cenas, áudio e textos", "sai": "MP4 final",
-   "custo": "US$ 0 (no PC)", "tempo": "cerca de 11 min por longo e 1,4 min por Short (RTX 2060, medido na 2.5)",
-   "longo": "16:9, de 8 a 12 min.", "short": "9:16.",
+   "paralelo_com": []
+  },
+  {
+   "n": 11,
+   "id": "render",
+   "nome": "Montagem e render",
+   "estado": "decidido",
+   "decisoes": [
+    "D35",
+    "D48"
+   ],
+   "aprovacao": false,
+   "quem": {
+    "semana1": "Claude no Remotion",
+    "depois": "esteira no OpenBot (a desenhar na fase 4)"
+   },
+   "ferramenta": "Remotion: render inteiro, cor BT.709, CRF 18",
+   "entra": "cenas, áudio e textos",
+   "sai": "MP4 final",
+   "custo": "US$ 0 (no PC)",
+   "tempo": "cerca de 11 min por longo e 1,4 min por Short (RTX 2060, medido na 2.5)",
+   "longo": "16:9, de 8 a 12 min.",
+   "short": "9:16.",
    "notas": [],
-   "exemplos": [{"rotulo": "Short das formigas pronto", "caminho": "../2.3-movimento/remotion/out/formigas-short-web.mp4"}],
-   "paralelo_com": []},
-
-  {"n": 12, "id": "revisao", "nome": "Revisão e corte final", "estado": "decidido", "decisoes": ["D13", "D21", "D57"], "aprovacao": true,
-   "quem": {"semana1": "Claude revisa cada etapa; você faz o corte final do longo", "depois": "revisores da esteira; você faz o corte final do longo"},
-   "ferramenta": "ficha \"Arrebatou?\"", "entra": "vídeo renderizado", "sai": "vídeo aprovado ou lista do que refazer",
-   "custo": "US$ 0", "tempo": "o tempo de assistir",
+   "exemplos": [
+    {
+     "rotulo": "Short das formigas pronto",
+     "caminho": "../2.3-movimento/remotion/out/formigas-short-web.mp4"
+    }
+   ],
+   "paralelo_com": []
+  },
+  {
+   "n": 12,
+   "id": "revisao",
+   "nome": "Revisão e corte final",
+   "estado": "decidido",
+   "decisoes": [
+    "D13",
+    "D21",
+    "D57"
+   ],
+   "aprovacao": true,
+   "quem": {
+    "semana1": "Claude revisa cada etapa; você faz o corte final do longo",
+    "depois": "revisores da esteira; você faz o corte final do longo"
+   },
+   "ferramenta": "ficha \"Arrebatou?\"",
+   "entra": "vídeo renderizado",
+   "sai": "vídeo aprovado ou lista do que refazer",
+   "custo": "US$ 0",
+   "tempo": "o tempo de assistir",
    "longo": "Você assiste de uma vez e preenche a ficha; de 2 a 3 pessoas de fora assistem por link privado. Aprovado: nenhum bloqueador, nenhum trecho \"pularia\" marcado por mais de uma pessoa e média 4 ou mais.",
    "short": "A definir se cada um dos 7 Shorts passa pela ficha completa nesta primeira semana.",
    "notas": [
-    {"texto": "Os critérios dos pilotos continuam valendo na primeira semana: ficha completa e de 2 a 3 pessoas de fora.", "estado": "decidido", "decisoes": ["D21", "D57"]},
-    {"texto": "A amostragem de Shorts e de pessoas de fora só vale depois dos pilotos.", "estado": "decidido", "decisoes": ["D22"]},
-    {"texto": "Ficha completa em cada Short da primeira semana, ou não.", "estado": "a definir", "decisoes": []}
+    {
+     "texto": "Os critérios dos pilotos continuam valendo na primeira semana: ficha completa e de 2 a 3 pessoas de fora.",
+     "estado": "decidido",
+     "decisoes": [
+      "D21",
+      "D57"
+     ]
+    },
+    {
+     "texto": "A amostragem de Shorts e de pessoas de fora só vale depois dos pilotos.",
+     "estado": "decidido",
+     "decisoes": [
+      "D22"
+     ]
+    },
+    {
+     "texto": "Ficha completa em cada Short da primeira semana, ou não.",
+     "estado": "a definir",
+     "decisoes": []
+    }
    ],
-   "exemplos": [], "paralelo_com": []},
-
-  {"n": 13, "id": "publicacao", "nome": "Publicação", "estado": "decidido", "decisoes": ["D41", "D47"], "aprovacao": false,
-   "quem": {"semana1": "você publica à mão em todas as plataformas", "depois": "Shorts no TikTok pela API; o longo continua à mão (integração na fase 6)"},
-   "ferramenta": "YouTube, TikTok e Instagram Reels", "entra": "vídeo aprovado, título, descrição com as fontes, thumb", "sai": "vídeo publicado",
-   "custo": "US$ 0", "tempo": "—",
-   "longo": "YouTube e TikTok (no TikTok, à mão pelo TikTok Studio na web).", "short": "YouTube Shorts, Instagram Reels e TikTok.",
+   "exemplos": [],
+   "paralelo_com": []
+  },
+  {
+   "n": 13,
+   "id": "publicacao",
+   "nome": "Publicação",
+   "estado": "decidido",
+   "decisoes": [
+    "D41",
+    "D47"
+   ],
+   "aprovacao": false,
+   "quem": {
+    "semana1": "você publica à mão em todas as plataformas",
+    "depois": "Shorts no TikTok pela API; o longo continua à mão (integração na fase 6)"
+   },
+   "ferramenta": "YouTube, TikTok e Instagram Reels",
+   "entra": "vídeo aprovado, título, descrição com as fontes, thumb",
+   "sai": "vídeo publicado",
+   "custo": "US$ 0",
+   "tempo": "—",
+   "longo": "YouTube e TikTok (no TikTok, à mão pelo TikTok Studio na web).",
+   "short": "YouTube Shorts, Instagram Reels e TikTok.",
    "notas": [
-    {"texto": "Depois da primeira semana: Shorts no TikTok pela API e o longo à mão.", "estado": "decidido", "decisoes": ["D47"]},
-    {"texto": "Faltam as regras de conformidade do Instagram (rótulo de IA, música, monetização).", "estado": "buraco", "decisoes": ["D41"]},
-    {"texto": "Calendário de publicação da semana: a definir com você.", "estado": "a definir", "decisoes": []}
+    {
+     "texto": "Depois da primeira semana: Shorts no TikTok pela API e o longo à mão.",
+     "estado": "decidido",
+     "decisoes": [
+      "D47"
+     ]
+    },
+    {
+     "texto": "Faltam as regras de conformidade do Instagram (rótulo de IA, música, monetização).",
+     "estado": "buraco",
+     "decisoes": [
+      "D41"
+     ]
+    },
+    {
+     "texto": "Calendário de publicação da semana: a definir com você.",
+     "estado": "a definir",
+     "decisoes": []
+    }
    ],
-   "exemplos": [], "paralelo_com": []},
-
-  {"n": 14, "id": "medicao", "nome": "Medição", "estado": "decidido", "decisoes": ["D21"], "aprovacao": false,
-   "quem": {"semana1": "você, nos painéis das plataformas", "depois": "esteira no OpenBot (fase 6)"},
-   "ferramenta": "painéis do YouTube, do TikTok e do Instagram", "entra": "vídeos publicados", "sai": "sinais para decidir o próximo passo (D57)",
-   "custo": "US$ 0", "tempo": "dias",
+   "exemplos": [],
+   "paralelo_com": []
+  },
+  {
+   "n": 14,
+   "id": "medicao",
+   "nome": "Medição",
+   "estado": "decidido",
+   "decisoes": [
+    "D21"
+   ],
+   "aprovacao": false,
+   "quem": {
+    "semana1": "você, nos painéis das plataformas",
+    "depois": "esteira no OpenBot (fase 6)"
+   },
+   "ferramenta": "painéis do YouTube, do TikTok e do Instagram",
+   "entra": "vídeos publicados",
+   "sai": "sinais para decidir o próximo passo (D57)",
+   "custo": "US$ 0",
+   "tempo": "dias",
    "longo": "Curva de retenção, retenção nos primeiros 30 s, pico de re-assistida na Viagem Impossível e CTR no Testar e comparar.",
    "short": "Swipe-away e retenção.",
    "notas": [
-    {"texto": "Os números servem de sinal, não de barreira: com poucos vídeos, variam demais.", "estado": "decidido", "decisoes": ["D21"]}
+    {
+     "texto": "Os números servem de sinal, não de barreira: com poucos vídeos, variam demais.",
+     "estado": "decidido",
+     "decisoes": [
+      "D21"
+     ]
+    }
    ],
-   "exemplos": [{"rotulo": "conta de custo", "caminho": "../2.7-custo/saida/custo.html"}], "paralelo_com": []}
+   "exemplos": [
+    {
+     "rotulo": "conta de custo",
+     "caminho": "../2.7-custo/saida/custo.html"
+    }
+   ],
+   "paralelo_com": []
+  }
  ],
- "semana": {"videos": [], "celulas": {}},
- "em_aberto": []
+ "semana": {
+  "videos": [
+   {
+    "id": "longo",
+    "nome": "Longo (16:9)"
+   },
+   {
+    "id": "s1",
+    "nome": "Short 1"
+   },
+   {
+    "id": "s2",
+    "nome": "Short 2"
+   },
+   {
+    "id": "s3",
+    "nome": "Short 3"
+   },
+   {
+    "id": "s4",
+    "nome": "Short 4"
+   },
+   {
+    "id": "s5",
+    "nome": "Short 5"
+   },
+   {
+    "id": "s6",
+    "nome": "Short 6"
+   },
+   {
+    "id": "s7",
+    "nome": "Short 7"
+   }
+  ],
+  "celulas": {
+   "s1:pesquisa": {
+    "estado": "a definir",
+    "texto": "depende de onde vêm os assuntos dos Shorts",
+    "decisoes": []
+   },
+   "s1:checagem": {
+    "estado": "a definir",
+    "texto": "depende de onde vêm os assuntos dos Shorts",
+    "decisoes": []
+   },
+   "s1:revisao": {
+    "estado": "a definir",
+    "texto": "ficha completa em cada Short, ou não",
+    "decisoes": []
+   },
+   "s1:publicacao": {
+    "estado": "buraco",
+    "texto": "faltam as regras de conformidade do Instagram (Reels)",
+    "decisoes": []
+   },
+   "s2:pesquisa": {
+    "estado": "a definir",
+    "texto": "depende de onde vêm os assuntos dos Shorts",
+    "decisoes": []
+   },
+   "s2:checagem": {
+    "estado": "a definir",
+    "texto": "depende de onde vêm os assuntos dos Shorts",
+    "decisoes": []
+   },
+   "s2:revisao": {
+    "estado": "a definir",
+    "texto": "ficha completa em cada Short, ou não",
+    "decisoes": []
+   },
+   "s2:publicacao": {
+    "estado": "buraco",
+    "texto": "faltam as regras de conformidade do Instagram (Reels)",
+    "decisoes": []
+   },
+   "s3:pesquisa": {
+    "estado": "a definir",
+    "texto": "depende de onde vêm os assuntos dos Shorts",
+    "decisoes": []
+   },
+   "s3:checagem": {
+    "estado": "a definir",
+    "texto": "depende de onde vêm os assuntos dos Shorts",
+    "decisoes": []
+   },
+   "s3:revisao": {
+    "estado": "a definir",
+    "texto": "ficha completa em cada Short, ou não",
+    "decisoes": []
+   },
+   "s3:publicacao": {
+    "estado": "buraco",
+    "texto": "faltam as regras de conformidade do Instagram (Reels)",
+    "decisoes": []
+   },
+   "s4:pesquisa": {
+    "estado": "a definir",
+    "texto": "depende de onde vêm os assuntos dos Shorts",
+    "decisoes": []
+   },
+   "s4:checagem": {
+    "estado": "a definir",
+    "texto": "depende de onde vêm os assuntos dos Shorts",
+    "decisoes": []
+   },
+   "s4:revisao": {
+    "estado": "a definir",
+    "texto": "ficha completa em cada Short, ou não",
+    "decisoes": []
+   },
+   "s4:publicacao": {
+    "estado": "buraco",
+    "texto": "faltam as regras de conformidade do Instagram (Reels)",
+    "decisoes": []
+   },
+   "s5:pesquisa": {
+    "estado": "a definir",
+    "texto": "depende de onde vêm os assuntos dos Shorts",
+    "decisoes": []
+   },
+   "s5:checagem": {
+    "estado": "a definir",
+    "texto": "depende de onde vêm os assuntos dos Shorts",
+    "decisoes": []
+   },
+   "s5:revisao": {
+    "estado": "a definir",
+    "texto": "ficha completa em cada Short, ou não",
+    "decisoes": []
+   },
+   "s5:publicacao": {
+    "estado": "buraco",
+    "texto": "faltam as regras de conformidade do Instagram (Reels)",
+    "decisoes": []
+   },
+   "s6:pesquisa": {
+    "estado": "a definir",
+    "texto": "depende de onde vêm os assuntos dos Shorts",
+    "decisoes": []
+   },
+   "s6:checagem": {
+    "estado": "a definir",
+    "texto": "depende de onde vêm os assuntos dos Shorts",
+    "decisoes": []
+   },
+   "s6:revisao": {
+    "estado": "a definir",
+    "texto": "ficha completa em cada Short, ou não",
+    "decisoes": []
+   },
+   "s6:publicacao": {
+    "estado": "buraco",
+    "texto": "faltam as regras de conformidade do Instagram (Reels)",
+    "decisoes": []
+   },
+   "s7:pesquisa": {
+    "estado": "a definir",
+    "texto": "depende de onde vêm os assuntos dos Shorts",
+    "decisoes": []
+   },
+   "s7:checagem": {
+    "estado": "a definir",
+    "texto": "depende de onde vêm os assuntos dos Shorts",
+    "decisoes": []
+   },
+   "s7:revisao": {
+    "estado": "a definir",
+    "texto": "ficha completa em cada Short, ou não",
+    "decisoes": []
+   },
+   "s7:publicacao": {
+    "estado": "buraco",
+    "texto": "faltam as regras de conformidade do Instagram (Reels)",
+    "decisoes": []
+   },
+   "longo:movimento": {
+    "estado": "buraco",
+    "texto": "fornecedor de clipes sem licença confirmada",
+    "decisoes": []
+   },
+   "s1:movimento": {
+    "estado": "buraco",
+    "texto": "fornecedor de clipes sem licença confirmada",
+    "decisoes": []
+   },
+   "s2:movimento": {
+    "estado": "buraco",
+    "texto": "fornecedor de clipes sem licença confirmada",
+    "decisoes": []
+   },
+   "s3:movimento": {
+    "estado": "buraco",
+    "texto": "fornecedor de clipes sem licença confirmada",
+    "decisoes": []
+   },
+   "s4:movimento": {
+    "estado": "buraco",
+    "texto": "fornecedor de clipes sem licença confirmada",
+    "decisoes": []
+   },
+   "s5:movimento": {
+    "estado": "buraco",
+    "texto": "fornecedor de clipes sem licença confirmada",
+    "decisoes": []
+   },
+   "s6:movimento": {
+    "estado": "buraco",
+    "texto": "fornecedor de clipes sem licença confirmada",
+    "decisoes": []
+   },
+   "s7:movimento": {
+    "estado": "buraco",
+    "texto": "fornecedor de clipes sem licença confirmada",
+    "decisoes": []
+   },
+   "longo:imagens": {
+    "estado": "buraco",
+    "texto": "falta a ferramenta do texto da thumb",
+    "decisoes": []
+   }
+  }
+ },
+ "em_aberto": [
+  "De onde vêm os assuntos dos 7 Shorts: 7 assuntos próprios (8 pautas, 8 dossiês e 8 checagens) ou tirados do longo (1 dossiê herdado).",
+  "Ficha \"Arrebatou?\" nos Shorts da primeira semana: completa em cada um, ou não.",
+  "Thumb do longo: o modelo da imagem e a ferramenta que compõe as 2 a 4 palavras.",
+  "Calendário de publicação da semana."
+ ]
 }
 </script>
 <script>
@@ -332,7 +975,47 @@ ul.notas li{padding:6px 0;border-top:1px solid var(--linha)}
     }
   }
 
-  function desenhar() { trilha(); painel(); }
+  const CURTO = {pauta: "Pauta", pesquisa: "Pesquisa", checagem: "Checagem", roteiro: "Roteiro", narracao: "Narração",
+    alinhamento: "Alinham.", imagens: "Imagens", movimento: "Movimento", som: "Som", textos: "Textos", render: "Render",
+    revisao: "Revisão", publicacao: "Publicação", medicao: "Medição"};
+
+  function semana() {
+    const s = document.getElementById("semana");
+    s.replaceChildren();
+    const c = D.custo;
+    const moeda = (v, casas) => v.toLocaleString("pt-BR", {minimumFractionDigits: casas, maximumFractionDigits: casas});
+    s.append(el("div", {class: "topo-semana"},
+      el("div", {class: "caixa"}, el("div", {text: "Primeira semana (D57)"}), el("b", {text: "1 longo + 7 Shorts"}), el("div", {class: "aviso", text: "tudo com material completo"})),
+      el("div", {class: "caixa"}, el("div", {text: "Custo estimado da semana"}), el("b", {text: "≈ US$ " + moeda(c.usd, 2) + " (R$ " + moeda(c.brl, 0) + ")"}),
+        el("div", {class: "aviso", text: "imagens US$ 3,85 · clipes US$ 8,00 (preço de referência) · voz no Starter atual (US$ 6/mês) · fonte: " + c.fonte})),
+      el("div", {class: "caixa"}, el("div", {text: "Calendário de publicação"}), el("b", {text: "a definir com você"}))));
+
+    const tabela = el("table", {class: "grade"});
+    const cab = el("tr", {}, el("th", {class: "vid", text: "Vídeo"}));
+    for (const e of D.etapas) cab.append(el("th", {title: e.nome, text: e.n + " " + CURTO[e.id]}));
+    tabela.append(el("thead", {}, cab));
+    const corpo = el("tbody");
+    for (const v of D.semana.videos) {
+      const tr = el("tr", {}, el("td", {class: "vid", text: v.nome}));
+      for (const e of D.etapas) {
+        const propria = D.semana.celulas[v.id + ":" + e.id];
+        const estado = propria ? propria.estado : e.estado;
+        const aprov = (e.id === "pauta") || (e.id === "revisao" && v.id === "longo");
+        const dica = e.nome + " — " + (propria ? propria.texto : rotulo[estado] + (e.decisoes.length ? " (" + e.decisoes.join(", ") + ")" : "")) +
+          (aprov ? " · aprovação sua" + (e.id === "pauta" ? " (uma só, para os 8)" : "") : "");
+        tr.append(el("td", {class: "cel" + (aprov ? " aprov" : ""), title: dica}, el("span", {class: "marca dot " + classe(estado)})));
+      }
+      corpo.append(tr);
+    }
+    tabela.append(corpo);
+    s.append(tabela, el("div", {class: "aviso", text: "Passe o mouse numa célula para ver o motivo. Borda amarela: aprovação sua (a pauta é aprovada uma vez só, para os 8)."}));
+
+    const ol = el("ol");
+    for (const t of D.em_aberto) ol.append(el("li", {text: t}));
+    s.append(el("div", {class: "em-aberto"}, el("h2", {text: "Em aberto (o mapa mostra como \"a definir\")"}), ol));
+  }
+
+  function desenhar() { trilha(); painel(); semana(); }
 
   function botoes(ids, aoEscolher) {
     for (const id of ids) document.getElementById(id).addEventListener("click", () => {
