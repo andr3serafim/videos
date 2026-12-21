@@ -41,5 +41,27 @@ class TestConteudoMapa(unittest.TestCase):
         self.assertIn("trecho citado", E["checagem"]["sai"])
 
 
+    # Respostas do usuário aos itens em aberto (D59 a D62)
+    def test_nada_mais_em_aberto(self):
+        self.assertEqual(D["em_aberto"], [])
+        for chave, cel in D["semana"]["celulas"].items():
+            self.assertNotEqual(cel["estado"], "a definir", chave)
+
+    def test_pauta_e_brainstorming_conjunto(self):
+        self.assertIn("D59", E["pauta"]["decisoes"])
+
+    def test_ficha_nos_shorts_decidida(self):
+        self.assertEqual(nota("revisao", "7 Shorts")["estado"], "decidido")
+        self.assertIn("D60", nota("revisao", "7 Shorts")["decisoes"])
+
+    def test_thumb_decidida(self):
+        for trecho in ("Thumb do longo", "palavras da thumb"):
+            self.assertIn("D61", nota("imagens", trecho)["decisoes"], trecho)
+        self.assertNotIn("longo:imagens", D["semana"]["celulas"])
+
+    def test_sem_calendario(self):
+        self.assertIn("D62", nota("publicacao", "assim que")["decisoes"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -127,7 +127,13 @@
     - **A semana:** a grade dos 8 vídeos da D57, com o custo de cerca de R$ 98.
 
     Os itens decididos trazem o número da decisão; os demais aparecem como proposta, buraco ou *a definir*. O amarelo marca só as suas aprovações. `lab/2.9-fluxo/conferir.py` (com `test_conferir.py`) reprova decisão inexistente, item decidido sem decisão, exemplo ausente e recurso de fora.
-  - **Em aberto, para o usuário:** (1) de onde vêm os assuntos dos 7 Shorts; (2) se a ficha "Arrebatou?" é completa em cada Short da primeira semana; (3) a thumb do longo (modelo da imagem e ferramenta do texto); (4) o calendário de publicação. **Buracos mostrados:** o método de pesquisa, o fornecedor de clipes com licença (D39), o texto da thumb e a conformidade do Instagram.
+  - **Os 4 pontos em aberto, decididos (21/12/2026):**
+    - D59: assuntos próprios nos Shorts (eventualmente um sai do longo), pautas por brainstorming do usuário com o Claude, e o vídeo 1, no dia 1, é o das formigas.
+    - D60: o usuário faz a ficha em cada Short; as pessoas de fora veem o longo e 2 Shorts.
+    - D61: thumb com imagem no Muse e texto por código no Remotion.
+    - D62: sem calendário, cada vídeo sai quando fica pronto.
+
+    O mapa foi atualizado e testado (22 testes). **Buracos que continuam:** o método de pesquisa, o fornecedor de clipes com licença (D39), o texto da thumb e a conformidade do Instagram.
 
 ## Fase 3 · Pilotos assistidos
 

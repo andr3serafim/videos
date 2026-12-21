@@ -105,21 +105,29 @@ table.grade{border-collapse:collapse;width:100%;table-layout:fixed;background:#f
    "estado": "decidido",
    "decisoes": [
     "D20",
-    "D22"
+    "D22",
+    "D59"
    ],
    "aprovacao": true,
    "quem": {
-    "semana1": "Claude neste repositório propõe; você aprova",
+    "semana1": "você e Claude, num brainstorming; às vezes você traz o assunto; você aprova",
     "depois": "esteira no OpenBot (a desenhar na fase 4); você aprova"
    },
    "ferramenta": "Claude (pela assinatura, D55)",
-   "entra": "ideias de tema",
+   "entra": "brainstorming conjunto e assuntos que você traz (o das formigas é o vídeo 1)",
    "sai": "lista da semana com o título-pergunta e o conceito da thumb de cada vídeo",
    "custo": "US$ 0",
    "tempo": "—",
    "longo": "Título no formato C: a pergunta que alguém digitaria, com a surpresa dentro (D20). Conceito da thumb com 2 a 4 palavras, em 2 a 3 versões para o Testar e comparar.",
    "short": "A pergunta que vai escrita na tela no primeiro frame (D8).",
    "notas": [
+    {
+     "texto": "Na primeira semana, os 7 Shorts têm assuntos próprios (eventualmente um sai do longo). O vídeo 1, publicado no dia 1, é o das formigas, assunto seu.",
+     "estado": "decidido",
+     "decisoes": [
+      "D59"
+     ]
+    },
     {
      "texto": "Você aprova a pauta e a embalagem juntas, uma vez por semana. Aprovar a pauta já é aprovar a promessa do vídeo.",
      "estado": "decidido",
@@ -157,7 +165,7 @@ table.grade{border-collapse:collapse;width:100%;table-layout:fixed;background:#f
    "custo": "US$ 0 (Claude pela assinatura)",
    "tempo": "sem medição",
    "longo": null,
-   "short": "A definir: depende de onde vêm os assuntos dos Shorts (próprios ou tirados do longo).",
+   "short": "Cada Short tem assunto próprio, então tem pesquisa e checagem próprias (D59).",
    "notas": [
     {
      "texto": "O método de pesquisa ainda não foi testado: fontes aceitas, profundidade e formato do dossiê.",
@@ -187,7 +195,7 @@ table.grade{border-collapse:collapse;width:100%;table-layout:fixed;background:#f
    "custo": "US$ 0",
    "tempo": "sem medição",
    "longo": null,
-   "short": "A definir, pelo mesmo motivo da pesquisa.",
+   "short": "Cada Short tem assunto próprio, então tem pesquisa e checagem próprias (D59).",
    "notas": [
     {
      "texto": "Na primeira semana você confere as fontes uma única vez, para calibrar a checagem. Não é uma aprovação recorrente.",
@@ -332,16 +340,19 @@ table.grade{border-collapse:collapse;width:100%;table-layout:fixed;background:#f
    "short": "De 15 a 20 cenas em 1152×2048.",
    "notas": [
     {
-     "texto": "Thumb do longo: uma cena da Viagem Impossível com um assunto grande, em 2 a 3 versões. Gerá-la no Muse é proposta: a D58 fala das imagens de produção, e você já cogitou outro modelo para a thumb.",
-     "estado": "proposta",
+     "texto": "Thumb do longo: uma cena da Viagem Impossível reenquadrada (um assunto grande), gerada no Muse em 2 a 3 versões para o Testar e comparar; cerca de US$ 0,03 por vídeo.",
+     "estado": "decidido",
      "decisoes": [
-      "D20"
+      "D20",
+      "D61"
      ]
     },
     {
-     "texto": "As 2 a 4 palavras da thumb não podem vir da imagem (a bíblia veta texto). Falta a ferramenta que compõe o texto da thumb.",
-     "estado": "buraco",
-     "decisoes": []
+     "texto": "As 2 a 4 palavras da thumb são compostas por código no Remotion, como quadro parado, com as fontes do gancho (a imagem continua sem texto). Falta testar na primeira produção.",
+     "estado": "decidido",
+     "decisoes": [
+      "D61"
+     ]
     },
     {
      "texto": "Capa dos Shorts: o primeiro frame, com a pergunta na tela, feito no Remotion.",
@@ -542,11 +553,12 @@ table.grade{border-collapse:collapse;width:100%;table-layout:fixed;background:#f
    "decisoes": [
     "D13",
     "D21",
-    "D57"
+    "D57",
+    "D60"
    ],
    "aprovacao": true,
    "quem": {
-    "semana1": "Claude revisa cada etapa; você faz o corte final do longo",
+    "semana1": "Claude revisa cada etapa; você faz o corte final do longo e a ficha de cada Short",
     "depois": "revisores da esteira; você faz o corte final do longo"
    },
    "ferramenta": "ficha \"Arrebatou?\"",
@@ -555,7 +567,7 @@ table.grade{border-collapse:collapse;width:100%;table-layout:fixed;background:#f
    "custo": "US$ 0",
    "tempo": "o tempo de assistir",
    "longo": "Você assiste de uma vez e preenche a ficha; de 2 a 3 pessoas de fora assistem por link privado. Aprovado: nenhum bloqueador, nenhum trecho \"pularia\" marcado por mais de uma pessoa e média 4 ou mais.",
-   "short": "A definir se cada um dos 7 Shorts passa pela ficha completa nesta primeira semana.",
+   "short": "Você preenche a ficha em cada Short, com o critério \"primeiro frame e primeiros 3 s\"; as pessoas de fora veem 2 dos 7.",
    "notas": [
     {
      "texto": "No longo, os critérios dos pilotos continuam valendo na primeira semana: ficha completa e de 2 a 3 pessoas de fora.",
@@ -566,16 +578,18 @@ table.grade{border-collapse:collapse;width:100%;table-layout:fixed;background:#f
      ]
     },
     {
+     "texto": "Nos 7 Shorts, você preenche a ficha em cada um (cerca de 2 min por Short); as 2 ou 3 pessoas de fora assistem ao longo e a 2 dos Shorts.",
+     "estado": "decidido",
+     "decisoes": [
+      "D60"
+     ]
+    },
+    {
      "texto": "A amostragem de Shorts e de pessoas de fora só vale depois dos pilotos.",
      "estado": "decidido",
      "decisoes": [
       "D22"
      ]
-    },
-    {
-     "texto": "Ficha completa em cada Short da primeira semana, ou não.",
-     "estado": "a definir",
-     "decisoes": []
     }
    ],
    "exemplos": [],
@@ -588,7 +602,8 @@ table.grade{border-collapse:collapse;width:100%;table-layout:fixed;background:#f
    "estado": "decidido",
    "decisoes": [
     "D41",
-    "D47"
+    "D47",
+    "D62"
    ],
    "aprovacao": false,
    "quem": {
@@ -604,6 +619,14 @@ table.grade{border-collapse:collapse;width:100%;table-layout:fixed;background:#f
    "short": "YouTube Shorts, Instagram Reels e TikTok.",
    "notas": [
     {
+     "texto": "Sem calendário: você publica cada vídeo assim que ele fica pronto e passa na ficha. O primeiro é o das formigas.",
+     "estado": "decidido",
+     "decisoes": [
+      "D62",
+      "D59"
+     ]
+    },
+    {
      "texto": "Depois da primeira semana: Shorts no TikTok pela API e o longo à mão.",
      "estado": "decidido",
      "decisoes": [
@@ -616,11 +639,6 @@ table.grade{border-collapse:collapse;width:100%;table-layout:fixed;background:#f
      "decisoes": [
       "D41"
      ]
-    },
-    {
-     "texto": "Calendário de publicação da semana: a definir com você.",
-     "estado": "a definir",
-     "decisoes": []
     }
    ],
    "exemplos": [],
@@ -700,39 +718,9 @@ table.grade{border-collapse:collapse;width:100%;table-layout:fixed;background:#f
    }
   ],
   "celulas": {
-   "s1:pesquisa": {
-    "estado": "a definir",
-    "texto": "depende de onde vêm os assuntos dos Shorts",
-    "decisoes": []
-   },
-   "s1:checagem": {
-    "estado": "a definir",
-    "texto": "depende de onde vêm os assuntos dos Shorts",
-    "decisoes": []
-   },
-   "s1:revisao": {
-    "estado": "a definir",
-    "texto": "ficha completa em cada Short, ou não",
-    "decisoes": []
-   },
    "s1:publicacao": {
     "estado": "buraco",
     "texto": "faltam as regras de conformidade do Instagram (Reels)",
-    "decisoes": []
-   },
-   "s2:pesquisa": {
-    "estado": "a definir",
-    "texto": "depende de onde vêm os assuntos dos Shorts",
-    "decisoes": []
-   },
-   "s2:checagem": {
-    "estado": "a definir",
-    "texto": "depende de onde vêm os assuntos dos Shorts",
-    "decisoes": []
-   },
-   "s2:revisao": {
-    "estado": "a definir",
-    "texto": "ficha completa em cada Short, ou não",
     "decisoes": []
    },
    "s2:publicacao": {
@@ -740,39 +728,9 @@ table.grade{border-collapse:collapse;width:100%;table-layout:fixed;background:#f
     "texto": "faltam as regras de conformidade do Instagram (Reels)",
     "decisoes": []
    },
-   "s3:pesquisa": {
-    "estado": "a definir",
-    "texto": "depende de onde vêm os assuntos dos Shorts",
-    "decisoes": []
-   },
-   "s3:checagem": {
-    "estado": "a definir",
-    "texto": "depende de onde vêm os assuntos dos Shorts",
-    "decisoes": []
-   },
-   "s3:revisao": {
-    "estado": "a definir",
-    "texto": "ficha completa em cada Short, ou não",
-    "decisoes": []
-   },
    "s3:publicacao": {
     "estado": "buraco",
     "texto": "faltam as regras de conformidade do Instagram (Reels)",
-    "decisoes": []
-   },
-   "s4:pesquisa": {
-    "estado": "a definir",
-    "texto": "depende de onde vêm os assuntos dos Shorts",
-    "decisoes": []
-   },
-   "s4:checagem": {
-    "estado": "a definir",
-    "texto": "depende de onde vêm os assuntos dos Shorts",
-    "decisoes": []
-   },
-   "s4:revisao": {
-    "estado": "a definir",
-    "texto": "ficha completa em cada Short, ou não",
     "decisoes": []
    },
    "s4:publicacao": {
@@ -780,59 +738,14 @@ table.grade{border-collapse:collapse;width:100%;table-layout:fixed;background:#f
     "texto": "faltam as regras de conformidade do Instagram (Reels)",
     "decisoes": []
    },
-   "s5:pesquisa": {
-    "estado": "a definir",
-    "texto": "depende de onde vêm os assuntos dos Shorts",
-    "decisoes": []
-   },
-   "s5:checagem": {
-    "estado": "a definir",
-    "texto": "depende de onde vêm os assuntos dos Shorts",
-    "decisoes": []
-   },
-   "s5:revisao": {
-    "estado": "a definir",
-    "texto": "ficha completa em cada Short, ou não",
-    "decisoes": []
-   },
    "s5:publicacao": {
     "estado": "buraco",
     "texto": "faltam as regras de conformidade do Instagram (Reels)",
     "decisoes": []
    },
-   "s6:pesquisa": {
-    "estado": "a definir",
-    "texto": "depende de onde vêm os assuntos dos Shorts",
-    "decisoes": []
-   },
-   "s6:checagem": {
-    "estado": "a definir",
-    "texto": "depende de onde vêm os assuntos dos Shorts",
-    "decisoes": []
-   },
-   "s6:revisao": {
-    "estado": "a definir",
-    "texto": "ficha completa em cada Short, ou não",
-    "decisoes": []
-   },
    "s6:publicacao": {
     "estado": "buraco",
     "texto": "faltam as regras de conformidade do Instagram (Reels)",
-    "decisoes": []
-   },
-   "s7:pesquisa": {
-    "estado": "a definir",
-    "texto": "depende de onde vêm os assuntos dos Shorts",
-    "decisoes": []
-   },
-   "s7:checagem": {
-    "estado": "a definir",
-    "texto": "depende de onde vêm os assuntos dos Shorts",
-    "decisoes": []
-   },
-   "s7:revisao": {
-    "estado": "a definir",
-    "texto": "ficha completa em cada Short, ou não",
     "decisoes": []
    },
    "s7:publicacao": {
@@ -878,11 +791,6 @@ table.grade{border-collapse:collapse;width:100%;table-layout:fixed;background:#f
    "s7:movimento": {
     "estado": "buraco",
     "texto": "fornecedor de clipes sem licença confirmada",
-    "decisoes": []
-   },
-   "longo:imagens": {
-    "estado": "buraco",
-    "texto": "falta a ferramenta do texto da thumb",
     "decisoes": []
    },
    "longo:som": {
@@ -943,12 +851,7 @@ table.grade{border-collapse:collapse;width:100%;table-layout:fixed;background:#f
    }
   }
  },
- "em_aberto": [
-  "De onde vêm os assuntos dos 7 Shorts: 7 assuntos próprios (8 pautas, 8 dossiês e 8 checagens) ou tirados do longo (1 dossiê herdado).",
-  "Ficha \"Arrebatou?\" nos Shorts da primeira semana: completa em cada um, ou não.",
-  "Thumb do longo: o modelo da imagem e a ferramenta que compõe as 2 a 4 palavras.",
-  "Calendário de publicação da semana."
- ]
+ "em_aberto": []
 }
 </script>
 <script>
@@ -1046,7 +949,7 @@ table.grade{border-collapse:collapse;width:100%;table-layout:fixed;background:#f
       el("div", {class: "caixa"}, el("div", {text: "Primeira semana (D57)"}), el("b", {text: "1 longo + 7 Shorts"}), el("div", {class: "aviso", text: "tudo com material completo"})),
       el("div", {class: "caixa"}, el("div", {text: "Custo estimado da semana"}), el("b", {text: "≈ US$ " + moeda(c.usd, 2) + " (R$ " + moeda(c.brl, 0) + ")"}),
         el("div", {class: "aviso", text: "imagens US$ 3,85 · clipes US$ 8,00 (preço de referência) · voz no Starter atual (US$ 6/mês) · fonte: " + c.fonte})),
-      el("div", {class: "caixa"}, el("div", {text: "Calendário de publicação"}), el("b", {text: "a definir com você"}))));
+      el("div", {class: "caixa"}, el("div", {text: "Publicação"}), el("b", {text: "assim que cada vídeo fica pronto"}), el("div", {class: "aviso", text: "sem calendário (D62); o vídeo 1 é o das formigas (D59)"}))));
 
     const tabela = el("table", {class: "grade"});
     const cab = el("tr", {}, el("th", {class: "vid", text: "Vídeo"}));
@@ -1070,6 +973,7 @@ table.grade{border-collapse:collapse;width:100%;table-layout:fixed;background:#f
 
     const ol = el("ol");
     for (const t of D.em_aberto) ol.append(el("li", {text: t}));
+    if (!D.em_aberto.length) ol.append(el("li", {text: "Nada em aberto: os quatro pontos foram decididos (D59 a D62). Os buracos marcados em vermelho continuam."}));
     s.append(el("div", {class: "em-aberto"}, el("h2", {text: "Em aberto (o mapa mostra como \"a definir\")"}), ol));
   }
 
