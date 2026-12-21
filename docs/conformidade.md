@@ -9,7 +9,7 @@
 - Rótulo de IA: só é obrigatório para conteúdo **realista**. Manter o visual estilizado (sem fotorrealismo). Se algum cenário parecer real, marcar "Sim".
 - **Nunca clonar a voz de outra pessoa.**
 - Originalidade: cada vídeo com analogia própria, arco narrativo e roteiro escrito do zero (evita a regra contra "conteúdo genérico, repetitivo ou de template").
-- Imagens só geradas por nós ou licenciadas. Música só da Biblioteca de Áudio do YouTube ou de um gerador com licença comercial paga. Nunca trechos de filmes, TV ou outros criadores. Fontes de letra só com licença comercial.
+- Imagens só geradas por nós ou licenciadas. Música e efeitos sonoros pela regra da D49: sintetizados por nós, Stable Audio 3.0 Small local (uso comercial registrado), ElevenLabs Music com créditos liberados ou Pixabay à mão; manifesto de licença por arquivo e nunca registrar faixas no Content ID. *(Revisto pela D49; antes: "só da Biblioteca de Áudio do YouTube ou de um gerador com licença comercial paga".)* Nunca trechos de filmes, TV ou outros criadores. Fontes de letra só com licença comercial.
 - Toda afirmação com fonte registrada no arquivo de pesquisa, conferida pelo agente de checagem e pelo revisor final. *(Revisto pela D23; antes: "conferida pelo revisor e pelo usuário". Ver [participacao-humana.md](participacao-humana.md).)*
 - Título e thumb nunca prometem algo que o vídeo não entrega.
 
