@@ -32,6 +32,14 @@ SHORT_REAPROVEITA = {"min": 1.25, "imagens": 0, "caracteres": 1_100, "clipes": 0
 REFAZ = {"imagem": 1.75, "voz": 1.5, "clipe": 2.5}  # multiplicadores de refação (op, da pesquisa)
 RENDER_S_POR_MIN = 538 / 7.9  # medido na 2.5 (RTX 2060): 68 s de render por minuto de vídeo
 SEMANAS_MES = 52 / 12
+BRL_POR_USD = 5.5  # câmbio de trabalho com IOF 3,5% e spread; dólar perto de R$ 5,0 em out/2026 (estimativa)
+SO_SHORTS = [  # (nome, imagens por Short, refação das imagens, clipes por Short, refação da voz)
+    ("Modelo atual (20 imagens, 1 clipe)", 20, 1.75, 1, 1.5),
+    ("Sem clipe gerado", 20, 1.75, 0, 1.5),
+    ("Sem clipe, refação menor", 20, 1.5, 0, 1.2),
+    ("Enxuto: 15 imagens, sem clipe, refação menor", 15, 1.5, 0, 1.2),
+    ("Enxuto + 1 clipe a cada 3 Shorts", 15, 1.5, 1 / 3, 1.2),
+]
 INI = (3.5 * SEMANAS_MES, 2 * 365 / 12)
 CENARIOS = [  # (nome, longos/mês, Shorts/mês, modelo de Short)
     ("Ritmo inicial da D12 (3,5 longos/semana + 2 Shorts/dia), Shorts com imagens próprias", *INI, SHORT),
@@ -117,6 +125,25 @@ def tabelas():
     add("| Som-marca por código (medido) | ~1 s | ~1 s |")
     add("| Imagens em lote (Batch) | até 24 h (alvo do Google; em geral bem menos); expira sem resultado após 48 h | idem |")
     add("| Narração e clipes | minutos, sem medição | minutos |")
+
+    # Início só com Shorts dentro do teto do usuário (D54), 21/12/2026
+    add("\n### Início só com Shorts, 30 por mês (1 por dia), em US$ e R$\n")
+    add(f"Câmbio de trabalho: R$ {br(BRL_POR_USD, 2)} por US$, já com IOF de 3,5% e spread (estimativa; a fatura mostra o real). "
+        "Imagens em 2K, que é o nível que cobre o Full HD (o 1K fica abaixo). Teto do usuário: R$ 150 por mês (D54).\n")
+    add("| Cenário | Imagens/Short | Refação img | Clipe | Caracteres/mês | Imagens | Clipes | Voz | Total US$ | Total R$ |")
+    add("|---|---|---|---|---|---|---|---|---|---|")
+    p_lote = IMAGEM_2K["Nano Banana 3, lote (Batch)"]
+    clipe = 5 * REFAZ["clipe"] * PIXVERSE_720P_S
+    for nome, imgs, rimg, clipes, rvoz in SO_SHORTS:
+        img = 30 * imgs * rimg * p_lote
+        cl = 30 * clipes * clipe
+        car = 30 * SHORT["caracteres"] * rvoz
+        voz = 6 if car <= CONTA_ATUAL else 22  # Starter atual, ou Creator
+        tot = img + cl + voz
+        add(f"| {nome} | {imgs} | {br(rimg, 2)}× | {br(clipes, 2)} | {br(car)} | {br(img, 2)} | {br(cl, 2)} | {voz} | "
+            f"{br(tot, 2)} | **{br(tot * BRL_POR_USD)}** |")
+    add("\nVoz: US$ 6 se couber nos 40 mil caracteres do Starter atual (preço de lista, a confirmar na conta); senão, Creator (US$ 22). "
+        "Fora da conta: o custo do Claude no OpenBot.")
     return "\n".join(linhas)
 
 
