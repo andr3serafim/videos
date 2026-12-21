@@ -475,3 +475,22 @@ Reverificação da seção 7 nas páginas oficiais, agora com as plataformas da 
 
 [elapi]: https://elevenlabs.io/pricing/api
 [pvprice]: https://docs.platform.pixverse.ai/pixverse-api-pricing-2394995m0.md
+
+### Termos de uso dos fornecedores de imagem (2.7, verificado em 21/12/2026)
+
+Não é parecer jurídico. (lit) = texto lido na página; (res) = só num resumo da página, ainda sem leitura literal.
+
+- (lit) **Gemini API, termos adicionais** ([termos][gterms]; `ai.google.dev/gemini-api/terms` redireciona para lá; "Effective March 23, 2026"). Seção de idade: o desenvolvedor precisa ter 18 anos ou mais, e não pode usar os serviços como parte de um site, aplicativo ou outro serviço ("API Clients") "directed towards or is likely to be accessed by individuals under the age of 18". Os serviços são para uso profissional ou de negócio, não de consumidor. O Google não reivindica a posse do conteúdo gerado, e quem usa responde pelo uso. Nos serviços sem cobrança, o Google usa o que é enviado para melhorar produtos e pode haver revisão humana; nos pagos (projeto do Cloud com faturamento ativo), não usa os prompts nem as respostas para isso.
+- (res) **Vertex AI** (termos específicos do Google Cloud, [service terms][gcloud], seção 20(d)): segundo o resumo, tem a mesma regra de menores de 18. Ou seja, trocar a Gemini API pela Vertex não muda o ponto. Conferir a redação literal antes de usar este fato.
+- (lit) **Política de uso proibido de IA generativa do Google** ([política][gpup], "Last Modified: December 17, 2024"): menores só aparecem na proibição de abuso sexual infantil. Não há dever geral de rotular imagem gerada; proíbe-se enganar (fingir autoria só humana, imitar pessoa). **Uma versão nova entra em vigor em 5/1/2027 e não foi lida**: reverificar antes de produzir.
+- (lit) **Lote (Batch) da Gemini API** ([lote][gbatch]): a geração de imagens do Nano Banana roda no lote ("Generating images in batch"). Prazo-alvo de 24 h, "in majority of cases, it is much quicker". **Um trabalho pendente ou rodando por mais de 48 h expira sem resultado**, então a esteira precisa reenviar o que expirar. Preço de 50% do padrão. Arquivo de entrada de até 2 GB.
+- (lit) **FLUX (Black Forest Labs), termos de desenvolvedor** ([dev terms][bfldev], revistos em 4/8/2026): a saída é nossa e pode ter uso comercial (4(b)). Sem idade mínima numérica (basta capacidade de contratar). **Sem regra contra produto voltado a menores**; a 6(k) proíbe só *enviar* imagens ou dados de menores de 18, o que não nos afeta (figura estilizada e sem rosto). Não se pode remover a marca de procedência (C2PA) nem dizer que a imagem é feita por humano. A [política de uso][bflup] (4/8/2026) proíbe retratar menores de modo sexual, violento ou nocivo e não exige rótulo além de não enganar.
+
+**Leitura da regra de menores do Google (opinião, a decidir pelo usuário):** o "API Client" é o software que chama a API, ou seja, a nossa esteira, que só o operador usa. O público vê arquivos de vídeo prontos no YouTube e no TikTok, sem contato com a API. Nessa leitura, o Nano Banana 3 serve. A leitura cautelosa trata o canal, que tem adolescentes no público (D3), como um serviço "likely to be accessed" por menores, e aí o Google ficaria vetado. O FLUX não tem essa regra.
+
+[gterms]: https://aistudio.google.com/docs/terms
+[gcloud]: https://cloud.google.com/terms/service-terms
+[gpup]: https://policies.google.com/terms/generative-ai/use-policy
+[gbatch]: https://aistudio.google.com/docs/batch-api
+[bfldev]: https://bfl.ai/legal/developer-terms-of-service
+[bflup]: https://bfl.ai/legal/usage-policy

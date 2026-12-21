@@ -115,7 +115,7 @@ def tabelas():
         f"{br(SHORT['min'] * RENDER_S_POR_MIN / 60, 1)} min |")
     add("| Trilha e efeitos no Stable Audio (medido na 2.6) | ~1 min (carga do modelo) + segundos | idem |")
     add("| Som-marca por código (medido) | ~1 s | ~1 s |")
-    add("| Imagens em lote (Batch) | até a fila do lote terminar (prazo do Google a confirmar) | idem |")
+    add("| Imagens em lote (Batch) | até 24 h (alvo do Google; em geral bem menos); expira sem resultado após 48 h | idem |")
     add("| Narração e clipes | minutos, sem medição | minutos |")
     return "\n".join(linhas)
 
