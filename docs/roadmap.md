@@ -2,7 +2,7 @@
 
 > Legenda: ✅ concluído · 🟡 pendente (teste ou aprovação formal) · ⏳ não iniciado · ⏭️ pulado · ← *estamos aqui*
 > Regra: **um passo de cada vez, sem pular etapas** (ver [contexto.md](contexto.md)).
-> Última atualização: 18/12/2026.
+> Última atualização: 21/12/2026.
 
 ---
 
