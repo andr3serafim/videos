@@ -61,7 +61,7 @@
   - **Bio do TikTok (D29, revisa a da D28):**
     > O mundo é complicado. Entender não precisa ser. YouTube @comoassimexplicaa
 
-## Fase 2 · Laboratório de ferramentas (pilha enxuta da D30) ✅ exceto a 2.8 (logo e banner), que espera o parecer do INPI (D25)
+## Fase 2 · Laboratório de ferramentas (pilha enxuta da D30) (pendentes: a 2.2, ainda marcada 🟡, e a 2.8, que espera o parecer do INPI, D25)
 
 > Como o usuário quer trabalhar (18/12/2026): testar a pilha enxuta e, quando uma ferramenta não atender à régua de qualidade, testar outras até encontrar as que se enquadram.
 
