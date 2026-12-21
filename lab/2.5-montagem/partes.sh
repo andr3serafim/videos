@@ -11,7 +11,7 @@ FF=$(ls -d "$LOCALAPPDATA"/Microsoft/WinGet/Packages/Gyan.FFmpeg*/*/bin/ffmpeg.e
 ini=$(date +%s)
 for ((i = 0; i < N; i++)); do
   a=$((TOTAL * i / N)); b=$((TOTAL * (i + 1) / N - 1))
-  (cd "$R" && npx remotion render VideoLongo "$S/parte$i.mp4" --frames=$a-$b --muted --concurrency=12 --log=error)
+  (cd "$R" && npx remotion render VideoLongo "$S/parte$i.mp4" --frames=$a-$b --muted --color-space=bt709 --crf=18 --concurrency=12 --log=error)
   echo "file 'parte$i.mp4'" >> "$S/partes.txt"
 done
 meio=$(date +%s)

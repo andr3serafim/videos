@@ -7,10 +7,12 @@ Teste de ponta a ponta do vídeo longo (7,9 min) no Remotion, sem créditos. Qua
 - Narração normalizada antes do render (ffmpeg `loudnorm`, duas passadas, −14 LUFS, estéreo 48 kHz): `public/longo/narracao-14lufs.wav` (fora do git).
 - `partes.sh N`: render em N partes sem som, junção sem reencodar e o som inteiro por cima.
 
-Render inteiro:
+Render do arquivo final (D48: render inteiro, BT.709, CRF 18):
 
 ```
-npx remotion render VideoLongo saida/longo.mp4 --color-space=bt709 --concurrency=12
+npx remotion render VideoLongo saida/longo.mp4 --color-space=bt709 --crf=18 --concurrency=12
 ```
+
+O `partes.sh` fica só para refazer um trecho; no teste, não ganhou tempo.
 
 Os vídeos ficam em `saida/` (fora do git).
