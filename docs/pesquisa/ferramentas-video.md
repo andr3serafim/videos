@@ -495,3 +495,16 @@ Não é parecer jurídico. (lit) = texto lido na página; (res) = só num resumo
 [bfldev]: https://bfl.ai/legal/developer-terms-of-service
 [bflup]: https://bfl.ai/legal/usage-policy
 [bflsite]: https://bfl.ai/legal/terms-of-service
+
+### Nano Banana 3 fora do Google: DaVinci e revendedores (2.7, verificado em 21/12/2026)
+
+- (lit) **DaVinci AI, termos** ([termos][dvterms], em vigor desde 22/10/2026; HubX, Turquia): a 5.9 diz que o app é "for personal, entertainment, and creative purposes only" e não é feito para uso de negócio ou profissional, por conta e risco de quem usar. A 5.2 proíbe "automated systems, bots" para acessar o app. A 4.3 proíbe explorar o app comercialmente. A saída não é reivindicada pelo DaVinci (11.5). Idade mínima de 18 anos (1.2). A 6.1 repassa as restrições dos serviços de terceiros, sem citar o Google. Pagamentos não reembolsáveis (12.8), renovação automática (12.4), e os créditos do plano voltam ao teto a cada período (12.4).
+- (lit) **DaVinci AI, preços** ([planos][dvprice]): créditos por mês: Pro 2.200, Max 4.500, Ultimate 6.500, Criador 11.500. Sem login, a página mostrou US$ 0 em todos os planos, então o preço não foi lido. Para empatar com o lote do Google (US$ 0,0252 por imagem 2K ÷ 19 créditos ≈ US$ 0,0013 por crédito), o plano Criador teria de custar menos de cerca de US$ 15 por mês; e ele dá só cerca de 605 imagens 2K por mês, contra cerca de 4.250 no ritmo inicial da D12 (2.120 com Shorts reaproveitando). Nano Banana 3 custa 13 créditos em 1K e **19 em 2K** (lido no conector, sem gasto).
+- (lit) **Revendedores do Nano Banana 3** (páginas oficiais de cada um): kie.ai cobra US$ 0,02 (1K) e **0,03 (2K)** por imagem, sem lote ([kie][kie]); a OpenRouter cobra por token o mesmo que o Google no modo padrão, US$ 30 por milhão de tokens de imagem gerada, sem lote para o NB3 ([openrouter][or]); a fal cobra por token, com preço próprio ([fal][fal]); a Replicate não mostra o valor ([replicate][rep]). **Nenhum fica abaixo do lote do próprio Google (US$ 0,0252 em 2K).** Nenhum desses revendedores cita os termos do Google na página do modelo, e os termos próprios deles não foram lidos. Opinião, não verificada: um revendedor na frente do Google provavelmente não afasta a regra de menores do Google.
+
+[dvterms]: https://davinci.ai/terms
+[dvprice]: https://davinci.ai/app/pricing
+[kie]: https://kie.ai/nano-banana-3
+[or]: https://openrouter.ai/google/gemini-nano-banana-3
+[fal]: https://fal.ai/models/google/nano-banana-3
+[rep]: https://replicate.com/google/nano-banana-3
