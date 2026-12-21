@@ -1,0 +1,38 @@
+{
+ "defaults": {
+  "output_format": "png",
+  "references": [
+   "refs/n2-ampla.jpg",
+   "refs/eiffel-mundo.jpg"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "iceberg-n2",
+   "prompt": "Wide scene: a vast Arctic sea on a calm overcast morning, a huge iceberg in the middle distance, camera at water level in split view showing the small top above and the much larger mass below. The tiny figure stands on a small ice floe in the foreground.\nA tiny simple neutral human figure (faceless, no hair, no clothing details, plain light-grey body) is in the scene for scale, with a small map-pin 'you are here' marker floating above its head.\nA single thin line tracing the waterline around the iceberg, drawn in electric-yellow (#FFD400): it is the ONLY yellow in the image.\nSTYLE 'ink over realistic light': every form keeps crisp black ink contour lines and cross-hatching, but materials and light are rendered believably underneath: real depth, volumetric light shafts, strong atmospheric perspective and shallow depth of field. Muted palette: ink black, off-white, cold blues and greys. Paper texture still faintly visible in the highlights. It must read as a premium illustrated film frame, never as a photograph.\nSun and light in neutral white tones, no yellow or orange anywhere else. No text, no letters, no labels. Original composition, no reference to famous artworks, logos or recognizable people.\nMatch the ink line, paper texture and lighting style of @Image1.",
+   "size": "2048x1152",
+   "n": 4,
+   "references": [
+    "refs/eiffel-mundo.jpg"
+   ]
+  },
+  {
+   "id": "formigas-q01",
+   "prompt": "Extreme low macro view right at the surface of a wooden kitchen table, eye level with ants. In the sharp foreground lies one clearly dead ant on its back, belly up, its six legs curled up toward the body, lifeless. In the blurred background another ant approaches across the wood grain. A home interior softly out of focus behind, soft window light. Every ant is anatomically accurate: small brown worker ant with three body parts (head, thorax, gaster), a thin waist with a single node, exactly six legs all attached to the thorax, elbowed antennae, small dark eyes, no cartoon eyes, no face. No yellow anywhere in the image. STYLE 'ink over realistic light': every form keeps crisp black ink contour lines and cross-hatching, but materials and light are rendered believably underneath: real depth, volumetric light shafts, strong atmospheric perspective and shallow depth of field. Muted palette: ink black, off-white, cold blues and greys, with the wood and ants in desaturated browns. Paper texture still faintly visible in the highlights. It must read as a premium illustrated film frame, never as a photograph. Sun and light in neutral white tones. No text, no letters, no labels. Original composition, no reference to famous artworks, logos or recognizable people. No blood, no gore. Match the ink line, paper texture and lighting style of @Image1 and @Image2.",
+   "size": "1152x2048",
+   "n": 3
+  },
+  {
+   "id": "formigas-q05",
+   "prompt": "Extreme close-up of an ant's head in three-quarter view, its two elbowed antennae raised and tapping the air, fine sensory hairs on the antennae visible. The tiny figure stands on the table in front of the head, looking up. A tiny simple neutral human figure (faceless, no hair, no clothing details, plain light-grey body) is in the scene for scale, with a small map-pin 'you are here' marker floating above its head. Every ant is anatomically accurate: small brown worker ant with three body parts (head, thorax, gaster), a thin waist with a single node, exactly six legs all attached to the thorax, elbowed antennae, small dark eyes, no cartoon eyes, no face. No yellow anywhere in the image. STYLE 'ink over realistic light': every form keeps crisp black ink contour lines and cross-hatching, but materials and light are rendered believably underneath: real depth, volumetric light shafts, strong atmospheric perspective and shallow depth of field. Muted palette: ink black, off-white, cold blues and greys, with the wood and ants in desaturated browns. Paper texture still faintly visible in the highlights. It must read as a premium illustrated film frame, never as a photograph. Sun and light in neutral white tones. No text, no letters, no labels. Original composition, no reference to famous artworks, logos or recognizable people. No blood, no gore. Match the ink line, paper texture and lighting style of @Image1 and @Image2.",
+   "size": "1152x2048",
+   "n": 2
+  },
+  {
+   "id": "formigas-q13",
+   "prompt": "A long line of ants marching single file across the kitchen floor tiles, coming from a dark crack at the base of the wall in the distance toward the viewer, strong deep perspective, the line gently curving. Every ant is anatomically accurate: small brown worker ant with three body parts (head, thorax, gaster), a thin waist with a single node, exactly six legs all attached to the thorax, elbowed antennae, small dark eyes, no cartoon eyes, no face. No yellow anywhere in the image. STYLE 'ink over realistic light': every form keeps crisp black ink contour lines and cross-hatching, but materials and light are rendered believably underneath: real depth, volumetric light shafts, strong atmospheric perspective and shallow depth of field. Muted palette: ink black, off-white, cold blues and greys, with the wood and ants in desaturated browns. Paper texture still faintly visible in the highlights. It must read as a premium illustrated film frame, never as a photograph. Sun and light in neutral white tones. No text, no letters, no labels. Original composition, no reference to famous artworks, logos or recognizable people. No blood, no gore. Match the ink line, paper texture and lighting style of @Image1 and @Image2.",
+   "size": "1152x2048",
+   "n": 3
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "defaults": {
+  "size": "1080x1920",
+  "n": 1,
+  "output_format": "png",
+  "style_suffix": "drawn in electric-yellow (#FFD400): it is the ONLY yellow in the image.\nSTYLE 'ink over realistic light': every form keeps crisp black ink contour lines and cross-hatching, but materials and light are rendered believably underneath: real depth, volumetric light shafts, strong atmospheric perspective and shallow depth of field. Muted palette: ink black, off-white, cold blues and greys. Paper texture still faintly visible in the highlights. It must read as a premium illustrated film frame, never as a photograph.\nSun and light in neutral white tones, no yellow or orange anywhere else. No text, no letters, no labels. Original composition, no reference to famous artworks, logos or recognizable people.\nMatch the ink line, paper and lighting style of @Image1 and @Image2.",
+  "references": [
+   "../../2.2-arte/saida/r5/n2-ampla.jpg",
+   "../../2.2-arte/saida/r4/eiffel-mundo.jpg"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "short-formigas-01",
+   "prompt": "[CENA 1: cena do roteiro]\nA tiny simple neutral human figure (faceless, no hair, no clothing details, plain light-grey body) is in the scene for scale, with a small map-pin 'you are here' marker floating above its head.\n[RESPOSTA 1]",
+   "n": 1
+  },
+  {
+   "id": "short-formigas-02",
+   "prompt": "[CENA 2: cena do roteiro]\nA tiny simple neutral human figure (faceless, no hair, no clothing details, plain light-grey body) is in the scene for scale, with a small map-pin 'you are here' marker floating above its head.\n[RESPOSTA 2]",
+   "n": 1
+  },
+  {
+   "id": "short-formigas-03",
+   "prompt": "[CENA 3: cena do roteiro]\nA tiny simple neutral human figure (faceless, no hair, no clothing details, plain light-grey body) is in the scene for scale, with a small map-pin 'you are here' marker floating above its head.\n[RESPOSTA 3]",
+   "n": 1
+  },
+  {
+   "id": "short-formigas-04",
+   "prompt": "[CENA 4: cena do roteiro]\nA tiny simple neutral human figure (faceless, no hair, no clothing details, plain light-grey body) is in the scene for scale, with a small map-pin 'you are here' marker floating above its head.\n[RESPOSTA 4]",
+   "n": 1
+  },
+  {
+   "id": "short-formigas-05",
+   "prompt": "[CENA 5: cena do roteiro]\nA tiny simple neutral human figure (faceless, no hair, no clothing details, plain light-grey body) is in the scene for scale, with a small map-pin 'you are here' marker floating above its head.\n[RESPOSTA 5]",
+   "n": 1
+  },
+  {
+   "id": "short-formigas-06",
+   "prompt": "[CENA 6: cena do roteiro]\nA tiny simple neutral human figure (faceless, no hair, no clothing details, plain light-grey body) is in the scene for scale, with a small map-pin 'you are here' marker floating above its head.\n[RESPOSTA 6]",
+   "n": 1
+  },
+  {
+   "id": "short-formigas-07",
+   "prompt": "[CENA 7: cena do roteiro]\nA tiny simple neutral human figure (faceless, no hair, no clothing details, plain light-grey body) is in the scene for scale, with a small map-pin 'you are here' marker floating above its head.\n[RESPOSTA 7]",
+   "n": 1
+  },
+  {
+   "id": "short-formigas-08",
+   "prompt": "[CENA 8: cena do roteiro]\nA tiny simple neutral human figure (faceless, no hair, no clothing details, plain light-grey body) is in the scene for scale, with a small map-pin 'you are here' marker floating above its head.\n[RESPOSTA 8]",
+   "n": 1
+  },
+  {
+   "id": "short-formigas-09",
+   "prompt": "[CENA 9: cena do roteiro]\nA tiny simple neutral human figure (faceless, no hair, no clothing details, plain light-grey body) is in the scene for scale, with a small map-pin 'you are here' marker floating above its head.\n[RESPOSTA 9]",
+   "n": 1
+  },
+  {
+   "id": "short-formigas-10",
+   "prompt": "[CENA 10: cena do roteiro]\nA tiny simple neutral human figure (faceless, no hair, no clothing details, plain light-grey body) is in the scene for scale, with a small map-pin 'you are here' marker floating above its head.\n[RESPOSTA 10]",
+   "n": 1
+  },
+  {
+   "id": "short-formigas-11",
+   "prompt": "[CENA 11: cena do roteiro]\nA tiny simple neutral human figure (faceless, no hair, no clothing details, plain light-grey body) is in the scene for scale, with a small map-pin 'you are here' marker floating above its head.\n[RESPOSTA 11]",
+   "n": 1
+  },
+  {
+   "id": "short-formigas-12",
+   "prompt": "[CENA 12: cena do roteiro]\nA tiny simple neutral human figure (faceless, no hair, no clothing details, plain light-grey body) is in the scene for scale, with a small map-pin 'you are here' marker floating above its head.\n[RESPOSTA 12]",
+   "n": 1
+  },
+  {
+   "id": "short-formigas-13",
+   "prompt": "[CENA 13: cena do roteiro]\nA tiny simple neutral human figure (faceless, no hair, no clothing details, plain light-grey body) is in the scene for scale, with a small map-pin 'you are here' marker floating above its head.\n[RESPOSTA 13]",
+   "n": 1
+  },
+  {
+   "id": "short-formigas-14",
+   "prompt": "[CENA 14: cena do roteiro]\nA tiny simple neutral human figure (faceless, no hair, no clothing details, plain light-grey body) is in the scene for scale, with a small map-pin 'you are here' marker floating above its head.\n[RESPOSTA 14]",
+   "n": 1
+  },
+  {
+   "id": "short-formigas-15",
+   "prompt": "[CENA 15: cena do roteiro]\nA tiny simple neutral human figure (faceless, no hair, no clothing details, plain light-grey body) is in the scene for scale, with a small map-pin 'you are here' marker floating above its head.\n[RESPOSTA 15]",
+   "n": 1
+  }
+ ]
+}
