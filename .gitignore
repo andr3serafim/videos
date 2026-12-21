@@ -27,3 +27,7 @@ lab/2.3-movimento/depthflow/env/
 
 # Stable Audio 3 (2.6): ambiente isolado (uv, Python 3.12, PyTorch CUDA, caches e modelos)
 lab/2.6-som/env/
+
+# 2.7: teste do Muse (imagens geradas e referências derivadas das do DaVinci, fora do git)
+lab/2.7-custo/muse/saida/
+lab/2.7-custo/muse/refs/
