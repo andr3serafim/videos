@@ -144,7 +144,37 @@ def tabelas():
             f"{br(tot, 2)} | **{br(tot * BRL_POR_USD)}** |")
     add("\nVoz: US$ 6 se couber nos 40 mil caracteres do Starter atual (preço de lista, a confirmar na conta); senão, Creator (US$ 22). "
         "Fora da conta: o custo do Claude no OpenBot.")
+
+    # Ritmo inicial pedido pelo usuário em 21/12/2026: 1 Short por dia + 1 longo por semana, imagens no Muse (fal)
+    add("\n### Ritmo inicial novo: 1 Short por dia + 1 longo por semana, imagens no Muse Image 2 (fal), em US$ e R$\n")
+    add(f"Por mês: {br(SHORTS_MES, 1)} Shorts e {br(LONGOS_MES, 1)} longos. Muse a US$ {br(MUSE, 2)} por imagem (fal, 21/12/2026). "
+        "Shorts enxutos (15 imagens, 1.100 caracteres, refação de voz 1,2×); longos de 80 imagens e 9 mil caracteres "
+        "(refação de voz 1,5×). Teto do usuário: R$ 150 por mês (D54).\n")
+    add("| Cenário | Imagens | Clipes | Caracteres/mês | Voz | Total US$ | Total R$ |")
+    add("|---|---|---|---|---|---|---|")
+    for nome, clipes_longo, short_imgs, rimg_longo in RITMO_NOVO:
+        img = LONGOS_MES * LONGO["imagens"] * rimg_longo * MUSE + SHORTS_MES * short_imgs * 1.5 * MUSE
+        cl = LONGOS_MES * clipes_longo * 5 * REFAZ["clipe"] * PIXVERSE_720P_S
+        car = LONGOS_MES * LONGO["caracteres"] * REFAZ["voz"] + SHORTS_MES * SHORT["caracteres"] * 1.2
+        voz = 6 if car <= CONTA_ATUAL else 22
+        tot = img + cl + voz
+        add(f"| {nome} | {br(img, 2)} | {br(cl, 2)} | {br(car)} | {voz} | {br(tot, 2)} | **{br(tot * BRL_POR_USD)}** |")
+    add("\nVoz: um longo por semana sozinho já pede cerca de 58 mil caracteres por mês, acima dos 40 mil do Starter atual; "
+        "o Creator (US$ 22) cobre nas duas leituras. Clipes: preço da PixVerse só como referência (licença da API em aberto, D39). "
+        "Fora da conta: o Claude (assinatura, D55).")
     return "\n".join(linhas)
+
+
+MUSE = 0.01  # Muse Image 2 na fal, US$ por imagem, preço fixo (MCP da fal, 21/12/2026)
+SHORTS_MES = 365 / 12
+LONGOS_MES = SEMANAS_MES
+RITMO_NOVO = [  # (nome, clipes por longo, imagens próprias por Short, refação das imagens do longo)
+    ("Completo: longo com 2 clipes, Shorts com imagens próprias", 2, 15, 1.75),
+    ("Sem clipes, Shorts com imagens próprias", 0, 15, 1.75),
+    ("Sem clipes, Shorts reaproveitando o longo (D53)", 0, 0, 1.75),
+    ("Sem clipes, Shorts reaproveitando, refação 1,5× (medida no teste do Muse: 8 de 12)", 0, 0, 1.5),
+    ("Sem clipes, Shorts reaproveitando, refação 1,3× (palpite, medir nos pilotos)", 0, 0, 1.3),
+]
 
 
 if __name__ == "__main__":
