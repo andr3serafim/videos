@@ -61,7 +61,7 @@
   - **Bio do TikTok (D29, revisa a da D28):**
     > O mundo é complicado. Entender não precisa ser. YouTube @comoassimexplicaa
 
-## Fase 2 · Laboratório de ferramentas ← *estamos aqui* (pilha enxuta da D30)
+## Fase 2 · Laboratório de ferramentas (pilha enxuta da D30) ✅ exceto a 2.8 (logo e banner), que espera o parecer do INPI (D25)
 
 > Como o usuário quer trabalhar (18/12/2026): testar a pilha enxuta e, quando uma ferramenta não atender à régua de qualidade, testar outras até encontrar as que se enquadram.
 
@@ -121,8 +121,8 @@
   - **Teste do Muse Image 2 na fal (21/12/2026), feito. Veredito do usuário: "Muse passou"** (por isso o FLUX não roda). Confirmado depois como fornecedor (D58): antes de gastar, conferi pelo MCP o schema (tamanho exato, data URL, até 10 imagens por pedido) e o preço (US$ 0,01 fixo por imagem, sem variar com o tamanho). Resultado: **12 de 12 imagens em 4 pedidos, US$ 0,12**, de 22 a 50 s por cena, nos tamanhos pedidos; o histórico da fal mostra só esses 4 pedidos, todos com status 200 (o saldo não aparece no MCP: conferir no painel da fal). Comparação lado a lado em `lab/2.7-custo/muse/saida/comparacao-fal.html`, fora do git. Minha leitura: estilo nanquim forte nas 4 cenas, mais "desenhado" que o Nano Banana 3; a fila do q13 segue o prompt melhor que o NB3; pouca variação entre as versões. Pontos fracos: no iceberg, a massa submersa é maior que o topo, mas **topo e base não se ligam** (o topo está no horizonte e a base começa na linha de corte, perto da câmera), a linha amarela é uma reta na base e todas as versões têm uma borda de papel nas margens; o q05 veio com a formiga quase inteira em vez do close na cabeça (anatomia ok); no q01, a formiga "morta" convence menos e o gáster saiu dourado. **Contagem em três faixas:** 3 sem ressalva (q13), 6 com ressalva de composição (iceberg 4, q05 2), 3 dependendo do usuário (q01). O piso estrito é 3 de 12, e o iceberg decide se passa do critério de 8. Minha opinião: o iceberg não serve como está, e o q05, o q13 e o q01 servem, o que dá 8, no limite. **Procedência (ponto 2b):** os PNGs da fal trazem um manifesto C2PA (bloco `caBX`) e um `iTXt`, que o render não carrega para o vídeo. **O FLUX não foi rodado:** só roda se o usuário julgar que o Muse não passou.
   - **Ritmo inicial (D56, decisão do usuário, 21/12/2026):** 1 Short por dia + 1 longo por semana no começo, para ver os custos e se familiarizar; revisa o ritmo inicial da D12, e a D21 (pilotos antes do ritmo) continua valendo. Conta em `custo.py` ("Ritmo inicial novo"; imagens no Muse, 30,4 Shorts e 4,3 longos por mês): **com Shorts de imagens próprias, R$ 192; com 2 clipes por longo, R$ 234; com os Shorts tirados do longo da semana (D53) e sem clipes, R$ 154 com refação de 1,75×, R$ 150 com a de 1,5× medida no teste do Muse e R$ 146 com 1,3× (palpite)**. **Achado:** com o Muse, a imagem deixou de pesar; quem decide é a voz. Só os Shorts já pedem cerca de 40,2 mil caracteres por mês (acima dos 40 mil do Starter), e o longo semanal soma cerca de 58 mil, então o Creator (US$ 22, cerca de R$ 121) vira obrigatório e sobram cerca de US$ 5 por mês para imagens e clipes dentro do teto da D54. Para caber em R$ 150: sem clipes, todos os Shorts tirados do longo da semana (os 7 Shorts da semana ficam no mesmo tema, o que reduz a variedade de ganchos testados) e refação de até 1,5×. **Resposta do usuário (D57):** antes do ritmo, uma primeira rodada de 1 semana (7 Shorts + 1 longo), tudo com material completo, para publicar e ver a reação do público; o teto e o ritmo se decidem depois. Custo da semana em `custo.py`: cerca de **US$ 17,85 (R$ 98)**, sendo US$ 3,85 de imagens no Muse, US$ 8 de clipes (preço de referência da PixVerse; falta um fornecedor com licença confirmada, D39) e a voz no Starter atual (cerca de 25 mil caracteres).
 - 2.8 Logo e banner (o banner leva a promessa "do zero ao nerd", D24; espera o parecer sobre a marca, D25) ⏭️ por enquanto: bloqueada pelo parecer do INPI; a 2.9 vem antes, com o OK do usuário (21/12/2026)
-- 2.9 Protótipo HTML do fluxo de produção ← *estamos aqui*
-  - **Mapa do fluxo (21/12/2026), 🟡 aguarda a validação do usuário.** O usuário escolheu um mapa para validar o fluxo, e não um painel de acompanhamento. Design aprovado em [superpowers/specs/2026-12-21-2.9-mapa-do-fluxo-design.md](superpowers/specs/2026-12-21-2.9-mapa-do-fluxo-design.md); plano em [superpowers/plans/2026-12-21-2.9-mapa-do-fluxo.md](superpowers/plans/2026-12-21-2.9-mapa-do-fluxo.md). Página `lab/2.9-fluxo/mapa.html`, que abre sem servidor e cujos exemplos do laboratório só abrem neste PC, com duas visões:
+- 2.9 Protótipo HTML do fluxo de produção ✅ (fechada em 21/12/2026 com o OK do usuário: mapa validado; D59 a D62)
+  - **Mapa do fluxo (21/12/2026), validado pelo usuário.** O usuário escolheu um mapa para validar o fluxo, e não um painel de acompanhamento. Design aprovado em [superpowers/specs/2026-12-21-2.9-mapa-do-fluxo-design.md](superpowers/specs/2026-12-21-2.9-mapa-do-fluxo-design.md); plano em [superpowers/plans/2026-12-21-2.9-mapa-do-fluxo.md](superpowers/plans/2026-12-21-2.9-mapa-do-fluxo.md). Página `lab/2.9-fluxo/mapa.html`, que abre sem servidor e cujos exemplos do laboratório só abrem neste PC, com duas visões:
     - **O vídeo:** as 14 etapas, com abas Longo e Short e um painel por etapa (quem faz na primeira semana e depois, ferramenta, entra e sai, custo, tempo, notas e exemplos).
     - **A semana:** a grade dos 8 vídeos da D57, com o custo de cerca de R$ 98.
 
@@ -135,11 +135,11 @@
 
     O mapa foi atualizado e testado (22 testes). **Buracos que continuam:** o método de pesquisa, o fornecedor de clipes com licença (D39), a conformidade do Instagram e o registro na Stability AI (D49, é do usuário).
 
-## Fase 3 · Pilotos assistidos
+## Fase 3 · Pilotos assistidos ← *estamos aqui*
 
 > **D57 (21/12/2026):** a primeira rodada é de 1 semana de material, com 7 Shorts e 1 longo completos, no lugar dos 5 longos. Os itens abaixo se ajustam a isso quando a fase começar.
 
-- 3.1 Escolher 5 pautas
+- 3.1 Escolher as pautas da primeira semana (D57, D59): 1 longo + 7 Shorts, por brainstorming com o usuário; a primeira é a das formigas (vídeo 1, dia 1), e falta decidir se ela é Short ou o longo ← *estamos aqui*
 - 3.2 Pesquisa com fontes + checagem pelo agente de checagem; o usuário confere uma única vez, para calibrar o agente (D23)
 - 3.3 Embalagem
 - 3.4 Roteiro
