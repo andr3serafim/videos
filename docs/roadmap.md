@@ -133,7 +133,7 @@
     - D61: thumb com imagem no Muse e texto por código no Remotion.
     - D62: sem calendário, cada vídeo sai quando fica pronto.
 
-    O mapa foi atualizado e testado (22 testes). **Buracos que continuam:** o método de pesquisa, o fornecedor de clipes com licença (D39), o texto da thumb e a conformidade do Instagram.
+    O mapa foi atualizado e testado (22 testes). **Buracos que continuam:** o método de pesquisa, o fornecedor de clipes com licença (D39), a conformidade do Instagram e o registro na Stability AI (D49, é do usuário).
 
 ## Fase 3 · Pilotos assistidos
 
