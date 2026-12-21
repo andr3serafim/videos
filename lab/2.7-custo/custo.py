@@ -162,6 +162,19 @@ def tabelas():
     add("\nVoz: um longo por semana sozinho já pede cerca de 58 mil caracteres por mês, acima dos 40 mil do Starter atual; "
         "o Creator (US$ 22) cobre nas duas leituras. Clipes: preço da PixVerse só como referência (licença da API em aberto, D39). "
         "Fora da conta: o Claude (assinatura, D55).")
+
+    # Primeira semana (decisão do usuário, 21/12/2026): 7 Shorts + 1 longo, tudo com material completo
+    li, lc, lcar = custo_video(LONGO, MUSE)
+    si, sc, scar = custo_video(SHORT, MUSE)
+    img, cl, car = li + 7 * si, lc + 7 * sc, lcar + 7 * scar
+    voz = 6 if car <= CONTA_ATUAL else 22
+    add("\n### Primeira semana: 7 Shorts + 1 longo, material completo (imagens próprias e clipes), Muse na fal\n")
+    add("| Imagens | Clipes (ref. PixVerse) | Caracteres | Voz (mensalidade) | Total US$ | Total R$ |")
+    add("|---|---|---|---|---|---|")
+    add(f"| {br(img, 2)} | {br(cl, 2)} | {br(car)} | {voz} | {br(img + cl + voz, 2)} | **{br((img + cl + voz) * BRL_POR_USD)}** |")
+    add(f"\nPremissas do modelo completo: longo com {LONGO['imagens']} imagens e {LONGO['clipes']} clipes de 5 s; Short com "
+        f"{SHORT['imagens']} imagens e {SHORT['clipes']} clipe; refação de 1,75× nas imagens, 1,5× na voz e 2,5× nos clipes. "
+        "A voz cabe no Starter atual. Os clipes ainda não têm fornecedor com licença confirmada (D39).")
     return "\n".join(linhas)
 
 
