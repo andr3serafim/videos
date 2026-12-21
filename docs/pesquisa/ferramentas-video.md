@@ -464,3 +464,14 @@ Reverificação da seção 7 nas páginas oficiais, agora com as plataformas da 
 [sacl]: https://stability.ai/community-license-agreement
 [sahf]: https://huggingface.co/api/models/stabilityai/stable-audio-3-small-music
 [pixaterms]: https://pixabay.com/service/terms/
+
+### Preços para a conta de custo (2.7, verificado em 20/12/2026)
+
+- (of) **Nano Banana 3** (`gemini-nano-banana-3`): US$ 0,0336 (1K), 0,0504 (2K), 0,113 (4K) por imagem; **lote (Batch) pela metade**: 0,0168 / 0,0252 / 0,0567. Sem nível grátis. Imagem de referência entra como token de entrada (US$ 1,50 por 1M; 0,75 no lote). Nenhuma mudança de preço anunciada para os modelos de imagem ([preços da Gemini API][gprice]).
+- (of) **FLUX 3.1 Image** (BFL), por imagem e por tamanho de saída: Fast 0,015 (1K) / 0,04 (2K); Quality 0,03 / 0,06. **25% de desconto até 31/12** (ano não escrito na página). Edição custa o mesmo e as referências não são cobradas. Sem desconto de lote publicado ([preços da BFL][bfl]).
+- (of) **PixVerse V7, API**: 225 créditos = US$ 1; 480p 8 créditos/s, **720p 16 (US$ 0,071/s)**, 1080p 32, 2K 60; com ou sem áudio, mesmo preço. Pacotes e recarga mínima não aparecem na página ([preços da API][pvprice]).
+- (of) **ElevenLabs, planos de API (ElevenAPI)**: Starter US$ 6 (75 mil caracteres do Eleven v4 por mês), Creator US$ 22 (275 mil), Pro US$ 99 (1,238 milhão), Scale US$ 299 (3,738 milhões); pré-pago a **US$ 0,08 por 1.000 caracteres do v4** (Flash e Turbo pela metade), com validade de 12 meses ([API][elapi]). Os planos do aplicativo (ElevenCreative) têm os mesmos preços, mas contam créditos: Starter 30 mil, Creator 121 mil, Pro 600 mil, 1 crédito por caractere ([preços][elpricing]). As páginas não dizem se uma assinatura vale para os dois, nem se há cobrança automática além do limite (só o pré-pago aparece).
+- (lab) **Conta do usuário** (lida pela API em 20/12/2026, sem gastar créditos): plano Starter, **limite de 40 mil caracteres por mês pela API, sem extensão** (`can_extend_character_limit: false`). Não bate com os 75 mil do Starter da página de API, então a conta deve estar num plano do aplicativo ou numa tabela antiga.
+
+[elapi]: https://elevenlabs.io/pricing/api
+[pvprice]: https://docs.platform.pixverse.ai/pixverse-api-pricing-2394995m0.md
